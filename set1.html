@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>词根地图·第一组（191 词＋补充＋附录，共 222 条）</title>
+<style>
+:root{--b:#1f6feb;--r:#d1242f;--g:#1a7f37;--o:#b35900;--ink:#222;--mut:#5b6b80}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f6f7f9}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);font-size:16px;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.back{flex:none;font-size:16px;color:var(--b);text-decoration:none;padding:6px 8px;border-radius:10px}
+.back:active{background:#eef4ff}
+h1{font-size:17px;margin:0;flex:1;line-height:1.3}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:160px;font-size:16px;padding:10px 12px;border:1px solid #bbb;border-radius:12px;-webkit-appearance:none}
+button{font-size:15px;border:1px solid #c8ced6;background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{opacity:.85}
+button.pri{background:var(--b);color:#fff;border-color:var(--b)}
+#now{font-size:14px;color:var(--mut);margin-top:6px;min-height:20px}
+#now b{color:var(--r);font-size:16px}
+#seek{width:100%;margin:8px 0 0;height:28px}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+main{padding:8px 10px calc(40px + env(safe-area-inset-bottom))}
+.root{margin:14px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.root h2{font-size:16px;margin:0;color:var(--r)}
+.card{background:#fff;border:1px solid #e1e4e8;border-left:4px solid #c8ced6;border-radius:10px;padding:10px 10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.card.cur{border-left-color:var(--o);background:#fff7ec;box-shadow:0 0 0 2px #f3c58f}
+.pl{flex:none;width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;background:var(--b);color:#fff;border:none}
+.w{font-size:19px;font-weight:600}
+.lab{color:var(--mut);font-size:13px;margin-right:4px}
+.star{color:#d4a017}
+.ipa{font-size:13px;color:#4a6a8a;font-family:"DejaVu Sans",-apple-system,sans-serif}
+.c{font-size:14px;margin-top:3px}
+.c i{font-style:normal;color:var(--g);font-size:12px;margin-right:4px}
+.x{font-size:13px;color:#444;margin-top:2px}
+.x i{font-style:normal;color:#8250df;font-size:12px;margin-right:4px}
+.h{font-size:12px;color:var(--o);margin-top:2px}
+.hide{display:none}
+.mode{font-size:12px;color:var(--mut)}
+#resume{display:none;position:sticky;bottom:0;z-index:6;margin:0 -12px -8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff3cd;border-top:1px solid #f0d78c;color:#664d03}
+#resume button{background:var(--o);color:#fff;border-color:var(--o);width:100%;font-size:16px;padding:12px}
+#buf{display:none;font-size:12px;color:var(--o)}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><a class="back" href="./">〈 目录</a><h1 id="ttl"></h1></div>
+<div class="row" style="margin-top:6px"><input type="search" id="q" placeholder="搜索单词 / 搭配 / 拓展，例如 project" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="clr" type="button">清空</button></div>
+<div class="row" style="margin-top:6px">
+  <button class="pri" id="pp" type="button">▶ 播放</button>
+  <button id="prev" type="button">⏮ 上一词</button>
+  <button id="next" type="button">下一词 ⏭</button>
+  <button id="all" type="button">▶ 整套连播</button>
+  <button id="rep" type="button">单词循环：关</button>
+</div>
+<input type="range" id="seek" min="0" max="1000" value="0" step="1">
+<div class="times"><span id="t1">0:00</span><span class="mode" id="mode"></span><span id="t2">0:00</span></div>
+<div id="now">读法：男声 ×2 → 女声 ×2 → 女声 0.4 倍速 → 固定搭配 → 拓展 <span id="buf">正在加载…</span></div>
+<div id="resume"><button type="button" id="resumebtn">轻点继续播放</button></div>
+</header>
+<main id="list"></main>
+<audio id="au" playsinline webkit-playsinline preload="none"></audio>
+<script>
+const DATA = [{"i":"s1_001","l":"1","w":"reject","st":true,"r":"ject","p":"v. /rɪˈdʒekt/ · n. /ˈriːdʒekt/","c":"reject an offer（拒绝提议）","x":"rejection n.拒绝· rejected adj.被拒的","h":"音频：先读 must reject 的读法，拓展前加读 that reject","a":0.0,"b":15.78,"d":15.78,"src":"audio/words/s1_001.mp3"},{"i":"s1_002","l":"2","w":"inject","st":false,"r":"ject","p":"/ɪnˈdʒekt/","c":"inject a vaccine（注射疫苗）","x":"injection n.注射；打针·injectable adj.可注射的","h":"","a":15.78,"b":31.277,"d":15.497,"src":"audio/words/s1_002.mp3"},{"i":"s1_003","l":"3","w":"eject","st":false,"r":"ject","p":"/ɪˈdʒekt/","c":"eject the disc（弹出光盘）","x":"ejection n.弹出；逐出· ejector n.弹出装置","h":"","a":31.277,"b":46.33,"d":15.053,"src":"audio/words/s1_003.mp3"},{"i":"s1_004","l":"4","w":"project","st":true,"r":"ject","p":"n. /ˈprɑːdʒekt/ · v. /prəˈdʒekt/","c":"a school project（学校课题）","x":"projection n.投影；预测·projector n.投影仪· projected adj.预计的","h":"音频：先读 that project 的读法，拓展前加读 must project","a":46.33,"b":63.312,"d":16.982,"src":"audio/words/s1_004.mp3"},{"i":"s1_005","l":"5","w":"object","st":true,"r":"ject","p":"n. /ˈɑːbdʒekt/ · v. /əbˈdʒekt/","c":"object to the plan（反对这个计划）","x":"objection n.反对· objective adj.客观的n.目标· objectively adv.客观地·objectionable adj.令人反感的","h":"音频：先读 that object 的读法，拓展前加读 must object","a":63.312,"b":81.602,"d":18.29,"src":"audio/words/s1_005.mp3"},{"i":"s1_006","l":"6","w":"adjective","st":false,"r":"ject","p":"/ˈædʒɪktɪv/","c":"use an adjective（用一个形容词）","x":"adjectival adj.形容词的·adjectivally adv.作形容词用","h":"","a":81.602,"b":97.655,"d":16.053,"src":"audio/words/s1_006.mp3"},{"i":"s1_007","l":"7","w":"trajectory","st":false,"r":"ject","p":"/trəˈdʒektəri/","c":"the ball's trajectory（球的运动轨迹）","x":"trajectories n.复数· project v.投射（同根 ject）","h":"","a":97.655,"b":114.171,"d":16.516,"src":"audio/words/s1_007.mp3"},{"i":"s1_008","l":"8","w":"jet","st":true,"r":"ject","p":"/dʒet/","c":"jet lag（时差反应）","x":"jet-lagged adj.有时差反应的·jetting v.喷射（现在分词）","h":"","a":114.171,"b":127.863,"d":13.692,"src":"audio/words/s1_008.mp3"},{"i":"s1_009","l":"补","w":"subject","st":true,"r":"ject","p":"n./adj. /ˈsʌbdʒɪkt/ · v. /səbˈdʒekt/","c":"my favorite subject（我最喜欢的科目）固定搭配","x":"subjective adj.主观的·subjectively adv.主观地· subjection n.服从","h":"音频：先读 that subject 的读法，拓展前加读 must subject","a":127.863,"b":145.591,"d":17.728,"src":"audio/words/s1_009.mp3"},{"i":"s1_010","l":"9","w":"import","st":true,"r":"port","p":"n. /ˈɪmpɔːrt/ · v. /ɪmˈpɔːrt/","c":"import goods from Japan（从日本进口商品）","x":"importer n.进口商· importationn.进口· imported adj.进口的","h":"音频：先读 that import 的读法，拓展前加读 must import","a":145.591,"b":162.051,"d":16.46,"src":"audio/words/s1_010.mp3"},{"i":"s1_011","l":"10","w":"export","st":true,"r":"port","p":"n. /ˈekspɔːrt/ · v. /ɪkˈspɔːrt/","c":"export goods to China（向中国出口商品）","x":"exporter n.出口商· exportationn.出口· exportable adj.可出口的","h":"音频：先读 that export 的读法，拓展前加读 must export","a":162.051,"b":179.345,"d":17.294,"src":"audio/words/s1_011.mp3"},{"i":"s1_012","l":"11","w":"support","st":true,"r":"port","p":"/səˈpɔːrt/","c":"support my family（养家；支持家人）","x":"supporter n.支持者· supportiveadj.支持的· supportable adj.可支持的","h":"","a":179.345,"b":195.294,"d":15.949,"src":"audio/words/s1_012.mp3"},{"i":"s1_013","l":"12","w":"report","st":true,"r":"port","p":"/rɪˈpɔːrt/","c":"write a report（写报告）","x":"reporter n.记者· reportedly adv.据报道· reported adj.被报道的","h":"","a":195.294,"b":211.034,"d":15.74,"src":"audio/words/s1_013.mp3"},{"i":"s1_014","l":"13","w":"transport","st":true,"r":"port","p":"n. /ˈtrænspɔːrt/ · v. /trænˈspɔːrt/","c":"public transport（公共交通）","x":"transportation n.运输；交通·transporter n.运输工具· transportableadj.可运输的","h":"音频：先读 that transport 的读法，拓展前加读 must transport","a":211.034,"b":229.425,"d":18.391,"src":"audio/words/s1_014.mp3"},{"i":"s1_015","l":"14","w":"portable","st":false,"r":"port","p":"/ˈpɔːrtəbl/","c":"a portable charger（便携充电宝）","x":"portability n.便携性· portablyadv.便携地","h":"","a":229.425,"b":244.572,"d":15.147,"src":"audio/words/s1_015.mp3"},{"i":"s1_016","l":"15","w":"passport","st":true,"r":"port","p":"/ˈpæspɔːrt/","c":"apply for a passport（申请护照）","x":"pass v.通过· port n.港口","h":"","a":244.572,"b":260.225,"d":15.653,"src":"audio/words/s1_016.mp3"},{"i":"s1_017","l":"16","w":"portfolio","st":true,"r":"port","p":"/pɔːrtˈfoʊlioʊ/","c":"an investment portfolio（投资组合）","x":"portable adj.便携的（同根）·portfolios n.复数","h":"","a":260.225,"b":277.166,"d":16.941,"src":"audio/words/s1_017.mp3"},{"i":"s1_018","l":"补","w":"opportunity","st":true,"r":"port","p":"/ˌɑːpərˈtuːnəti/","c":"a great opportunity（一个好机会）固定搭配","x":"opportune adj.适时的·opportunely adv.适时地· opportunist n.投机者","h":"","a":277.166,"b":295.245,"d":18.079,"src":"audio/words/s1_018.mp3"},{"i":"s1_019","l":"17","w":"offer","st":true,"r":"fer","p":"/ˈɔːfər/","c":"a special offer（特价优惠）","x":"offering n.产品；供品· offeredadj.提供的","h":"","a":295.245,"b":309.459,"d":14.214,"src":"audio/words/s1_019.mp3"},{"i":"s1_020","l":"18","w":"differ","st":true,"r":"fer","p":"/ˈdɪfər/","c":"differ from each other（彼此不同）","x":"different adj.不同的· differencen.差异· differently adv.不同地·differentiate v.区分","h":"","a":309.459,"b":325.111,"d":15.652,"src":"audio/words/s1_020.mp3"},{"i":"s1_021","l":"19","w":"suffer","st":true,"r":"fer","p":"/ˈsʌfər/","c":"suffer from a headache（头痛（受头痛之苦））","x":"suffering n.痛苦· sufferer n.患者· insufferable adj.难以忍受的","h":"","a":325.111,"b":340.755,"d":15.644,"src":"audio/words/s1_021.mp3"},{"i":"s1_022","l":"20","w":"prefer","st":true,"r":"fer","p":"/prɪˈfɜːr/","c":"prefer tea to coffee（喜欢茶胜过咖啡）","x":"preference n.偏爱· preferableadj.更可取的· preferably adv.最好·preferential adj.优惠的","h":"","a":340.755,"b":357.786,"d":17.031,"src":"audio/words/s1_022.mp3"},{"i":"s1_023","l":"21","w":"refer","st":true,"r":"fer","p":"/rɪˈfɜːr/","c":"refer to a dictionary（查词典）","x":"reference n.参考；提及· referraln.推荐；转诊· referee n.裁判","h":"","a":357.786,"b":374.253,"d":16.467,"src":"audio/words/s1_023.mp3"},{"i":"s1_024","l":"22","w":"transfer","st":true,"r":"fer","p":"n. /ˈtrænsfɜːr/ · v. /trænsˈfɜːr/","c":"transfer money（转账）","x":"transferable adj.可转让的·transference n.转移","h":"音频：先读 that transfer 的读法，拓展前加读 must transfer","a":374.253,"b":391.569,"d":17.316,"src":"audio/words/s1_024.mp3"},{"i":"s1_025","l":"23","w":"fertile","st":false,"r":"fer","p":"/ˈfɜːrtl/","c":"fertile soil（肥沃的土壤）","x":"fertility n.肥沃；生育力· fertilizev.施肥· fertilizer n.肥料","h":"","a":391.569,"b":406.822,"d":15.253,"src":"audio/words/s1_025.mp3"},{"i":"s1_026","l":"补","w":"conference","st":true,"r":"fer","p":"/ˈkɑːnfərəns/","c":"a press conference（新闻发布会）固定搭配","x":"confer v.商讨；授予·conferencing n.会议（如视频会议）","h":"","a":406.822,"b":423.252,"d":16.43,"src":"audio/words/s1_026.mp3"},{"i":"s1_027","l":"24","w":"submit","st":true,"r":"mit","p":"/səbˈmɪt/","c":"submit homework（交作业）","x":"submission n.提交；屈服·submissive adj.顺从的· submissivelyadv.顺从地","h":"","a":423.252,"b":440.043,"d":16.791,"src":"audio/words/s1_027.mp3"},{"i":"s1_028","l":"25","w":"promise","st":true,"r":"mit","p":"/ˈprɑːmɪs/","c":"keep a promise（信守承诺）","x":"promising adj.有前途的·promisingly adv.有希望地","h":"","a":440.043,"b":455.929,"d":15.886,"src":"audio/words/s1_028.mp3"},{"i":"s1_029","l":"26","w":"permit","st":true,"r":"mit","p":"n. /ˈpɜːrmɪt/ · v. /pərˈmɪt/","c":"a work permit（工作许可证）","x":"permission n.许可· permissiveadj.放任的· permissible adj.允许的","h":"音频：先读 that permit 的读法，拓展前加读 must permit","a":455.929,"b":471.563,"d":15.634,"src":"audio/words/s1_029.mp3"},{"i":"s1_030","l":"27","w":"admit","st":true,"r":"mit","p":"/ədˈmɪt/","c":"admit a mistake（承认错误）","x":"admission n.承认；入场（费）·admittance n.进入许可· admittedly adv.不可否认地","h":"","a":471.563,"b":487.31,"d":15.747,"src":"audio/words/s1_030.mp3"},{"i":"s1_031","l":"28","w":"transmit","st":true,"r":"mit","p":"/trænsˈmɪt/","c":"transmit a disease（传播疾病）","x":"transmission n.传送；传播·transmitter n.发射器","h":"","a":487.31,"b":503.837,"d":16.527,"src":"audio/words/s1_031.mp3"},{"i":"s1_032","l":"29","w":"emit","st":false,"r":"mit","p":"/ɪˈmɪt/","c":"emit light（发光）","x":"emission n.排放（物）· emitter n.发射体","h":"","a":503.837,"b":517.839,"d":14.002,"src":"audio/words/s1_032.mp3"},{"i":"s1_033","l":"30","w":"dismiss","st":true,"r":"mit","p":"/dɪsˈmɪs/","c":"dismiss the class（下课（让学生离开））","x":"dismissal n.解雇；不予考虑·dismissive adj.不屑一顾的· dismissivelyadv.轻蔑地","h":"","a":517.839,"b":535.314,"d":17.475,"src":"audio/words/s1_033.mp3"},{"i":"s1_034","l":"31","w":"mission","st":true,"r":"mit","p":"/ˈmɪʃn/","c":"mission impossible（不可能的任务）","x":"missionary n.传教士adj.传教的","h":"","a":535.314,"b":549.103,"d":13.789,"src":"audio/words/s1_034.mp3"},{"i":"s1_035","l":"补","w":"commit","st":true,"r":"mit","p":"/kəˈmɪt/","c":"commit a crime（犯罪）固定搭配","x":"commitment n.承诺；投入·committed adj.坚定的；忠诚的·committee n.委员会","h":"","a":549.103,"b":563.994,"d":14.891,"src":"audio/words/s1_035.mp3"},{"i":"s1_036","l":"32","w":"produce","st":true,"r":"duct","p":"v. /prəˈduːs/ · n. /ˈprɑːduːs/","c":"produce goods（生产商品）","x":"product n.产品· production n.生产· productive adj.多产的·productively adv.高效地· producer n.生产者","h":"音频：先读 must produce 的读法，拓展前加读 that produce","a":563.994,"b":581.888,"d":17.894,"src":"audio/words/s1_036.mp3"},{"i":"s1_037","l":"33","w":"product","st":true,"r":"duct","p":"/ˈprɑːdʌkt/","c":"a new product（新产品）","x":"produce v.生产· production n.生产· productive adj.多产的·productivity n.生产力· productively adv.高效地","h":"","a":581.888,"b":598.969,"d":17.081,"src":"audio/words/s1_037.mp3"},{"i":"s1_038","l":"34","w":"educate","st":true,"r":"duct","p":"/ˈedʒukeɪt/","c":"well educated（受过良好教育的）","x":"education n.教育· educationaladj.教育的· educated adj.受过教育的·educator n.教育工作者","h":"","a":598.969,"b":616.505,"d":17.536,"src":"audio/words/s1_038.mp3"},{"i":"s1_039","l":"35","w":"conduct","st":true,"r":"duct","p":"v. /kənˈdʌkt/ · n. /ˈkɑːndʌkt/","c":"conduct a survey（开展调查）","x":"conductor n.指挥；导体·conductive adj.导电的· conduction n.传导","h":"音频：先读 must conduct 的读法，拓展前加读 that conduct","a":616.505,"b":633.261,"d":16.756,"src":"audio/words/s1_039.mp3"},{"i":"s1_040","l":"36","w":"introduce","st":true,"r":"duct","p":"/ˌɪntrəˈduːs/","c":"let me introduce myself（我来自我介绍一下）","x":"introduction n.介绍；引进·introductory adj.入门的；介绍的","h":"","a":633.261,"b":650.259,"d":16.998,"src":"audio/words/s1_040.mp3"},{"i":"s1_041","l":"37","w":"aqueduct","st":false,"r":"duct","p":"/ˈækwədʌkt/","c":"an old Roman aqueduct（古罗马引水桥）","x":"aqua n.水（同源）· aquatic adj.水生的","h":"","a":650.259,"b":666.482,"d":16.223,"src":"audio/words/s1_041.mp3"},{"i":"s1_042","l":"补","w":"reduce","st":true,"r":"duct","p":"/rɪˈduːs/","c":"reduce the price（降价）固定搭配","x":"reduction n.减少；降价· reducedadj.减少的；打折的· reducible adj.可减少的","h":"","a":666.482,"b":682.969,"d":16.487,"src":"audio/words/s1_042.mp3"},{"i":"s1_043","l":"38","w":"effect","st":true,"r":"fact","p":"/ɪˈfekt/","c":"have an effect on（对……有影响）","x":"effective adj.有效的· effectivelyadv.有效地· effectiveness n.效果·ineffective adj.无效的","h":"","a":682.969,"b":700.166,"d":17.197,"src":"audio/words/s1_043.mp3"},{"i":"s1_044","l":"39","w":"affect","st":true,"r":"fact","p":"/əˈfekt/","c":"affect your health（影响你的健康）","x":"affection n.喜爱· affectionateadj.深情的· affected adj.受影响的；做作的","h":"","a":700.166,"b":716.013,"d":15.847,"src":"audio/words/s1_044.mp3"},{"i":"s1_045","l":"40","w":"perfect","st":true,"r":"fact","p":"adj. /ˈpɜːrfɪkt/ · v. /pərˈfekt/","c":"perfect for gifts（非常适合送礼）","x":"perfection n.完美· perfectly adv.完美地· imperfect adj.不完美的·perfectionist n.完美主义者","h":"音频：先读 that perfect day 的读法，拓展前加读 must perfect","a":716.013,"b":732.005,"d":15.992,"src":"audio/words/s1_045.mp3"},{"i":"s1_046","l":"41","w":"manufacture","st":true,"r":"fact","p":"/ˌmænjuˈfæktʃər/","c":"made by a Japanese manufacturer（日本厂家生产）","x":"manufacturer n.制造商·manufacturing n.制造业· manufacturedadj.制成的","h":"","a":732.005,"b":751.453,"d":19.448,"src":"audio/words/s1_046.mp3"},{"i":"s1_047","l":"42","w":"factory","st":true,"r":"fact","p":"/ˈfæktəri/","c":"a car factory（汽车工厂）","x":"factor n.因素（同根）· factory-made adj.工厂制造的","h":"","a":751.453,"b":766.861,"d":15.408,"src":"audio/words/s1_047.mp3"},{"i":"s1_048","l":"43","w":"defect","st":false,"r":"fact","p":"n. /ˈdiːfekt/ · v. /dɪˈfekt/","c":"a product defect（产品缺陷）","x":"defective adj.有缺陷的· defectorn.叛逃者· defection n.叛逃","h":"音频：先读 that defect 的读法，拓展前加读 must defect","a":766.861,"b":783.805,"d":16.944,"src":"audio/words/s1_048.mp3"},{"i":"s1_049","l":"44","w":"efficient","st":true,"r":"fact","p":"/ɪˈfɪʃnt/","c":"energy efficient（节能的）","x":"efficiency n.效率· efficiently adv.高效地· inefficient adj.低效的","h":"","a":783.805,"b":801.052,"d":17.247,"src":"audio/words/s1_049.mp3"},{"i":"s1_050","l":"45","w":"artificial","st":true,"r":"fact","p":"/ˌɑːrtɪˈfɪʃl/","c":"artificial intelligence (AI)（人工智能）","x":"artificially adv.人工地· artifice n.诡计；技巧· art n.艺术（同源）","h":"","a":801.052,"b":818.478,"d":17.426,"src":"audio/words/s1_050.mp3"},{"i":"s1_051","l":"补","w":"factor","st":true,"r":"fact","p":"/ˈfæktər/","c":"a key factor（关键因素）固定搭配","x":"factory n.工厂（同根）· factor v.把…计入（factor in）","h":"","a":818.478,"b":832.838,"d":14.36,"src":"audio/words/s1_051.mp3"},{"i":"s1_052","l":"46","w":"construct","st":true,"r":"struct","p":"v. /kənˈstrʌkt/ · n. /ˈkɑːnstrʌkt/","c":"construct a bridge（建造一座桥）","x":"construction n.建造· constructiveadj.建设性的· constructively adv.建设性地· constructor n.建造者","h":"音频：先读 must construct 的读法，拓展前加读 that construct","a":832.838,"b":851.047,"d":18.209,"src":"audio/words/s1_052.mp3"},{"i":"s1_053","l":"47","w":"destroy","st":true,"r":"struct","p":"/dɪˈstrɔɪ/","c":"destroy the evidence（销毁证据）","x":"destruction n.摧毁· destructiveadj.破坏性的· destructively adv.破坏性地· destroyer n.驱逐舰","h":"","a":851.047,"b":868.932,"d":17.885,"src":"audio/words/s1_053.mp3"},{"i":"s1_054","l":"48","w":"instruct","st":true,"r":"struct","p":"/ɪnˈstrʌkt/","c":"instruct students（指导学生）","x":"instruction n.指导；说明·instructor n.教练· instructive adj.有教育意义的","h":"","a":868.932,"b":885.985,"d":17.053,"src":"audio/words/s1_054.mp3"},{"i":"s1_055","l":"49","w":"instrument","st":true,"r":"struct","p":"/ˈɪnstrəmənt/","c":"a musical instrument（乐器）","x":"instrumental adj.起作用的；器乐的· instrumentally adv.起作用地","h":"","a":885.985,"b":902.541,"d":16.556,"src":"audio/words/s1_055.mp3"},{"i":"s1_056","l":"50","w":"structure","st":true,"r":"struct","p":"/ˈstrʌktʃər/","c":"the structure of a sentence（句子结构）","x":"structural adj.结构的·structurally adv.结构上· structured adj.有条理的","h":"","a":902.541,"b":919.183,"d":16.642,"src":"audio/words/s1_056.mp3"},{"i":"s1_057","l":"51","w":"obstruct","st":false,"r":"struct","p":"/əbˈstrʌkt/","c":"obstruct the traffic（阻碍交通）","x":"obstruction n.阻碍物·obstructive adj.阻挠的","h":"","a":919.183,"b":935.506,"d":16.323,"src":"audio/words/s1_057.mp3"},{"i":"s1_058","l":"52","w":"infrastructure","st":true,"r":"struct","p":"/ˌɪnfrəˈstrʌktʃər/","c":"improve infrastructure（改善基础设施）","x":"infrastructural adj.基础设施的·structure n.结构（同根）","h":"","a":935.506,"b":952.791,"d":17.285,"src":"audio/words/s1_058.mp3"},{"i":"s1_059","l":"补","w":"destruction","st":true,"r":"struct","p":"/dɪˈstrʌkʃn/","c":"environmental destruction（环境破坏）固定搭配","x":"destroy v.摧毁· destructive adj.破坏性的· destructively adv.破坏性地","h":"","a":952.791,"b":970.483,"d":17.692,"src":"audio/words/s1_059.mp3"},{"i":"s1_060","l":"53","w":"transform","st":true,"r":"form","p":"/trænsˈfɔːrm/","c":"transform your skin（让皮肤焕然一新）","x":"transformation n.转变·transformer n.变压器· transformativeadj.有变革作用的","h":"","a":970.483,"b":989.016,"d":18.533,"src":"audio/words/s1_060.mp3"},{"i":"s1_061","l":"54","w":"uniform","st":true,"r":"form","p":"/ˈjuːnɪfɔːrm/","c":"a school uniform（校服）","x":"uniformly adv.一律地· uniformityn.一致性· uniformed adj.穿制服的","h":"","a":989.016,"b":1006.346,"d":17.33,"src":"audio/words/s1_061.mp3"},{"i":"s1_062","l":"55","w":"reform","st":true,"r":"form","p":"/rɪˈfɔːrm/","c":"economic reform（经济改革）","x":"reformer n.改革者· reformationn.改革· reformed adj.改过自新的","h":"","a":1006.346,"b":1022.871,"d":16.525,"src":"audio/words/s1_062.mp3"},{"i":"s1_063","l":"56","w":"conform","st":true,"r":"form","p":"/kənˈfɔːrm/","c":"conform to the rules（遵守规则）","x":"conformity n.遵从· conformist n.墨守成规者· nonconformist n.不随大流的人","h":"","a":1022.871,"b":1040.249,"d":17.378,"src":"audio/words/s1_063.mp3"},{"i":"s1_064","l":"57","w":"formula","st":true,"r":"form","p":"/ˈfɔːrmjələ/","c":"a secret formula（秘方）","x":"formulate v.制定；配制·formulation n.配方；制定· formulaicadj.公式化的","h":"","a":1040.249,"b":1056.881,"d":16.632,"src":"audio/words/s1_064.mp3"},{"i":"s1_065","l":"58","w":"formal","st":true,"r":"form","p":"/ˈfɔːrml/","c":"formal clothes（正装）","x":"formally adv.正式地· formality n.正式手续· informal adj.非正式的·formalize v.使正式化","h":"","a":1056.881,"b":1073.244,"d":16.363,"src":"audio/words/s1_065.mp3"},{"i":"s1_066","l":"59","w":"formation","st":true,"r":"form","p":"/fɔːrˈmeɪʃn/","c":"the formation of habits（习惯的养成）","x":"form v.形成n.形状· formativeadj.形成期的","h":"","a":1073.244,"b":1089.23,"d":15.986,"src":"audio/words/s1_066.mp3"},{"i":"s1_067","l":"60","w":"platform","st":true,"r":"form","p":"/ˈplætfɔːrm/","c":"an online shopping platform（网购平台）","x":"form n./v.形状；形成（同根）·platforms n.复数","h":"","a":1089.23,"b":1105.383,"d":16.153,"src":"audio/words/s1_067.mp3"},{"i":"s1_068","l":"补","w":"inform","st":true,"r":"form","p":"/ɪnˈfɔːrm/","c":"inform you of the news（通知你这个消息）固定搭配","x":"information n.信息· informativeadj.信息量大的· informed adj.消息灵通的· informant n.线人","h":"","a":1105.383,"b":1123.01,"d":17.627,"src":"audio/words/s1_068.mp3"},{"i":"s1_069","l":"61","w":"express","st":true,"r":"press","p":"/ɪkˈspres/","c":"express your feelings（表达你的感受）","x":"expression n.表达· expressiveadj.富于表情的· expressly adv.明确地·expressively adv.富有表现力地","h":"","a":1123.01,"b":1141.722,"d":18.712,"src":"audio/words/s1_069.mp3"},{"i":"s1_070","l":"62","w":"impress","st":true,"r":"press","p":"/ɪmˈpres/","c":"impress the customers（打动顾客）","x":"impression n.印象· impressiveadj.令人印象深刻的· impressively adv.令人钦佩地· impressed adj.印象深刻的","h":"","a":1141.722,"b":1159.908,"d":18.186,"src":"audio/words/s1_070.mp3"},{"i":"s1_071","l":"63","w":"depress","st":true,"r":"press","p":"/dɪˈpres/","c":"rainy days depress me（下雨天让我心情低落）","x":"depression n.抑郁；萧条·depressed adj.沮丧的· depressing adj.令人沮丧的· depressive adj.抑郁的","h":"","a":1159.908,"b":1178.038,"d":18.13,"src":"audio/words/s1_071.mp3"},{"i":"s1_072","l":"64","w":"pressure","st":true,"r":"press","p":"/ˈpreʃər/","c":"under pressure（在压力下）","x":"press v.压· pressurize v.施压·pressured adj.有压力的· pressing adj.紧迫的","h":"","a":1178.038,"b":1194.097,"d":16.059,"src":"audio/words/s1_072.mp3"},{"i":"s1_073","l":"65","w":"compress","st":false,"r":"press","p":"v. /kəmˈpres/ · n. /ˈkɑːmpres/","c":"compress a file（压缩文件）","x":"compression n.压缩· compressorn.压缩机· compressed adj.压缩的","h":"音频：先读 must compress 的读法，拓展前加读 that compress","a":1194.097,"b":1211.504,"d":17.407,"src":"audio/words/s1_073.mp3"},{"i":"s1_074","l":"66","w":"suppress","st":false,"r":"press","p":"/səˈpres/","c":"suppress a smile（忍住笑）","x":"suppression n.压制；抑制·suppressant n.抑制剂· suppressive adj.抑制的","h":"","a":1211.504,"b":1228.433,"d":16.929,"src":"audio/words/s1_074.mp3"},{"i":"s1_075","l":"67","w":"repress","st":false,"r":"press","p":"/rɪˈpres/","c":"repress your anger（压住怒火）","x":"repression n.压抑· repressedadj.压抑的· repressive adj.镇压的","h":"","a":1228.433,"b":1245.506,"d":17.073,"src":"audio/words/s1_075.mp3"},{"i":"s1_076","l":"68","w":"espresso","st":false,"r":"press","p":"/eˈspresoʊ/","c":"a double espresso（双份浓缩咖啡）","x":"press v.压（同根）· espressos n.复数","h":"","a":1245.506,"b":1261.85,"d":16.344,"src":"audio/words/s1_076.mp3"},{"i":"s1_077","l":"补","w":"impression","st":true,"r":"press","p":"/ɪmˈpreʃn/","c":"first impression（第一印象）固定搭配","x":"impress v.使印象深刻· impressiveadj.令人印象深刻的· impressionableadj.易受影响的","h":"","a":1261.85,"b":1278.902,"d":17.052,"src":"audio/words/s1_077.mp3"},{"i":"s1_078","l":"69","w":"complicated","st":true,"r":"plic","p":"/ˈkɑːmplɪkeɪtɪd/","c":"a complicated problem（复杂的问题）","x":"complicate v.使复杂·complication n.并发症；复杂情况·uncomplicated adj.简单的","h":"","a":1278.902,"b":1296.946,"d":18.044,"src":"audio/words/s1_078.mp3"},{"i":"s1_079","l":"70","w":"implicit","st":true,"r":"plic","p":"/ɪmˈplɪsɪt/","c":"implicit meaning（言外之意）","x":"implicitly adv.含蓄地· implicatev.牵连· implication n.含义","h":"","a":1296.946,"b":1313.681,"d":16.735,"src":"audio/words/s1_079.mp3"},{"i":"s1_080","l":"71","w":"explicit","st":true,"r":"plic","p":"/ɪkˈsplɪsɪt/","c":"explicit instructions（明确的说明）","x":"explicitly adv.明确地·explicitness n.明确","h":"","a":1313.681,"b":1330.881,"d":17.2,"src":"audio/words/s1_080.mp3"},{"i":"s1_081","l":"72","w":"reply","st":true,"r":"plic","p":"/rɪˈplaɪ/","c":"reply to an email（回复邮件）","x":"reply n./v.同形· replies n./v.复数/三单","h":"","a":1330.881,"b":1345.944,"d":15.063,"src":"audio/words/s1_081.mp3"},{"i":"s1_082","l":"73","w":"imply","st":true,"r":"plic","p":"/ɪmˈplaɪ/","c":"What do you imply?（你在暗示什么？）","x":"implication n.含义；影响·implied adj.暗含的· implicit adj.含蓄的","h":"","a":1345.944,"b":1361.841,"d":15.897,"src":"audio/words/s1_082.mp3"},{"i":"s1_083","l":"74","w":"multiply","st":true,"r":"plic","p":"/ˈmʌltɪplaɪ/","c":"multiply by two（乘以二）","x":"multiplication n.乘法· multipleadj.多个的n.倍数· multiplier n.乘数","h":"","a":1361.841,"b":1378.999,"d":17.158,"src":"audio/words/s1_083.mp3"},{"i":"s1_084","l":"75","w":"duplicate","st":false,"r":"plic","p":"v. /ˈduːplɪkeɪt/ · n./adj. /ˈduːplɪkət/","c":"a duplicate key（备用钥匙（复制的钥匙））","x":"duplication n.复制；重复·duplicator n.复印机· duplicity n.两面派","h":"音频：先读 must duplicate 的读法，拓展前加读 that duplicate","a":1378.999,"b":1396.378,"d":17.379,"src":"audio/words/s1_084.mp3"},{"i":"s1_085","l":"76","w":"display","st":true,"r":"plic","p":"/dɪˈspleɪ/","c":"on display（在展出）","x":"display n./v.同形· displayed adj.展出的","h":"","a":1396.378,"b":1411.373,"d":14.995,"src":"audio/words/s1_085.mp3"},{"i":"s1_086","l":"补","w":"apply","st":true,"r":"plic","p":"/əˈplaɪ/","c":"apply for a job（申请工作）固定搭配","x":"application n.申请；应用程序·applicant n.申请人· applicable adj.适用的· appliance n.家用电器","h":"","a":1411.373,"b":1428.7,"d":17.327,"src":"audio/words/s1_086.mp3"},{"i":"s1_087","l":"77","w":"attract","st":true,"r":"tract","p":"/əˈtrækt/","c":"attract customers（吸引顾客）","x":"attraction n.吸引力；景点·attractive adj.有吸引力的· attractivelyadv.吸引人地· unattractive adj.没吸引力的","h":"","a":1428.7,"b":1446.418,"d":17.718,"src":"audio/words/s1_087.mp3"},{"i":"s1_088","l":"78","w":"distract","st":false,"r":"tract","p":"/dɪˈstrækt/","c":"distract from work（分散工作注意力）","x":"distraction n.使人分心的事·distracted adj.心不在焉的· distractingadj.令人分心的","h":"","a":1446.418,"b":1463.542,"d":17.124,"src":"audio/words/s1_088.mp3"},{"i":"s1_089","l":"79","w":"contract","st":true,"r":"tract","p":"n. /ˈkɑːntrækt/ · v. /kənˈtrækt/","c":"sign a contract（签合同）","x":"contractor n.承包商· contractionn.收缩· contractual adj.合同的","h":"音频：先读 that contract 的读法，拓展前加读 must contract","a":1463.542,"b":1480.974,"d":17.432,"src":"audio/words/s1_089.mp3"},{"i":"s1_090","l":"80","w":"abstract","st":true,"r":"tract","p":"adj./n. /ˈæbstrækt/ · v. /æbˈstrækt/","c":"abstract art（抽象艺术）","x":"abstraction n.抽象（概念）·abstractly adv.抽象地","h":"音频：先读 that abstract painting 的读法，拓展前加读 must abstract","a":1480.974,"b":1496.067,"d":15.093,"src":"audio/words/s1_090.mp3"},{"i":"s1_091","l":"81","w":"extract","st":true,"r":"tract","p":"v. /ɪkˈstrækt/ · n. /ˈekstrækt/","c":"plant extract（植物提取物）","x":"extraction n.提取· extractor n.提取器；抽油烟机","h":"音频：先读 must extract 的读法，拓展前加读 that extract","a":1496.067,"b":1512.237,"d":16.17,"src":"audio/words/s1_091.mp3"},{"i":"s1_092","l":"82","w":"subtract","st":false,"r":"tract","p":"/səbˈtrækt/","c":"subtract 5 from 10（10 减 5）","x":"subtraction n.减法","h":"","a":1512.237,"b":1528.29,"d":16.053,"src":"audio/words/s1_092.mp3"},{"i":"s1_093","l":"83","w":"tractor","st":false,"r":"tract","p":"/ˈtræktər/","c":"drive a tractor（开拖拉机）","x":"attract v.吸引（同根 tract 拉）·tract n.一片土地","h":"","a":1528.29,"b":1542.773,"d":14.483,"src":"audio/words/s1_093.mp3"},{"i":"s1_094","l":"补","w":"attractive","st":true,"r":"tract","p":"/əˈtræktɪv/","c":"an attractive price（有吸引力的价格）固定搭配","x":"attract v.吸引· attraction n.吸引力· attractively adv.吸引人地·attractiveness n.魅力","h":"","a":1542.773,"b":1561.314,"d":18.541,"src":"audio/words/s1_094.mp3"},{"i":"s1_095","l":"84","w":"depend","st":true,"r":"pend","p":"/dɪˈpend/","c":"depend on the weather（取决于天气）","x":"dependent adj.依赖的·dependence n.依赖· dependable adj.可靠的· dependency n.依赖性","h":"","a":1561.314,"b":1578.275,"d":16.961,"src":"audio/words/s1_095.mp3"},{"i":"s1_096","l":"85","w":"independent","st":true,"r":"pend","p":"/ˌɪndɪˈpendənt/","c":"be independent of（不依赖……）","x":"independence n.独立·independently adv.独立地· dependentadj.依赖的","h":"","a":1578.275,"b":1595.73,"d":17.455,"src":"audio/words/s1_096.mp3"},{"i":"s1_097","l":"86","w":"suspend","st":true,"r":"pend","p":"/səˈspend/","c":"suspend the account（暂停账号）","x":"suspension n.暂停；悬挂·suspense n.悬念· suspended adj.暂停的","h":"","a":1595.73,"b":1612.91,"d":17.18,"src":"audio/words/s1_097.mp3"},{"i":"s1_098","l":"87","w":"expensive","st":true,"r":"pend","p":"/ɪkˈspensɪv/","c":"too expensive for me（对我来说太贵）","x":"expense n.费用· expensivelyadv.昂贵地· inexpensive adj.不贵的·expenditure n.支出","h":"","a":1612.91,"b":1631.79,"d":18.88,"src":"audio/words/s1_098.mp3"},{"i":"s1_099","l":"88","w":"spend","st":true,"r":"pend","p":"/spend/","c":"spend money on（在……上花钱）","x":"spending n.开支· spender n.花钱的人· spent adj.用过的；精疲力竭的","h":"","a":1631.79,"b":1647.652,"d":15.862,"src":"audio/words/s1_099.mp3"},{"i":"s1_100","l":"89","w":"pendulum","st":false,"r":"pend","p":"/ˈpendʒələm/","c":"the pendulum swings（钟摆摆动）","x":"pendant n.吊坠（同根）·pendulums n.复数","h":"","a":1647.652,"b":1663.167,"d":15.515,"src":"audio/words/s1_100.mp3"},{"i":"s1_101","l":"90","w":"pending","st":true,"r":"pend","p":"/ˈpendɪŋ/","c":"the order is pending（订单待处理）","x":"depend v.依靠（同根 pend 挂）·pend v.待定（少用）","h":"","a":1663.167,"b":1677.439,"d":14.272,"src":"audio/words/s1_101.mp3"},{"i":"s1_102","l":"91","w":"appendix","st":false,"r":"pend","p":"/əˈpendɪks/","c":"see the appendix（见附录）","x":"append v.附加· appendices n.复数· appendicitis n.阑尾炎","h":"","a":1677.439,"b":1695.472,"d":18.033,"src":"audio/words/s1_102.mp3"},{"i":"s1_103","l":"92","w":"compensate","st":true,"r":"pend","p":"/ˈkɑːmpenseɪt/","c":"compensate for the loss（赔偿损失）","x":"compensation n.补偿；赔偿金·compensatory adj.补偿性的","h":"","a":1695.472,"b":1712.209,"d":16.737,"src":"audio/words/s1_103.mp3"},{"i":"s1_104","l":"补","w":"pension","st":true,"r":"pend","p":"/ˈpenʃn/","c":"live on a pension（靠养老金生活）固定搭配","x":"pensioner n.领养老金者·pensionable adj.可领养老金的","h":"","a":1712.209,"b":1727.039,"d":14.83,"src":"audio/words/s1_104.mp3"},{"i":"s1_105","l":"93","w":"reverse","st":true,"r":"vert","p":"/rɪˈvɜːrs/","c":"in reverse order（按相反顺序）","x":"reversal n.逆转· reversible adj.可逆的· reversibly adv.可逆地·irreversible adj.不可逆的","h":"","a":1727.039,"b":1745.23,"d":18.191,"src":"audio/words/s1_105.mp3"},{"i":"s1_106","l":"94","w":"advertise","st":true,"r":"vert","p":"/ˈædvərtaɪz/","c":"advertise online（在网上做广告）","x":"advertisement n.广告· advertisern.广告商· advertising n.广告业","h":"","a":1745.23,"b":1763.55,"d":18.32,"src":"audio/words/s1_106.mp3"},{"i":"s1_107","l":"95","w":"universe","st":true,"r":"vert","p":"/ˈjuːnɪvɜːrs/","c":"the whole universe（整个宇宙）","x":"universal adj.普遍的；全世界的·universally adv.普遍地· university n.大学（同源）","h":"","a":1763.55,"b":1781.155,"d":17.605,"src":"audio/words/s1_107.mp3"},{"i":"s1_108","l":"96","w":"convert","st":true,"r":"vert","p":"v. /kənˈvɜːrt/ · n. /ˈkɑːnvɜːrt/","c":"convert yen to yuan（把日元换成人民币）","x":"conversion n.转换· convertibleadj.可转换的n.敞篷车· converter n.转换器","h":"音频：先读 must convert 的读法，拓展前加读 that convert","a":1781.155,"b":1797.314,"d":16.159,"src":"audio/words/s1_108.mp3"},{"i":"s1_109","l":"97","w":"divert","st":false,"r":"vert","p":"/dɪˈvɜːrt/","c":"divert attention（转移注意力）","x":"diversion n.转移；绕行路线·diversionary adj.转移注意力的","h":"","a":1797.314,"b":1812.197,"d":14.883,"src":"audio/words/s1_109.mp3"},{"i":"s1_110","l":"98","w":"version","st":true,"r":"vert","p":"/ˈvɜːrʒn/","c":"the latest version（最新版本）","x":"versatile adj.多功能的（同根）·versions n.复数","h":"","a":1812.197,"b":1826.783,"d":14.586,"src":"audio/words/s1_110.mp3"},{"i":"s1_111","l":"99","w":"diverse","st":true,"r":"vert","p":"/dɪˈvɜːrs/","c":"a diverse range of products（种类丰富的产品）","x":"diversity n.多样性· diversify v.使多样化· diversely adv.多样地·diversification n.多样化","h":"","a":1826.783,"b":1845.333,"d":18.55,"src":"audio/words/s1_111.mp3"},{"i":"s1_112","l":"100","w":"versatile","st":false,"r":"vert","p":"/ˈvɜːrsətl/","c":"a versatile bag（多用途的包）","x":"versatility n.多功能性· versatilelyadv.多才多艺地","h":"","a":1845.333,"b":1860.857,"d":15.524,"src":"audio/words/s1_112.mp3"},{"i":"s1_113","l":"补","w":"anniversary","st":true,"r":"vert","p":"/ˌænɪˈvɜːrsəri/","c":"wedding anniversary（结婚纪念日）固定搭配","x":"annual adj.每年的（同根 ann 年）·annually adv.每年","h":"","a":1860.857,"b":1877.304,"d":16.447,"src":"audio/words/s1_113.mp3"},{"i":"s1_114","l":"101","w":"erupt","st":false,"r":"rupt","p":"/ɪˈrʌpt/","c":"the volcano erupted（火山爆发了）","x":"eruption n.爆发；喷发· eruptiveadj.爆发性的","h":"","a":1877.304,"b":1892.451,"d":15.147,"src":"audio/words/s1_114.mp3"},{"i":"s1_115","l":"102","w":"interrupt","st":true,"r":"rupt","p":"/ˌɪntəˈrʌpt/","c":"Sorry to interrupt.（抱歉打断一下。）","x":"interruption n.打断；中断·uninterrupted adj.不间断的","h":"","a":1892.451,"b":1908.263,"d":15.812,"src":"audio/words/s1_115.mp3"},{"i":"s1_116","l":"103","w":"bankrupt","st":false,"r":"rupt","p":"/ˈbæŋkrʌpt/","c":"go bankrupt（破产）","x":"bankruptcy n.破产· bankrupt v.使破产","h":"","a":1908.263,"b":1923.385,"d":15.122,"src":"audio/words/s1_116.mp3"},{"i":"s1_117","l":"104","w":"disrupt","st":false,"r":"rupt","p":"/dɪsˈrʌpt/","c":"disrupt the supply chain（扰乱供应链）","x":"disruption n.扰乱· disruptiveadj.破坏性的· disruptively adv.扰乱性地","h":"","a":1923.385,"b":1940.472,"d":17.087,"src":"audio/words/s1_117.mp3"},{"i":"s1_118","l":"105","w":"corrupt","st":true,"r":"rupt","p":"/kəˈrʌpt/","c":"a corrupt official（贪官）","x":"corruption n.腐败· corruptibleadj.易腐败的· corruptly adv.腐败地","h":"","a":1940.472,"b":1955.943,"d":15.471,"src":"audio/words/s1_118.mp3"},{"i":"s1_119","l":"106","w":"abrupt","st":false,"r":"rupt","p":"/əˈbrʌpt/","c":"an abrupt stop（突然停下）","x":"abruptly adv.突然地· abruptnessn.突然；唐突","h":"","a":1955.943,"b":1971.212,"d":15.269,"src":"audio/words/s1_119.mp3"},{"i":"s1_120","l":"107","w":"route","st":true,"r":"rupt","p":"/raʊt/ · /ruːt/","c":"the best route（最佳路线）","x":"router n.路由器· routing n.路线安排· routine n.日常（同源）","h":"音频：先读 rout 的读法，拓展前加读 root","a":1971.212,"b":1986.675,"d":15.463,"src":"audio/words/s1_120.mp3"},{"i":"s1_121","l":"补","w":"rupture","st":false,"r":"rupt","p":"/ˈrʌptʃər/","c":"a pipe rupture（水管破裂）固定搭配","x":"rupture n./v.同形· disrupt v.扰乱（同根）","h":"","a":1986.675,"b":2001.348,"d":14.673,"src":"audio/words/s1_121.mp3"},{"i":"s1_122","l":"108","w":"include","st":true,"r":"clud","p":"/ɪnˈkluːd/","c":"shipping included（含运费）","x":"inclusion n.包含· inclusive adj.包容的；包括的· including prep.包括·inclusively adv.包括在内地","h":"","a":2001.348,"b":2018.279,"d":16.931,"src":"audio/words/s1_122.mp3"},{"i":"s1_123","l":"109","w":"exclude","st":true,"r":"clud","p":"/ɪkˈskluːd/","c":"exclude tax（不含税）","x":"exclusion n.排除· exclusive adj.独有的· exclusively adv.专门地","h":"","a":2018.279,"b":2035.088,"d":16.809,"src":"audio/words/s1_123.mp3"},{"i":"s1_124","l":"110","w":"conclude","st":true,"r":"clud","p":"/kənˈkluːd/","c":"conclude a meeting（结束会议）","x":"conclusion n.结论· conclusiveadj.决定性的· conclusively adv.确定地","h":"","a":2035.088,"b":2051.299,"d":16.211,"src":"audio/words/s1_124.mp3"},{"i":"s1_125","l":"111","w":"disclose","st":true,"r":"clud","p":"/dɪsˈkloʊz/","c":"disclose information（披露信息）","x":"disclosure n.披露· undisclosedadj.未透露的","h":"","a":2051.299,"b":2068.315,"d":17.016,"src":"audio/words/s1_125.mp3"},{"i":"s1_126","l":"112","w":"exclusive","st":true,"r":"clud","p":"/ɪkˈskluːsɪv/","c":"an exclusive offer（独家优惠）","x":"exclude v.排除· exclusively adv.专门地· exclusivity n.独家性","h":"","a":2068.315,"b":2086.351,"d":18.036,"src":"audio/words/s1_126.mp3"},{"i":"s1_127","l":"113","w":"preclude","st":false,"r":"clud","p":"/prɪˈkluːd/","c":"preclude the possibility（排除可能性）","x":"preclusion n.排除· preclusiveadj.排除的","h":"","a":2086.351,"b":2101.782,"d":15.431,"src":"audio/words/s1_127.mp3"},{"i":"s1_128","l":"补","w":"conclusion","st":true,"r":"clud","p":"/kənˈkluːʒn/","c":"in conclusion（总之；最后）固定搭配","x":"conclude v.结束；断定·conclusive adj.决定性的· conclusivelyadv.确定地","h":"","a":2101.782,"b":2118.286,"d":16.504,"src":"audio/words/s1_128.mp3"},{"i":"s1_129","l":"114","w":"accept","st":true,"r":"cept","p":"/əkˈsept/","c":"accept credit cards（接受信用卡付款）","x":"acceptance n.接受· acceptableadj.可接受的· acceptably adv.可接受地· unacceptable adj.不可接受的","h":"","a":2118.286,"b":2135.968,"d":17.682,"src":"audio/words/s1_129.mp3"},{"i":"s1_130","l":"115","w":"except","st":true,"r":"cept","p":"/ɪkˈsept/","c":"except Sunday（周日除外）","x":"exception n.例外· exceptionaladj.杰出的· exceptionally adv.格外地","h":"","a":2135.968,"b":2152.291,"d":16.323,"src":"audio/words/s1_130.mp3"},{"i":"s1_131","l":"116","w":"deceive","st":false,"r":"cept","p":"/dɪˈsiːv/","c":"deceive customers（欺骗顾客）","x":"deception n.欺骗· deceptive adj.欺骗性的· deceptively adv.迷惑人地·deceit n.欺诈","h":"","a":2152.291,"b":2169.878,"d":17.587,"src":"audio/words/s1_131.mp3"},{"i":"s1_132","l":"117","w":"anticipate","st":true,"r":"cept","p":"/ænˈtɪsɪpeɪt/","c":"anticipate high demand（预计需求旺盛）","x":"anticipation n.预期；期待·anticipated adj.预期的· anticipatoryadj.预期的","h":"","a":2169.878,"b":2188.783,"d":18.905,"src":"audio/words/s1_132.mp3"},{"i":"s1_133","l":"118","w":"receive","st":true,"r":"cept","p":"/rɪˈsiːv/","c":"receive a package（收到包裹）","x":"receipt n.收据· reception n.接待；前台· receiver n.接收者· receptiveadj.乐于接受的","h":"","a":2188.783,"b":2206.469,"d":17.686,"src":"audio/words/s1_133.mp3"},{"i":"s1_134","l":"119","w":"perceive","st":true,"r":"cept","p":"/pərˈsiːv/","c":"perceive a change（察觉到变化）","x":"perception n.感知；看法·perceptive adj.有洞察力的· perceptibleadj.可察觉的","h":"","a":2206.469,"b":2223.082,"d":16.613,"src":"audio/words/s1_134.mp3"},{"i":"s1_135","l":"120","w":"capture","st":true,"r":"cept","p":"/ˈkæptʃər/","c":"capture a moment（捕捉瞬间）","x":"captive adj.被俘的n.俘虏·captivity n.囚禁· captor n.俘获者","h":"","a":2223.082,"b":2238.453,"d":15.371,"src":"audio/words/s1_135.mp3"},{"i":"s1_136","l":"121","w":"capable","st":true,"r":"cept","p":"/ˈkeɪpəbl/","c":"be capable of（有能力做……）","x":"capability n.能力· capacity n.容量· capably adv.能干地· incapable adj.无能力的","h":"","a":2238.453,"b":2255.165,"d":16.712,"src":"audio/words/s1_136.mp3"},{"i":"s1_137","l":"122","w":"participate","st":true,"r":"cept","p":"/pɑːrˈtɪsɪpeɪt/","c":"participate in a sale（参加促销活动）","x":"participation n.参与· participantn.参与者· participatory adj.参与式的","h":"","a":2255.165,"b":2273.07,"d":17.905,"src":"audio/words/s1_137.mp3"},{"i":"s1_138","l":"补","w":"concept","st":true,"r":"cept","p":"/ˈkɑːnsept/","c":"a new concept（新概念）固定搭配","x":"conceptual adj.概念的· conceivev.构想· conception n.构想·conceptually adv.概念上","h":"","a":2273.07,"b":2290.082,"d":17.012,"src":"audio/words/s1_138.mp3"},{"i":"s1_139","l":"123","w":"maintain","st":true,"r":"tain","p":"/meɪnˈteɪn/","c":"maintain good health（保持健康）","x":"maintenance n.维护；保养·maintainable adj.可维护的","h":"","a":2290.082,"b":2305.605,"d":15.523,"src":"audio/words/s1_139.mp3"},{"i":"s1_140","l":"124","w":"sustain","st":true,"r":"tain","p":"/səˈsteɪn/","c":"sustain growth（保持增长）","x":"sustainable adj.可持续的·sustainability n.可持续性· sustainablyadv.可持续地· sustenance n.食物；营养","h":"","a":2305.605,"b":2323.89,"d":18.285,"src":"audio/words/s1_140.mp3"},{"i":"s1_141","l":"125","w":"contain","st":true,"r":"tain","p":"/kənˈteɪn/","c":"contain vitamin C（含维生素C）","x":"container n.容器；集装箱·containment n.遏制","h":"","a":2323.89,"b":2339.539,"d":15.649,"src":"audio/words/s1_141.mp3"},{"i":"s1_142","l":"126","w":"content","st":true,"r":"tain","p":"n. /ˈkɑːntent/ · adj. /kənˈtent/","c":"content creator（内容创作者（博主））","x":"contented adj.满足的·contentment n.满足· contentedly adv.满足地","h":"音频：先读 that content 的读法，拓展前加读 I felt content","a":2339.539,"b":2356.259,"d":16.72,"src":"audio/words/s1_142.mp3"},{"i":"s1_143","l":"127","w":"retain","st":true,"r":"tain","p":"/rɪˈteɪn/","c":"retain moisture（保湿（锁住水分））","x":"retention n.保留；保持· retentiveadj.记性好的","h":"","a":2356.259,"b":2371.431,"d":15.172,"src":"audio/words/s1_143.mp3"},{"i":"s1_144","l":"128","w":"detain","st":false,"r":"tain","p":"/dɪˈteɪn/","c":"be detained by police（被警方拘留）","x":"detention n.拘留· detainee n.被拘留者","h":"","a":2371.431,"b":2386.834,"d":15.403,"src":"audio/words/s1_144.mp3"},{"i":"s1_145","l":"补","w":"obtain","st":true,"r":"tain","p":"/əbˈteɪn/","c":"obtain a visa（获得签证）固定搭配","x":"obtainable adj.可获得的·unobtainable adj.得不到的","h":"","a":2386.834,"b":2402.271,"d":15.437,"src":"audio/words/s1_145.mp3"},{"i":"s1_146","l":"129","w":"propose","st":true,"r":"pos","p":"/prəˈpoʊz/","c":"propose a plan（提出计划）","x":"proposal n.提议；求婚·proposition n.主张；提议","h":"","a":2402.271,"b":2417.732,"d":15.461,"src":"audio/words/s1_146.mp3"},{"i":"s1_147","l":"130","w":"expose","st":true,"r":"pos","p":"/ɪkˈspoʊz/","c":"be exposed to sunlight（暴露在阳光下）","x":"exposure n.暴露；曝光· exposedadj.暴露的· exposition n.博览会","h":"","a":2417.732,"b":2436.05,"d":18.318,"src":"audio/words/s1_147.mp3"},{"i":"s1_148","l":"131","w":"postpone","st":false,"r":"pos","p":"/poʊstˈpoʊn/","c":"postpone the meeting（推迟会议）","x":"postponement n.推迟","h":"","a":2436.05,"b":2451.429,"d":15.379,"src":"audio/words/s1_148.mp3"},{"i":"s1_149","l":"132","w":"position","st":true,"r":"pos","p":"/pəˈzɪʃn/","c":"apply for a position（申请职位）","x":"positional adj.位置的· positiveadj.积极的· positively adv.积极地·position v.定位","h":"","a":2451.429,"b":2468.362,"d":16.933,"src":"audio/words/s1_149.mp3"},{"i":"s1_150","l":"133","w":"compose","st":true,"r":"pos","p":"/kəmˈpoʊz/","c":"be composed of（由……组成）","x":"composition n.作文；作品·composer n.作曲家· composed adj.镇静的· composite adj.合成的","h":"","a":2468.362,"b":2485.73,"d":17.368,"src":"audio/words/s1_150.mp3"},{"i":"s1_151","l":"134","w":"component","st":true,"r":"pos","p":"/kəmˈpoʊnənt/","c":"electronic components（电子元件）","x":"compose v.组成· composition n.构成","h":"","a":2485.73,"b":2502.029,"d":16.299,"src":"audio/words/s1_151.mp3"},{"i":"s1_152","l":"135","w":"impose","st":true,"r":"pos","p":"/ɪmˈpoʊz/","c":"impose a tax（征税）","x":"imposition n.强加· imposing adj.壮观的","h":"","a":2502.029,"b":2518.241,"d":16.212,"src":"audio/words/s1_152.mp3"},{"i":"s1_153","l":"136","w":"oppose","st":true,"r":"pos","p":"/əˈpoʊz/","c":"strongly oppose（强烈反对）","x":"opposite adj.相反的n.对立面·opposition n.反对· opponent n.对手·opposed adj.反对的","h":"","a":2518.241,"b":2535.014,"d":16.773,"src":"audio/words/s1_153.mp3"},{"i":"s1_154","l":"137","w":"deposit","st":true,"r":"pos","p":"/dɪˈpɑːzɪt/","c":"pay a deposit（付定金/押金）","x":"depositor n.存款人· depositoryn.存放处","h":"","a":2535.014,"b":2550.89,"d":15.876,"src":"audio/words/s1_154.mp3"},{"i":"s1_155","l":"补","w":"purpose","st":true,"r":"pos","p":"/ˈpɜːrpəs/","c":"on purpose（故意地）固定搭配","x":"purposeful adj.有目的的·purposely adv.故意地· purposeless adj.无目的的","h":"","a":2550.89,"b":2567.287,"d":16.397,"src":"audio/words/s1_155.mp3"},{"i":"s1_156","l":"138","w":"extend","st":true,"r":"tend","p":"/ɪkˈstend/","c":"extend the deadline（延长截止日期）","x":"extension n.延长· extensive adj.广泛的· extensively adv.广泛地· extentn.程度","h":"","a":2567.287,"b":2585.429,"d":18.142,"src":"audio/words/s1_156.mp3"},{"i":"s1_157","l":"139","w":"attend","st":true,"r":"tend","p":"/əˈtend/","c":"attend a meeting（参加会议）","x":"attendance n.出席· attention n.注意· attendant n.服务员· attentiveadj.细心的","h":"","a":2585.429,"b":2602.277,"d":16.848,"src":"audio/words/s1_157.mp3"},{"i":"s1_158","l":"140","w":"pretend","st":true,"r":"tend","p":"/prɪˈtend/","c":"pretend to be asleep（假装睡着）","x":"pretense n.假装· pretender n.冒充者· pretentious adj.自命不凡的","h":"","a":2602.277,"b":2618.716,"d":16.439,"src":"audio/words/s1_158.mp3"},{"i":"s1_159","l":"141","w":"intend","st":true,"r":"tend","p":"/ɪnˈtend/","c":"intend to buy（打算买）","x":"intention n.意图· intentional adj.故意的· intentionally adv.故意地·intent n.意图adj.专注的","h":"","a":2618.716,"b":2636.094,"d":17.378,"src":"audio/words/s1_159.mp3"},{"i":"s1_160","l":"142","w":"tension","st":true,"r":"tend","p":"/ˈtenʃn/","c":"reduce tension（缓解紧张）","x":"tense adj.紧张的v.使紧张·tensely adv.紧张地","h":"","a":2636.094,"b":2650.437,"d":14.343,"src":"audio/words/s1_160.mp3"},{"i":"s1_161","l":"143","w":"intense","st":true,"r":"tend","p":"/ɪnˈtens/","c":"intense heat（酷热）","x":"intensity n.强度· intensive adj.密集的· intensely adv.强烈地· intensifyv.加强","h":"","a":2650.437,"b":2667.977,"d":17.54,"src":"audio/words/s1_161.mp3"},{"i":"s1_162","l":"144","w":"tendency","st":true,"r":"tend","p":"/ˈtendənsi/","c":"have a tendency to（有……的倾向）","x":"tend v.倾向于· tendencies n.复数","h":"","a":2667.977,"b":2683.036,"d":15.059,"src":"audio/words/s1_162.mp3"},{"i":"s1_163","l":"145","w":"tent","st":true,"r":"tend","p":"/tent/","c":"set up a tent（搭帐篷）","x":"tend v.伸展（同根）· tents n.复数","h":"","a":2683.036,"b":2696.367,"d":13.331,"src":"audio/words/s1_163.mp3"},{"i":"s1_164","l":"补","w":"extent","st":true,"r":"tend","p":"/ɪkˈstent/","c":"to some extent（在某种程度上）固定搭配","x":"extend v.延长· extensive adj.广泛的· extension n.延长","h":"","a":2696.367,"b":2713.016,"d":16.649,"src":"audio/words/s1_164.mp3"},{"i":"s1_165","l":"146","w":"resist","st":true,"r":"sist","p":"/rɪˈzɪst/","c":"resist temptation（抵制诱惑）","x":"resistance n.抵抗· resistant adj.抵抗的；耐…的· irresistible adj.无法抗拒的","h":"","a":2713.016,"b":2730.393,"d":17.377,"src":"audio/words/s1_165.mp3"},{"i":"s1_166","l":"147","w":"persist","st":true,"r":"sist","p":"/pərˈsɪst/","c":"the pain persists（疼痛持续）","x":"persistent adj.坚持的·persistence n.毅力· persistently adv.坚持不懈地","h":"","a":2730.393,"b":2747.263,"d":16.87,"src":"audio/words/s1_166.mp3"},{"i":"s1_167","l":"148","w":"obstacle","st":false,"r":"sist","p":"/ˈɑːbstəkl/","c":"overcome an obstacle（克服障碍）","x":"obstruct v.阻碍（相关词）·obstacles n.复数","h":"","a":2747.263,"b":2763.38,"d":16.117,"src":"audio/words/s1_167.mp3"},{"i":"s1_168","l":"149","w":"assist","st":true,"r":"sist","p":"/əˈsɪst/","c":"assist customers（协助顾客）","x":"assistance n.帮助· assistant n.助手adj.助理的","h":"","a":2763.38,"b":2779.185,"d":15.805,"src":"audio/words/s1_168.mp3"},{"i":"s1_169","l":"150","w":"consist","st":true,"r":"sist","p":"/kənˈsɪst/","c":"consist of（由……组成）","x":"consistent adj.一致的·consistency n.一致性· consistently adv.一贯地· inconsistent adj.不一致的","h":"","a":2779.185,"b":2797.144,"d":17.959,"src":"audio/words/s1_169.mp3"},{"i":"s1_170","l":"151","w":"exist","st":true,"r":"sist","p":"/ɪɡˈzɪst/","c":"Does it exist?（它存在吗？）","x":"existence n.存在· existing adj.现有的· existent adj.存在的· nonexistentadj.不存在的","h":"","a":2797.144,"b":2814.593,"d":17.449,"src":"audio/words/s1_170.mp3"},{"i":"s1_171","l":"152","w":"substitute","st":true,"r":"sist","p":"/ˈsʌbstɪtuːt/","c":"a sugar substitute（代糖）","x":"substitution n.代替·substitutable adj.可替代的","h":"","a":2814.593,"b":2831.505,"d":16.912,"src":"audio/words/s1_171.mp3"},{"i":"s1_172","l":"153","w":"distant","st":true,"r":"sist","p":"/ˈdɪstənt/","c":"a distant city（遥远的城市）","x":"distance n.距离· distantly adv.遥远地· distance v.疏远","h":"","a":2831.505,"b":2846.473,"d":14.968,"src":"audio/words/s1_172.mp3"},{"i":"s1_173","l":"补","w":"insist","st":true,"r":"sist","p":"/ɪnˈsɪst/","c":"固定搭配insist on（坚持……）","x":"insistence n.坚持· insistent adj.坚持的· insistently adv.坚持地","h":"","a":2846.473,"b":2863.334,"d":16.861,"src":"audio/words/s1_173.mp3"},{"i":"s1_174","l":"154","w":"exceed","st":true,"r":"ced","p":"/ɪkˈsiːd/","c":"exceed expectations（超出预期）","x":"excess n.过量· excessive adj.过度的· excessively adv.过度地","h":"","a":2863.334,"b":2880.539,"d":17.205,"src":"audio/words/s1_174.mp3"},{"i":"s1_175","l":"155","w":"excess","st":true,"r":"ced","p":"n. /ˈekses/ · adj. /ɪkˈses/","c":"excess baggage（超重行李）","x":"exceed v.超过· excessive adj.过度的· excessively adv.过度地","h":"音频：先读 excess 的读法，拓展前加读 excess baggage","a":2880.539,"b":2898.348,"d":17.809,"src":"audio/words/s1_175.mp3"},{"i":"s1_176","l":"156","w":"succeed","st":true,"r":"ced","p":"/səkˈsiːd/","c":"succeed in business（生意成功）","x":"success n.成功· successful adj.成功的· successfully adv.成功地·succession n.继承· successor n.继任者","h":"","a":2898.348,"b":2917.573,"d":19.225,"src":"audio/words/s1_176.mp3"},{"i":"s1_177","l":"157","w":"success","st":true,"r":"ced","p":"/səkˈses/","c":"a big success（巨大的成功）","x":"succeed v.成功· successful adj.成功的· successfully adv.成功地·unsuccessful adj.不成功的","h":"","a":2917.573,"b":2936.241,"d":18.668,"src":"audio/words/s1_177.mp3"},{"i":"s1_178","l":"158","w":"precede","st":true,"r":"ced","p":"/prɪˈsiːd/","c":"precede the event（在活动之前）","x":"precedent n.先例· preceding adj.之前的· precedence n.优先","h":"","a":2936.241,"b":2952.777,"d":16.536,"src":"audio/words/s1_178.mp3"},{"i":"s1_179","l":"159","w":"proceed","st":true,"r":"ced","p":"/prəˈsiːd/","c":"proceed to checkout（去结账）","x":"procedure n.程序· proceeds n.收益· process n.过程","h":"","a":2952.777,"b":2969.089,"d":16.312,"src":"audio/words/s1_179.mp3"},{"i":"s1_180","l":"160","w":"process","st":true,"r":"ced","p":"/ˈprɑːses/","c":"process an order（处理订单）","x":"processor n.处理器· processionn.队伍· processed adj.加工过的","h":"","a":2969.089,"b":2985.365,"d":16.276,"src":"audio/words/s1_180.mp3"},{"i":"s1_181","l":"161","w":"access","st":true,"r":"ced","p":"/ˈækses/","c":"have access to（可以使用/进入……）","x":"accessible adj.可进入的·accessibility n.无障碍· accessory n.配件","h":"","a":2985.365,"b":3002.147,"d":16.782,"src":"audio/words/s1_181.mp3"},{"i":"s1_182","l":"补","w":"necessary","st":true,"r":"ced","p":"/ˈnesəseri/","c":"if necessary（必要时）固定搭配","x":"necessity n.必需品· necessarilyadv.必然地· necessitate v.使成为必要·unnecessary adj.不必要的","h":"","a":3002.147,"b":3021.055,"d":18.908,"src":"audio/words/s1_182.mp3"},{"i":"s1_183","l":"162","w":"progress","st":true,"r":"gress","p":"n. /ˈprɑːɡres/ · v. /prəˈɡres/","c":"make progress（取得进步）","x":"progression n.进展· progressiveadj.进步的；渐进的· progressively adv.逐步地","h":"音频：先读 that progress 的读法，拓展前加读 must progress","a":3021.055,"b":3038.473,"d":17.418,"src":"audio/words/s1_183.mp3"},{"i":"s1_184","l":"163","w":"aggressive","st":true,"r":"gress","p":"/əˈɡresɪv/","c":"aggressive marketing（激进的营销）","x":"aggression n.侵略· aggressivelyadv.激进地· aggressor n.侵略者","h":"","a":3038.473,"b":3055.954,"d":17.481,"src":"audio/words/s1_184.mp3"},{"i":"s1_185","l":"164","w":"graduate","st":true,"r":"gress","p":"v. /ˈɡrædʒueɪt/ · n. /ˈɡrædʒuət/","c":"graduate from college（大学毕业）","x":"graduation n.毕业（典礼）·graduated adj.分等级的","h":"音频：先读 must graduate 的读法，拓展前加读 that graduate","a":3055.954,"b":3072.682,"d":16.728,"src":"audio/words/s1_185.mp3"},{"i":"s1_186","l":"165","w":"congress","st":true,"r":"gress","p":"/ˈkɑːŋɡrəs/","c":"the US Congress（美国国会）","x":"congressional adj.国会的·congressman n.国会议员","h":"","a":3072.682,"b":3088.884,"d":16.202,"src":"audio/words/s1_186.mp3"},{"i":"s1_187","l":"166","w":"grade","st":true,"r":"gress","p":"/ɡreɪd/","c":"first grade（一年级）","x":"gradual adj.逐渐的· graduallyadv.逐渐地· grading n.评分","h":"","a":3088.884,"b":3103.838,"d":14.954,"src":"audio/words/s1_187.mp3"},{"i":"s1_188","l":"167","w":"gradual","st":true,"r":"gress","p":"/ˈɡrædʒuəl/","c":"a gradual change（逐渐的变化）","x":"gradually adv.逐渐地· grade n.等级","h":"","a":3103.838,"b":3119.123,"d":15.285,"src":"audio/words/s1_188.mp3"},{"i":"s1_189","l":"168","w":"degree","st":true,"r":"gress","p":"/dɪˈɡriː/","c":"30 degrees（30 度）","x":"grade n.等级（同根）· degrees n.复数","h":"","a":3119.123,"b":3133.84,"d":14.717,"src":"audio/words/s1_189.mp3"},{"i":"s1_190","l":"补","w":"ingredient","st":true,"r":"gress","p":"/ɪnˈɡriːdiənt/","c":"natural ingredients（天然成分）固定搭配","x":"progress n./v.进步（同根 gress 迈）","h":"","a":3133.84,"b":3149.711,"d":15.871,"src":"audio/words/s1_190.mp3"},{"i":"s1_191","l":"169","w":"prevent","st":true,"r":"ven","p":"/prɪˈvent/","c":"prevent wrinkles（预防皱纹）","x":"prevention n.预防· preventiveadj.预防的· preventable adj.可预防的","h":"","a":3149.711,"b":3165.27,"d":15.559,"src":"audio/words/s1_191.mp3"},{"i":"s1_192","l":"170","w":"invent","st":true,"r":"ven","p":"/ɪnˈvent/","c":"invent a machine（发明一台机器）","x":"invention n.发明· inventor n.发明家· inventive adj.有创意的","h":"","a":3165.27,"b":3181.118,"d":15.848,"src":"audio/words/s1_192.mp3"},{"i":"s1_193","l":"171","w":"revenue","st":true,"r":"ven","p":"/ˈrevənuː/","c":"sales revenue（销售收入）","x":"venue n.场地（同根）· revenues n.复数","h":"","a":3181.118,"b":3195.951,"d":14.833,"src":"audio/words/s1_193.mp3"},{"i":"s1_194","l":"172","w":"event","st":true,"r":"ven","p":"/ɪˈvent/","c":"a live-streaming event（直播活动）","x":"eventful adj.多事的· eventualadj.最终的· eventually adv.最终","h":"","a":3195.951,"b":3211.511,"d":15.56,"src":"audio/words/s1_194.mp3"},{"i":"s1_195","l":"173","w":"adventure","st":true,"r":"ven","p":"/ədˈventʃər/","c":"a great adventure（一场大冒险）","x":"adventurous adj.爱冒险的·adventurer n.冒险家","h":"","a":3211.511,"b":3227.341,"d":15.83,"src":"audio/words/s1_195.mp3"},{"i":"s1_196","l":"174","w":"convenient","st":true,"r":"ven","p":"/kənˈviːniənt/","c":"convenient to use（使用方便）","x":"convenience n.方便·conveniently adv.方便地· inconvenientadj.不方便的","h":"","a":3227.341,"b":3244.431,"d":17.09,"src":"audio/words/s1_196.mp3"},{"i":"s1_197","l":"175","w":"avenue","st":true,"r":"ven","p":"/ˈævənuː/","c":"Fifth Avenue（第五大道）","x":"venue n.场地（同根）· avenues n.复数","h":"","a":3244.431,"b":3258.74,"d":14.309,"src":"audio/words/s1_197.mp3"},{"i":"s1_198","l":"176","w":"intervene","st":true,"r":"ven","p":"/ˌɪntərˈviːn/","c":"intervene in the market（干预市场）","x":"intervention n.干预·interventionist adj.干预主义的","h":"","a":3258.74,"b":3274.931,"d":16.191,"src":"audio/words/s1_198.mp3"},{"i":"s1_199","l":"补","w":"venue","st":true,"r":"ven","p":"/ˈvenjuː/","c":"a concert venue（音乐会场地）固定搭配","x":"event n.活动（同根）· venues n.复数","h":"","a":3274.931,"b":3289.578,"d":14.647,"src":"audio/words/s1_199.mp3"},{"i":"s1_200","l":"177","w":"current","st":true,"r":"cur","p":"/ˈkɜːrənt/","c":"current price（当前价格）","x":"currently adv.目前· currency n.货币","h":"","a":3289.578,"b":3303.873,"d":14.295,"src":"audio/words/s1_200.mp3"},{"i":"s1_201","l":"178","w":"occur","st":true,"r":"cur","p":"/əˈkɜːr/","c":"It occurred to me（我突然想到）","x":"occurrence n.发生；事件·recurring adj.反复出现的","h":"","a":3303.873,"b":3318.598,"d":14.725,"src":"audio/words/s1_201.mp3"},{"i":"s1_202","l":"179","w":"excursion","st":false,"r":"cur","p":"/ɪkˈskɜːrʒn/","c":"go on an excursion（去短途旅行）","x":"cursor n.光标（同根 cur 跑）·excursions n.复数","h":"","a":3318.598,"b":3335.041,"d":16.443,"src":"audio/words/s1_202.mp3"},{"i":"s1_203","l":"180","w":"currency","st":true,"r":"cur","p":"/ˈkɜːrənsi/","c":"foreign currency（外币）","x":"current adj.流通的；当前的·currently adv.目前","h":"","a":3335.041,"b":3350.033,"d":14.992,"src":"audio/words/s1_203.mp3"},{"i":"s1_204","l":"181","w":"recur","st":false,"r":"cur","p":"/rɪˈkɜːr/","c":"the pain may recur（疼痛可能复发）","x":"recurrence n.复发· recurrent adj.反复出现的· recurring adj.循环的","h":"","a":3350.033,"b":3366.299,"d":16.266,"src":"audio/words/s1_204.mp3"},{"i":"s1_205","l":"182","w":"course","st":true,"r":"cur","p":"/kɔːrs/","c":"of course（当然）","x":"coursework n.课程作业· coursesn.复数","h":"","a":3366.299,"b":3380.707,"d":14.408,"src":"audio/words/s1_205.mp3"},{"i":"s1_206","l":"补","w":"curriculum","st":false,"r":"cur","p":"/kəˈrɪkjələm/","c":"the school curriculum（学校课程）固定搭配","x":"curricula n.复数· curricular adj.课程的· extracurricular adj.课外的","h":"","a":3380.707,"b":3398.175,"d":17.468,"src":"audio/words/s1_206.mp3"},{"i":"s1_207","l":"183","w":"respect","st":true,"r":"spect","p":"/rɪˈspekt/","c":"in this respect（在这方面）","x":"respectful adj.尊敬他人的·respectable adj.体面的· respectfullyadv.恭敬地· respective adj.各自的","h":"","a":3398.175,"b":3415.973,"d":17.798,"src":"audio/words/s1_207.mp3"},{"i":"s1_208","l":"184","w":"suspect","st":true,"r":"spect","p":"v. /səˈspekt/ · n. /ˈsʌspekt/","c":"the main suspect（主要嫌疑人）","x":"suspicion n.怀疑· suspicious adj.可疑的· suspiciously adv.可疑地","h":"音频：先读 must suspect 的读法，拓展前加读 that suspect","a":3415.973,"b":3433.367,"d":17.394,"src":"audio/words/s1_208.mp3"},{"i":"s1_209","l":"185","w":"perspective","st":true,"r":"spect","p":"/pərˈspektɪv/","c":"from my perspective（在我看来）","x":"prospect n.前景（同根）·perspectives n.复数","h":"","a":3433.367,"b":3449.81,"d":16.443,"src":"audio/words/s1_209.mp3"},{"i":"s1_210","l":"186","w":"inspect","st":true,"r":"spect","p":"/ɪnˈspekt/","c":"inspect the goods（验货）","x":"inspection n.检查· inspector n.检查员","h":"","a":3449.81,"b":3465.975,"d":16.165,"src":"audio/words/s1_210.mp3"},{"i":"s1_211","l":"187","w":"expect","st":true,"r":"spect","p":"/ɪkˈspekt/","c":"as expected（正如预料的）","x":"expectation n.期待· expectedadj.预期的· unexpected adj.意外的·unexpectedly adv.出乎意料地","h":"","a":3465.975,"b":3484.048,"d":18.073,"src":"audio/words/s1_211.mp3"},{"i":"s1_212","l":"188","w":"prospect","st":true,"r":"spect","p":"n. /ˈprɑːspekt/ · v. /prəˈspekt/","c":"future prospects（未来前景）","x":"prospective adj.未来的；预期的·prospector n.勘探者","h":"音频：先读 that prospect 的读法，拓展前加读 must prospect","a":3484.048,"b":3501.056,"d":17.008,"src":"audio/words/s1_212.mp3"},{"i":"s1_213","l":"189","w":"aspect","st":true,"r":"spect","p":"/ˈæspekt/","c":"every aspect of life（生活的方方面面）","x":"respect n.方面（同根）· aspects n.复数","h":"","a":3501.056,"b":3516.877,"d":15.821,"src":"audio/words/s1_213.mp3"},{"i":"s1_214","l":"190","w":"spectator","st":false,"r":"spect","p":"/ˈspekteɪtər/","c":"spectator sports（观赏性运动）","x":"spectate v.观看· spectacle n.壮观景象· spectacular adj.壮观的","h":"","a":3516.877,"b":3533.832,"d":16.955,"src":"audio/words/s1_214.mp3"},{"i":"s1_215","l":"191","w":"retrospect","st":false,"r":"spect","p":"/ˈretrəspekt/","c":"in retrospect（回想起来）","x":"retrospective adj.回顾的n.回顾展· retrospectively adv.回顾地","h":"","a":3533.832,"b":3551.186,"d":17.354,"src":"audio/words/s1_215.mp3"},{"i":"s1_216","l":"补","w":"spectacular","st":true,"r":"spect","p":"/spekˈtækjələr/","c":"固定a spectacular view（壮观的景色）搭配","x":"spectacle n.景象· spectacularlyadv.壮观地","h":"","a":3551.186,"b":3569.147,"d":17.961,"src":"audio/words/s1_216.mp3"},{"i":"s1_217","l":"附1","w":"instruction","st":false,"r":"附录","p":"/ɪnˈstrʌkʃn/","c":"read the instructions（阅读说明书）","x":"instruct v.指导· instructive adj.有教育意义的· instructor n.教练","h":"","a":3569.147,"b":3586.64,"d":17.493,"src":"audio/words/s1_217.mp3"},{"i":"s1_218","l":"附2","w":"sustainable","st":false,"r":"附录","p":"/səˈsteɪnəbl/","c":"sustainable development（可持续发展）","x":"sustain v.维持· sustainability n.可持续性· sustainably adv.可持续地","h":"","a":3586.64,"b":3604.565,"d":17.925,"src":"audio/words/s1_218.mp3"},{"i":"s1_219","l":"附3","w":"irreversible","st":false,"r":"附录","p":"/ˌɪrɪˈvɜːrsəbl/","c":"irreversible damage（不可逆的损伤）","x":"reversible adj.可逆的·irreversibly adv.不可逆地· reverse v.倒转","h":"","a":3604.565,"b":3622.409,"d":17.844,"src":"audio/words/s1_219.mp3"},{"i":"s1_220","l":"附4","w":"intercept","st":false,"r":"附录","p":"/ˌɪntərˈsept/","c":"intercept a pass（拦截传球）","x":"interception n.拦截· interceptorn.拦截机","h":"","a":3622.409,"b":3638.357,"d":15.948,"src":"audio/words/s1_220.mp3"},{"i":"s1_221","l":"附5","w":"deport","st":false,"r":"附录","p":"/dɪˈpɔːrt/","c":"be deported（被驱逐出境）","x":"deportation n.驱逐出境·deportee n.被驱逐者","h":"","a":3638.357,"b":3653.581,"d":15.224,"src":"audio/words/s1_221.mp3"},{"i":"s1_222","l":"附6","w":"convene","st":false,"r":"附录","p":"/kənˈviːn/","c":"convene a meeting（召开会议）","x":"convention n.大会；惯例·conventional adj.传统的· conventionallyadv.按惯例","h":"","a":3653.581,"b":3669.84,"d":16.259,"src":"audio/words/s1_222.mp3"}];
+const SET_SRC = "audio/set1.mp3";
+const SPRITE_ONLY = true;
+const au = document.getElementById('au');
+const resumeBar = document.getElementById('resume');
+const seek = document.getElementById('seek');
+const bufEl = document.getElementById('buf');
+
+let items = [];
+let mode = '';
+let curIdx = -1;
+let loopWord = false;
+let dragging = false;
+let queue = [];      // item indices for word-file playback, or null if using set sprite
+let qPos = 0;
+let useSprite = false;
+let stopAt = null;   // sprite mode end (null = till end of file)
+let unlocked = false;
+let pendingSeek = null;
+let blocked = false;
+
+function fmt(t){t=Math.max(0,t|0);const h=(t/3600)|0,m=((t%3600)/60)|0,s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function setSrc(src, preload){
+  if(au.dataset.src !== src){
+    au.src = src;
+    au.dataset.src = src;
+    if(preload !== false) au.load();
+    return true;
+  }
+  return false;
+}
+
+function tryPlay(){
+  const p = au.play();
+  if(p && p.then){
+    p.then(()=>{ unlocked = true; hideResume(); }).catch(err=>{
+      blocked = true;
+      resumeBar.style.display = 'block';
+    });
+  } else {
+    unlocked = true;
+    hideResume();
+  }
+}
+function hideResume(){ blocked=false; resumeBar.style.display='none'; }
+
+// Must be called from a user-gesture stack (click/touch).
+function playFromGesture(){
+  // Calling play() synchronously keeps iOS Safari in the user-activation window.
+  tryPlay();
+}
+
+function afterMeta(fn){
+  if(au.readyState >= 1){ fn(); return; }
+  au.addEventListener('loadedmetadata', fn, {once:true});
+}
+
+function highlight(i, scroll){
+  if(curIdx>=0 && curIdx!==i){
+    const o=document.getElementById('c'+curIdx);
+    if(o) o.classList.remove('cur');
+  }
+  curIdx=i;
+  if(i>=0){
+    const c=document.getElementById('c'+i);
+    if(c){
+      c.classList.add('cur');
+      if(scroll && !c.classList.contains('hide')) c.scrollIntoView({block:'center',behavior:'smooth'});
+    }
+    document.getElementById('now').innerHTML='正在播放：<b>'+esc(items[i].w)+'</b>　'+esc(mode)+' <span id="buf"></span>';
+  }
+}
+
+function playOne(i){
+  if(SPRITE_ONLY){ playSprite(items[i].a, items[i].b-0.05, '单词：'+items[i].w, i); return; }
+  useSprite = false;
+  stopAt = null;
+  queue = [i];
+  qPos = 0;
+  mode = '单词：'+items[i].w;
+  pendingSeek = 0;
+  setSrc(items[i].src);
+  afterMeta(()=>{ au.currentTime = 0; });
+  playFromGesture();
+  highlight(i, true);
+  preloadNext();
+}
+
+function playQueue(indices, label, startAt){
+  if(!indices.length) return;
+  useSprite = false;
+  stopAt = null;
+  queue = indices;
+  qPos = startAt || 0;
+  mode = label;
+  const i = queue[qPos];
+  pendingSeek = 0;
+  setSrc(items[i].src);
+  afterMeta(()=>{ au.currentTime = 0; });
+  playFromGesture();
+  highlight(i, true);
+  preloadNext();
+}
+
+function playSprite(start, end, label, fromIdx){
+  useSprite = true;
+  queue = [];
+  qPos = 0;
+  mode = label;
+  stopAt = (end==null) ? null : end;
+  pendingSeek = start;
+  setSrc(SET_SRC);
+  afterMeta(()=>{
+    try{ au.currentTime = start; }catch(e){}
+  });
+  playFromGesture();
+  if(fromIdx>=0) highlight(fromIdx, true);
+}
+
+function playRoot(r){
+  const s = items.map((e,i)=>({e,i})).filter(x=>x.e.r===r);
+  if(!s.length) return;
+  playSprite(s[0].e.a, s[s.length-1].e.b - 0.05, '词根连播：'+r, s[0].i);
+}
+
+function preloadNext(){
+  if(useSprite) return;
+  if(qPos+1 < queue.length){
+    const n = new Audio();
+    n.preload = 'auto';
+    n.src = items[queue[qPos+1]].src;
+    preloadNext._n = n;
+  }
+}
+
+function vis(){
+  const out=[];
+  items.forEach((e,i)=>{
+    const el=document.getElementById('c'+i);
+    if(el && !el.classList.contains('hide')) out.push(i);
+  });
+  return out;
+}
+
+function jump(i){
+  if(i<0||i>=items.length) return;
+  if(useSprite){
+    const keepEnd = stopAt;
+    const keepMode = mode;
+    // stay in sprite session (play-all / play-root)
+    pendingSeek = items[i].a;
+    afterMeta(()=>{ try{ au.currentTime = items[i].a; }catch(e){} });
+    playFromGesture();
+    highlight(i, true);
+    stopAt = keepEnd;
+    mode = keepMode;
+  } else if(mode.startsWith('单词') && queue.length<=1){
+    playOne(i);
+  } else if(queue.length){
+    // jump within / onto a queue
+    const at = queue.indexOf(i);
+    if(at>=0){ qPos=at; }
+    else { queue=[i]; qPos=0; mode='单词：'+items[i].w; }
+    pendingSeek = 0;
+    setSrc(items[i].src);
+    afterMeta(()=>{ au.currentTime=0; });
+    playFromGesture();
+    highlight(i, true);
+    preloadNext();
+  } else {
+    playOne(i);
+  }
+}
+
+function render(){
+  const L=document.getElementById('list');
+  let h='', r=null;
+  items.forEach((e,i)=>{
+    if(e.r!==r){
+      r=e.r;
+      h+=`<div class="root" data-root="${esc(r)}"><h2>${r==='附录'?'附录':'词根 '+esc(r)}</h2><button type="button" onclick="playRoot(${JSON.stringify(r)})">▶ 连播本词根</button></div>`;
+    }
+    h+=`<div class="card" id="c${i}" data-i="${i}"><button type="button" class="pl" onclick="playOne(${i})">▶</button><div><div><span class="lab">${esc(e.l)}</span>${e.st?'<span class="star">★</span>':''}<span class="w">${esc(e.w)}</span></div><div class="ipa">${esc(e.p)}</div>${e.c?`<div class="c"><i>搭配</i>${esc(e.c)}</div>`:''}${e.x?`<div class="x"><i>拓展</i>${esc(e.x)}</div>`:''}${e.h?`<div class="h">${esc(e.h)}</div>`:''}</div></div>`;
+  });
+  L.innerHTML=h;
+}
+
+function filt(){
+  const v=document.getElementById('q').value.trim().toLowerCase();
+  const shownRoots=new Set();
+  items.forEach((e,i)=>{
+    const hit=!v||e.w.toLowerCase().includes(v)||(e.c||'').toLowerCase().includes(v)||(e.x||'').toLowerCase().includes(v)||e.r.toLowerCase()===v;
+    const el=document.getElementById('c'+i);
+    if(el) el.classList.toggle('hide',!hit);
+    if(hit) shownRoots.add(e.r);
+  });
+  document.querySelectorAll('.root').forEach(d=>d.classList.toggle('hide',!shownRoots.has(d.dataset.root)));
+}
+
+function spriteIndex(t){
+  let i=-1;
+  for(let k=0;k<items.length;k++){
+    if(items[k].a<=t+0.02) i=k; else break;
+  }
+  return i;
+}
+
+function queueElapsed(){
+  let t=0;
+  for(let k=0;k<qPos;k++) t += items[queue[k]].d;
+  t += au.currentTime || 0;
+  return t;
+}
+function queueTotal(){
+  let t=0;
+  for(const i of queue) t += items[i].d;
+  return t;
+}
+function seekQueue(t){
+  let acc=0;
+  for(let k=0;k<queue.length;k++){
+    const d=items[queue[k]].d;
+    if(t <= acc+d || k===queue.length-1){
+      const off=Math.max(0, Math.min(d-0.05, t-acc));
+      qPos=k;
+      const i=queue[k];
+      pendingSeek=off;
+      setSrc(items[i].src);
+      afterMeta(()=>{ try{ au.currentTime=off; }catch(e){} });
+      playFromGesture();
+      highlight(i, true);
+      preloadNext();
+      return;
+    }
+    acc+=d;
+  }
+}
+
+function updateSeekBar(){
+  if(dragging) return;
+  let cur=0, tot=0;
+  if(useSprite){
+    cur=au.currentTime||0; tot=au.duration||0;
+  } else if(queue.length>1){
+    cur=queueElapsed(); tot=queueTotal();
+  } else {
+    cur=au.currentTime||0; tot=au.duration||items[curIdx>=0?curIdx:0]?.d||0;
+  }
+  if(tot>0){ seek.value=Math.round(cur/tot*1000); }
+  document.getElementById('t1').textContent=fmt(cur);
+  document.getElementById('t2').textContent=fmt(tot);
+}
+
+au.addEventListener('play',()=>{ document.getElementById('pp').textContent='⏸ 暂停'; hideResume(); });
+au.addEventListener('pause',()=>{ document.getElementById('pp').textContent='▶ 播放'; });
+au.addEventListener('waiting',()=>{ const b=document.getElementById('buf'); if(b) b.textContent='正在加载…'; });
+au.addEventListener('canplay',()=>{ const b=document.getElementById('buf'); if(b) b.textContent=''; });
+au.addEventListener('playing',()=>{ const b=document.getElementById('buf'); if(b) b.textContent=''; hideResume(); });
+
+au.addEventListener('ended',()=>{
+  if(useSprite){
+    if(loopWord && curIdx>=0 && mode.startsWith('单词')){
+      au.currentTime=items[curIdx].a;
+      tryPlay();
+      return;
+    }
+    return;
+  }
+  if(loopWord && curIdx>=0 && mode.startsWith('单词')){
+    au.currentTime=0;
+    tryPlay();
+    return;
+  }
+  if(qPos < queue.length-1){
+    qPos++;
+    const i=queue[qPos];
+    pendingSeek=0;
+    setSrc(items[i].src);
+    afterMeta(()=>{ au.currentTime=0; });
+    tryPlay(); // keep going without a new tap when possible
+    highlight(i, true);
+    preloadNext();
+  }
+});
+
+au.addEventListener('timeupdate',()=>{
+  if(useSprite){
+    const t=au.currentTime;
+    if(stopAt!==null && t>=stopAt){
+      if(loopWord && curIdx>=0 && mode.startsWith('单词')){
+        au.currentTime=items[curIdx].a;
+        return;
+      }
+      au.pause();
+      return;
+    }
+    const i=spriteIndex(t);
+    if(i!==curIdx) highlight(i, !au.paused);
+  }
+  updateSeekBar();
+});
+
+seek.addEventListener('input',()=>{
+  dragging=true;
+  let tot=0;
+  if(useSprite) tot=au.duration||0;
+  else if(queue.length>1) tot=queueTotal();
+  else tot=au.duration||0;
+  if(tot) document.getElementById('t1').textContent=fmt(seek.value/1000*tot);
+});
+seek.addEventListener('change',()=>{
+  dragging=false;
+  const ratio=seek.value/1000;
+  if(useSprite){
+    if(!au.duration) return;
+    const t=ratio*au.duration;
+    au.currentTime=t;
+    if(stopAt!==null && t>stopAt) stopAt=null; // same as original: seeking past the word continues
+    playFromGesture();
+  } else if(queue.length>1){
+    seekQueue(ratio*queueTotal());
+  } else if(au.duration){
+    au.currentTime=ratio*au.duration;
+    playFromGesture();
+  }
+});
+
+document.getElementById('all').onclick=()=>playSprite(items[0].a, null, '整套连播', 0);
+document.getElementById('pp').onclick=()=>{
+  if(!au.paused){ au.pause(); return; }
+  if(curIdx<0 && !au.dataset.src){
+    playSprite(items[0].a, null, '整套连播', 0);
+  } else {
+    playFromGesture();
+  }
+};
+document.getElementById('prev').onclick=()=>{
+  const i=Math.max(0,(curIdx<0?0:curIdx)-1);
+  jump(i);
+};
+document.getElementById('next').onclick=()=>{
+  const i=Math.min(items.length-1,(curIdx<0?-1:curIdx)+1);
+  jump(i);
+};
+document.getElementById('rep').onclick=e=>{
+  loopWord=!loopWord;
+  e.target.textContent='单词循环：'+(loopWord?'开':'关');
+};
+document.getElementById('resumebtn').onclick=()=>{ hideResume(); playFromGesture(); };
+
+const q=document.getElementById('q');
+q.addEventListener('input',filt);
+document.getElementById('clr').onclick=()=>{ q.value=''; filt(); };
+q.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const v=vis();
+    if(v.length) playOne(v[0]);
+    q.blur();
+  }
+});
+
+// expose for inline handlers
+window.playOne=playOne;
+window.playRoot=playRoot;
+
+items = DATA;
+document.getElementById('ttl').textContent = "词根地图·第一组（191 词＋补充＋附录，共 222 条）";
+render();
+filt();
+</script>
+</body>
+</html>

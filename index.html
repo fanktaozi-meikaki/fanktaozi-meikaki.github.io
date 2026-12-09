@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>词根地图 发音播放器 + 复习故事</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f4f6f8}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#222;padding:24px 18px calc(40px + env(safe-area-inset-top));padding-top:max(24px,env(safe-area-inset-top));-webkit-text-size-adjust:100%}
+h1{font-size:24px;margin:0 0 8px}
+.sub{color:#5b6b80;font-size:15px;line-height:1.6;margin:0 0 22px}
+a.card{display:block;background:#fff;border:1px solid #e1e4e8;border-radius:16px;padding:22px 18px;margin:0 0 14px;text-decoration:none;color:#222;box-shadow:0 1px 3px rgba(0,0,0,.04);-webkit-tap-highlight-color:transparent}
+a.card:active{background:#f3f7ff}
+.kicker{color:#1f6feb;font-size:13px;font-weight:600;letter-spacing:.04em}
+.name{font-size:22px;font-weight:700;margin:4px 0 6px}
+.meta{color:#5b6b80;font-size:15px;line-height:1.5}
+.arrow{float:right;color:#1f6feb;font-size:28px;line-height:48px}
+.note{margin-top:22px;color:#5b6b80;font-size:13px;line-height:1.65}
+</style>
+</head>
+<body>
+<h1>词根地图 发音播放器</h1>
+<p class="sub">用 iPhone 的 Safari 打开本页。点下面一套，即可搜索单词、单独播放，或按词根 / 整套连播。支持暂停、拖动进度、上一词 / 下一词，以及单词循环。</p>
+<!-- 发音组：复制下面整张 a.card 即可新增一组。新页面放在仓库根目录，mp3 放进 audio/，src 用相对路径 audio/文件名.mp3。 -->
+<a class="card" href="set1.html">
+  <span class="arrow">›</span>
+  <div class="kicker">SET 1</div>
+  <div class="name">第一组</div>
+  <div class="meta">191 个主词＋补充＋附录，共 222 条<br>约 61 分钟</div>
+</a>
+<a class="card" href="set2.html">
+  <span class="arrow">›</span>
+  <div class="kicker">SET 2</div>
+  <div class="name">第二组</div>
+  <div class="meta">207 个主词＋补充，共 232 条<br>约 62 分钟</div>
+</a>
+
+<p class="note">每个单词：男声 2 遍 → 女声 2 遍 → 女声 0.4 倍慢速 1 遍 → 女声读固定搭配和拓展。<br>请先点一下播放，手机才会出声（Safari 不允许自动播放）。锁屏后如果中断了，回到页面再点一次即可继续。</p>
+
+
+<!--STORIES-->
+<!-- 复习故事：复制下面整张 a.card 即可新增一篇。 -->
+<h1 style="margin-top:30px">复习故事</h1>
+<p class="sub">第一、二组单词编进两篇连续的故事里（Leo 和 Mia 一家从东京搬到新西兰）。红色是本组单词，可显示 / 隐藏中文。</p>
+<a class="card" href="story1.html">
+  <span class="arrow">›</span>
+  <div class="kicker">STORY 1 · 第一组 222 词</div>
+  <div class="name">A New Life Down Under</div>
+  <div class="meta">南半球的新生活 · 14 个场景 · 约 25 分钟<br>对话 + 旁白，点句子就能从那句开始听</div>
+</a>
+<a class="card" href="story2.html">
+  <span class="arrow">›</span>
+  <div class="kicker">STORY 2 · 第二组 232 词</div>
+  <div class="name">Finding Her Voice</div>
+  <div class="meta">找到自己的声音 · 14 个场景 · 约 25 分钟<br>对话 + 旁白，点句子就能从那句开始听</div>
+</a>
+<!--/STORIES-->
+</body>
+</html>
