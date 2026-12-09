@@ -6,37 +6,98 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>词根资料 · 11套</title>
+<meta name="color-scheme" content="light dark">
+<title>词根资料 · 11套 · Fan's English Study</title>
 <style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f5fa; --card:#ffffff; --text:#1b2233; --muted:#5f6b80; --line:#e6e9f0;
+  --shadow:0 1px 2px rgba(20,30,60,.04),0 6px 18px rgba(20,30,60,.06);
+  --hero1:#4f6df5; --hero2:#7b5cf0; --hero3:#a45be0;
+  --blue1:#3b6cf6; --blue2:#5b86ff;
+  --rose1:#e0567a; --rose2:#f07a97;
+  --green1:#0f9d78; --green2:#2bbd95;
+  --purple1:#7c4dff; --purple2:#9b78ff;
+  --orange1:#f08a24; --orange2:#f7a94f;
+  --note-bg:#fff8e6; --note-line:#f3e2b3; --note-text:#6b5416;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1117; --card:#171c26; --text:#e8ecf4; --muted:#9aa5b8; --line:#262d3b;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.28);
+    --hero1:#2f46b8; --hero2:#5237b5; --hero3:#74399f;
+    --blue1:#2f57d6; --blue2:#4a72ee;
+    --rose1:#c23f62; --rose2:#dd5d80;
+    --green1:#0b7f62; --green2:#18a17d;
+    --purple1:#6438d6; --purple2:#7d55ea;
+    --orange1:#c96c12; --orange2:#e0862c;
+    --note-bg:#2a2416; --note-line:#4a3f22; --note-text:#e6d39a;
+  }
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:#f4f6f8}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#222;padding:24px 18px calc(40px + env(safe-area-inset-top));padding-top:max(24px,env(safe-area-inset-top));-webkit-text-size-adjust:100%}
-h1{font-size:24px;margin:0 0 8px}
-.sub{color:#5b6b80;font-size:15px;line-height:1.6;margin:0 0 22px}
-a.card{display:block;background:#fff;border:1px solid #e1e4e8;border-radius:16px;padding:22px 18px;margin:0 0 14px;text-decoration:none;color:#222;box-shadow:0 1px 3px rgba(0,0,0,.04);-webkit-tap-highlight-color:transparent}
-a.card:active{background:#f3f7ff}
-.kicker{color:#1f6feb;font-size:13px;font-weight:600;letter-spacing:.04em}
-.name{font-size:22px;font-weight:700;margin:4px 0 6px}
-.meta{color:#5b6b80;font-size:15px;line-height:1.5}
-.arrow{float:right;color:#1f6feb;font-size:28px;line-height:48px}
-.note{margin-top:22px;color:#5b6b80;font-size:13px;line-height:1.65}
+html,body{margin:0;background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Color Emoji",sans-serif;color:var(--text);-webkit-text-size-adjust:100%;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.kicker,.name,.meta{display:block}
+.nw{white-space:nowrap}
 
-.topbar{margin:0 0 14px}
-.back{color:#1f6feb;text-decoration:none;font-size:15px}
-.item{background:#fff;border:1px solid #e1e4e8;border-radius:16px;padding:18px 18px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+/* topic pages: colored header band */
+.band{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);border-radius:0 0 26px 26px;padding:calc(14px + env(safe-area-inset-top)) 0 26px}
+.band::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10);right:-60px;top:-90px;pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.back{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);-webkit-tap-highlight-color:transparent}
+.band h1{font-size:28px;line-height:1.2;margin:16px 0 6px;font-weight:800;letter-spacing:-.005em}
+.band .sub{font-size:14px;line-height:1.65;margin:0;opacity:.9;max-width:600px}
+main.wrap{margin-top:-10px;padding-top:22px}
+.group{margin:22px 2px 10px;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.group:first-child{margin-top:0}
+
+/* cards */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+a.card,.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 12px 15px 15px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,border-color .12s ease}
+a.card:active{transform:scale(.985);border-color:var(--t1)}
+@media (hover:hover){a.card:hover{border-color:var(--t1)}}
+.badge{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--t1),var(--t2))}
+.badge.sm{font-size:14px}
+.txt{flex:1;min-width:0}
+.kicker{color:var(--t1);font-size:12px;font-weight:700;letter-spacing:.06em}
+@media (prefers-color-scheme:dark){.kicker,.group{filter:brightness(1.35)}}
+.name{font-size:17px;font-weight:700;margin:2px 0 3px;line-height:1.35}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.5}
+.chev{flex:none;color:var(--t1);font-size:24px;line-height:1;opacity:.8}
+
+/* library items */
+.item{display:block;padding:16px 16px 15px}
+.item .name{font-size:18px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:12px;border:1px solid #1f6feb;color:#1f6feb;background:#fff;text-decoration:none;font-size:15px;font-weight:600;-webkit-tap-highlight-color:transparent}
-.btn.primary{background:#1f6feb;color:#fff}
-.btn.audio{border-color:#0a7d3b;color:#0a7d3b}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--t1);color:var(--t1);background:transparent;text-decoration:none;font-size:15px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.btn.primary{background:linear-gradient(135deg,var(--t1),var(--t2));border-color:transparent;color:#fff}
+.btn.audio{border-color:var(--blue1);color:var(--blue1)}
 .btn:active{opacity:.75}
-.group{margin:26px 0 10px;font-size:14px;color:#5b6b80;font-weight:600;letter-spacing:.03em}
-.group:first-of-type{margin-top:6px}
+
+.note{display:flex;gap:10px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-text);font-size:13px;line-height:1.65}
+.note .ni{flex:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+
+body{--t1:var(--blue1);--t2:var(--blue2)}
+body.t-rose{--t1:var(--rose1);--t2:var(--rose2)}
+body.t-green{--t1:var(--green1);--t2:var(--green2)}
+body.t-purple{--t1:var(--purple1);--t2:var(--purple2)}
+body.t-orange{--t1:var(--orange1);--t2:var(--orange2)}
 </style>
 </head>
-<body>
-<div class="topbar"><a class="back" href="index.html">‹ 目录</a></div>
-<h1>📚 词根资料 · 11套</h1>
-<p class="sub">11 套词根词缀 PDF，按学习顺序排列。「打开」在 Safari 自带的 PDF 阅读器里查看（新标签页）；「下载」保存 PDF 到手机。第 1–3 套另有发音播放器（🎧 发音）。</p>
+<body class="t-green">
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="index.html">‹ 首页</a>
+    <h1>📚 词根资料 · 11套</h1>
+    <p class="sub">11 套词根词缀 PDF，按学习顺序排列。「打开」在 Safari 自带的 PDF 阅读器里查看（新标签页）；「下载」保存 PDF 到手机。第 1–3 套另有发音播放器（🎧 发音）。</p>
+  </div>
+</header>
+
+<main class="wrap">
+<!--LIBRARY-->
 <div class="group">词根地图</div>
 <div class="item" id="set01">
   <div class="kicker">SET 1</div>
@@ -107,6 +168,9 @@ a.card:active{background:#f3f7ff}
   <div class="meta">34 个词根/词缀 · 325 个主词<br>32 页 · PDF 4.3 MB</div>
   <div class="btns"><a class="btn primary" href="pdfs/set11.pdf" target="_blank" rel="noopener">打开</a><a class="btn" href="pdfs/set11.pdf" download="set11.pdf">下载</a></div>
 </div>
-<p class="note">打开后想下载：点 Safari 底部的分享按钮 →「存储到文件」。如果「下载」按钮在 iPhone 上直接打开了 PDF，用这个方法保存即可。</p>
+<p class="note"><span class="ni">💡</span><span>打开后想下载：点 Safari 底部的分享按钮 →「存储到文件」。如果「下载」按钮在 iPhone 上直接打开了 PDF，用这个方法保存即可。</span></p>
+<!--/LIBRARY-->
+  <footer>Fan's English Study</footer>
+</main>
 </body>
 </html>
