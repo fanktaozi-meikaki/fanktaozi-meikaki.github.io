@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<title>雅思阅读 · Fan's English Study</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f5fa; --card:#ffffff; --text:#1b2233; --muted:#5f6b80; --line:#e6e9f0;
+  --shadow:0 1px 2px rgba(20,30,60,.04),0 6px 18px rgba(20,30,60,.06);
+  --hero1:#4f6df5; --hero2:#7b5cf0; --hero3:#a45be0;
+  --blue1:#3b6cf6; --blue2:#5b86ff;
+  --rose1:#e0567a; --rose2:#f07a97;
+  --green1:#0f9d78; --green2:#2bbd95;
+  --purple1:#7c4dff; --purple2:#9b78ff;
+  --orange1:#f08a24; --orange2:#f7a94f;
+  --note-bg:#fff8e6; --note-line:#f3e2b3; --note-text:#6b5416;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1117; --card:#171c26; --text:#e8ecf4; --muted:#9aa5b8; --line:#262d3b;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.28);
+    --hero1:#2f46b8; --hero2:#5237b5; --hero3:#74399f;
+    --blue1:#2f57d6; --blue2:#4a72ee;
+    --rose1:#c23f62; --rose2:#dd5d80;
+    --green1:#0b7f62; --green2:#18a17d;
+    --purple1:#6438d6; --purple2:#7d55ea;
+    --orange1:#c96c12; --orange2:#e0862c;
+    --note-bg:#2a2416; --note-line:#4a3f22; --note-text:#e6d39a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);max-width:100%;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Color Emoji",sans-serif;color:var(--text);-webkit-text-size-adjust:100%;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.kicker,.name,.meta{display:block}
+
+.band{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);border-radius:0 0 26px 26px;padding:calc(14px + env(safe-area-inset-top)) 0 26px}
+.band::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10);right:-60px;top:-90px;pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.back{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);-webkit-tap-highlight-color:transparent}
+.band h1{font-size:28px;line-height:1.2;margin:16px 0 6px;font-weight:800;letter-spacing:-.005em}
+.band .sub{font-size:14px;line-height:1.65;margin:0;opacity:.9;max-width:600px}
+main.wrap{margin-top:-10px;padding-top:22px}
+.group{margin:22px 2px 10px;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.group:first-child{margin-top:0}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+a.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 12px 15px 15px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,border-color .12s ease;min-width:0}
+a.card:active{transform:scale(.985);border-color:var(--t1)}
+@media (hover:hover){a.card:hover{border-color:var(--t1)}}
+.badge{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--t1),var(--t2))}
+.badge.sm{font-size:14px}
+.txt{flex:1;min-width:0}
+.kicker{color:var(--t1);font-size:12px;font-weight:700;letter-spacing:.06em}
+@media (prefers-color-scheme:dark){.kicker,.group{filter:brightness(1.35)}}
+.name{font-size:17px;font-weight:700;margin:2px 0 3px;line-height:1.35}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.5}
+.chev{flex:none;color:var(--t1);font-size:24px;line-height:1;opacity:.8}
+
+.note{display:flex;gap:10px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-text);font-size:13px;line-height:1.65}
+.note .ni{flex:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+
+body{--t1:var(--blue1);--t2:var(--blue2)}
+body.t-rose{--t1:var(--rose1);--t2:var(--rose2)}
+body.t-green{--t1:var(--green1);--t2:var(--green2)}
+body.t-purple{--t1:var(--purple1);--t2:var(--purple2)}
+body.t-orange{--t1:var(--orange1);--t2:var(--orange2)}
+</style>
+</head>
+<body class="t-orange">
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="index.html">‹ 首页</a>
+    <h1>📰 雅思阅读</h1>
+    <p class="sub">真题文章，英式女声朗读全文。绿色划线是要记的词和搭配，点一下看词性、音标、搭配、例句和同义替换。</p>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- 新增一篇：复制下面整张 a.card，改 kicker、标题、说明和 href。 -->
+  <div class="grid">
+    <a class="card" href="ielts_t1p1.html">
+      <span class="badge sm">T1</span>
+      <span class="txt">
+        <span class="kicker">TEST 1 · PASSAGE 1</span>
+        <span class="name">The Davies Sisters</span>
+        <span class="meta">1908–1924，两姐妹的法国绘画收藏 · 女声朗读 · 重点词可点</span>
+      </span>
+      <span class="chev">›</span>
+    </a>
+  </div>
+  <div class="note"><span class="ni">📰</span><span>以后每加一篇阅读，复制上面那张卡片，改标题和链接即可。文章页用同样的橙色页头，返回按钮写「‹ 雅思阅读」。</span></div>
+  <footer>Fan's English Study</footer>
+</main>
+</body>
+</html>
