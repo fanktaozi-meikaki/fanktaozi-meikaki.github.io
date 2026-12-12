@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<title>The Davies Sisters · 雅思阅读</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f5fa; --card:#ffffff; --text:#1b2233; --muted:#5f6b80; --line:#e6e9f0;
+  --shadow:0 1px 2px rgba(20,30,60,.04),0 6px 18px rgba(20,30,60,.06);
+  --blue1:#3b6cf6; --blue2:#5b86ff;
+  --rose1:#e0567a; --rose2:#f07a97;
+  --green1:#0f9d78; --green2:#2bbd95;
+  --purple1:#7c4dff; --purple2:#9b78ff;
+  --orange1:#f08a24; --orange2:#f7a94f;
+  --note-bg:#fff8e6; --note-line:#f3e2b3; --note-text:#6b5416;
+  --hl:#e7f6a4; --hl-line:#6f9a16; --cur:#fff4e6;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1117; --card:#171c26; --text:#e8ecf4; --muted:#9aa5b8; --line:#262d3b;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.28);
+    --blue1:#2f57d6; --blue2:#4a72ee;
+    --rose1:#c23f62; --rose2:#dd5d80;
+    --green1:#0b7f62; --green2:#18a17d;
+    --purple1:#6438d6; --purple2:#7d55ea;
+    --orange1:#c96c12; --orange2:#e0862c;
+    --note-bg:#2a2416; --note-line:#4a3f22; --note-text:#e6d39a;
+    --hl:#3d4f16; --hl-line:#c6e36a; --cur:#3a2a16;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);max-width:100%;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Color Emoji",sans-serif;color:var(--text);-webkit-text-size-adjust:100%;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+body.sheet-open{overflow:hidden}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.band{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);border-radius:0 0 26px 26px;padding:calc(14px + env(safe-area-inset-top)) 0 22px}
+.band::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10);right:-60px;top:-90px;pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.back{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);-webkit-tap-highlight-color:transparent}
+.band h1{font-size:26px;line-height:1.2;margin:14px 0 4px;font-weight:800;letter-spacing:-.005em}
+.band .sub{font-size:14px;line-height:1.55;margin:0;opacity:.92}
+body{--t1:var(--orange1);--t2:var(--orange2)}
+
+.player{position:sticky;top:env(safe-area-inset-top);z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.player .wrap{padding-top:10px;padding-bottom:10px}
+.prow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;color:#fff;background:linear-gradient(135deg,var(--t1),var(--t2));font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seekbox{flex:1 1 120px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.seekbox input[type=range]{width:100%;min-width:0;margin:0;accent-color:var(--t1)}
+.tm{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.speeds{display:flex;gap:6px;flex:none}
+.spd{min-width:44px;height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spd.on{background:linear-gradient(135deg,var(--t1),var(--t2));border-color:transparent;color:#fff}
+.follow{margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);min-width:0}
+.follow span{min-width:0;flex:1 1 140px;line-height:1.4}
+.follow button{font:inherit;font-size:13px;font-weight:700;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--text);padding:4px 10px;min-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.follow button.on{border-color:var(--t1);color:var(--t1)}
+
+main.wrap{padding-top:18px}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 14px 8px}
+.para{margin:0 0 16px;padding-bottom:4px}
+.para .tools{display:flex;justify-content:flex-end;margin:0 0 4px}
+.from{font:inherit;font-size:12px;font-weight:700;color:var(--t1);background:transparent;border:1px solid color-mix(in srgb,var(--t1) 45%,var(--line));border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sent{border-radius:4px}
+.sent.cur{background:var(--cur);box-shadow:inset 3px 0 0 var(--t1)}
+.passage p,.passage .lead{margin:0;font-size:17.5px;line-height:1.75;overflow-wrap:anywhere}
+.passage .lead{font-style:italic}
+button.mk{all:unset;cursor:pointer;background:var(--hl);color:inherit;border-radius:4px;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:inset 0 -2px 0 var(--hl-line);-webkit-tap-highlight-color:transparent}
+button.mk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
+sup.fnm{font-size:.65em;color:var(--t1);font-weight:700;margin-left:1px}
+.notes{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.notes p{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--muted)}
+.notes .zh{display:block;color:var(--text);opacity:.9}
+
+.qs{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.qs summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:16px;min-height:48px;display:flex;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::before{content:"▸";color:var(--t1);font-size:14px}
+.qs[open] summary::before{content:"▾"}
+.qs .body{padding:0 16px 16px;font-size:15px;line-height:1.6}
+.qs h3{font-size:15px;margin:14px 0 6px}
+.qs ul{margin:6px 0 10px;padding-left:1.1em}
+.qs li{margin:4px 0}
+.blank{border-bottom:1.5px solid var(--t1);padding:0 1.6em 0 .2em;color:var(--muted);font-size:13px}
+.tf{font-size:13.5px;color:var(--muted);margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+
+.mask{position:fixed;inset:0;background:rgba(12,16,24,.48);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.mask.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:min(88vh,860px);background:var(--card);color:var(--text);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .22s ease;display:flex;flex-direction:column;max-width:100%}
+.sheet.show{transform:translateY(0)}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:8px auto 0}
+.sheet head,.shead{display:flex;align-items:flex-start;gap:8px;padding:8px 14px 8px 16px}
+.shead h2{flex:1;min-width:0;font-size:22px;line-height:1.25;margin:6px 0 0;overflow-wrap:anywhere}
+.shead .pos{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--t1);border-radius:999px;padding:2px 8px;vertical-align:middle}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sbody{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(18px + env(safe-area-inset-bottom));min-width:0}
+.hipa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.ipa{font-family:Georgia,"Iowan Old Style",Palatino,"Palatino Linotype",serif;font-style:italic;font-size:16px;color:var(--muted)}
+.ctx{margin:0 0 12px;font-size:16px;line-height:1.55;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-text);border-radius:12px;padding:10px 12px}
+.h3{margin:14px 0 8px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--t1)}
+@media (prefers-color-scheme:dark){.h3{filter:brightness(1.35)}}
+.fitem,.sitem{padding:8px 0;border-top:1px solid var(--line);min-width:0}
+.fhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.fhead b{font-size:16px;overflow-wrap:anywhere}
+.fpos{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.fzh{margin-top:3px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.spk{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--t1) 55%,var(--line));background:var(--card);color:var(--t1);font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.col{padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.col b{font-weight:700}
+.ex{padding:8px 0;border-top:1px solid var(--line)}
+.ex .en{margin:0;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
+.ex .zh{margin:3px 0 0;font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+@media (min-width:760px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(640px,calc(100% - 40px));max-height:min(82vh,820px);border-radius:20px;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none}
+  .sheet.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+  .sheet .grab{display:none}
+}
+@media (max-width:359px){
+  .band h1{font-size:22px}
+  .passage p,.passage .lead{font-size:16.5px}
+  .spd{min-width:40px;padding:0 6px}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="ielts.html">‹ 雅思阅读</a>
+    <h1>The Davies Sisters</h1>
+    <p class="sub">Test 1 · Reading Passage 1 · 英式女声朗读全文。点绿色划线查看这个词在文中的意思、词族、搭配、例句和同义替换。</p>
+  </div>
+</header>
+
+<div class="player">
+  <div class="wrap">
+    <div class="prow">
+      <button class="play" id="play" type="button" aria-label="播放或暂停">▶</button>
+      <div class="seekbox">
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+        <span class="tm" id="tm">0:00 / 0:00</span>
+      </div>
+      <div class="speeds" role="group" aria-label="语速">
+        <button class="spd" type="button" data-rate="0.75">0.75×</button>
+        <button class="spd on" type="button" data-rate="1">1×</button>
+        <button class="spd" type="button" data-rate="1.25">1.25×</button>
+      </div>
+    </div>
+    <div class="follow"><button type="button" id="fol" class="on">跟随朗读</button><span>点「从这里听」，从该段开始。</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <article class="passage" id="passage"></article>
+  <details class="qs">
+    <summary>练习题 1–13（可选，不附答案）</summary>
+    <div class="body">
+      <p>Questions 1–7. Complete the notes below. Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+      <h3>Gwendoline and Margaret Davies</h3>
+      <p><b>Family and early life</b></p>
+      <ul>
+        <li>their grandfather’s wealth came from <span class="blank">1</span> and transportation businesses</li>
+        <li>their upbringing gave them a sense of social responsibility</li>
+        <li>their <span class="blank">2</span> was designed to give them an interest in activities such as collecting art</li>
+        <li>their governess took them on trips to art galleries</li>
+        <li>they took lengthy <span class="blank">3</span> about the things they saw in art galleries</li>
+      </ul>
+      <p><b>The sisters as art collectors</b></p>
+      <ul>
+        <li>their <span class="blank">4</span> showed they liked Old Master paintings, but they were expensive to buy</li>
+        <li>their early purchases were safe, popular paintings</li>
+        <li>the first Impressionist paintings they bought showed places in <span class="blank">5</span></li>
+      </ul>
+      <p><b>Impact of First World War</b></p>
+      <ul>
+        <li>they helped bring artists from Belgium to Wales</li>
+        <li>they worked in a <span class="blank">6</span> for soldiers in France</li>
+      </ul>
+      <p><b>Opinions about the sisters as art collectors</b></p>
+      <ul>
+        <li>were not considered typical collectors – they lived in isolation in the countryside and did not have any <span class="blank">7</span> who were artists</li>
+      </ul>
+      <h3>Questions 8–13</h3>
+      <p>Do the following statements agree with the information given in Reading Passage 1?</p>
+      <p class="tf"><b>TRUE</b> if the statement agrees with the information<br><b>FALSE</b> if the statement contradicts the information<br><b>NOT GIVEN</b> if there is no information on this</p>
+      <ul>
+        <li><b>8</b> The Davies sisters’ childhood influenced the way they decided to use their wealth.</li>
+        <li><b>9</b> The Jean-Baptiste-Camille Corot paintings in the Davies sisters’ collection were purchased from a gallery in France.</li>
+        <li><b>10</b> Hugh Blaker opposed the Davies sisters’ decision to buy art by French Impressionists.</li>
+        <li><b>11</b> The exhibition of Cézanne paintings at the Bath gallery was very popular with the public.</li>
+        <li><b>12</b> The impact of the First World War encouraged Gwendoline to reconsider her interest in collecting art.</li>
+        <li><b>13</b> The Davies sisters bought French Impressionist art during a period when very few people were doing so.</li>
+      </ul>
+    </div>
+  </details>
+  <footer>Fan's English Study</footer>
+</main>
+
+<div class="mask" id="mask" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shtitle" hidden>
+  <div class="grab"></div>
+  <div class="shead">
+    <h2 id="shtitle"></h2>
+    <button class="x" id="x" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="sbody" id="sbody"></div>
+</div>
+
+<audio id="au" src="audio/ielts/t1p1.mp3" preload="metadata" playsinline></audio>
+<script src="ielts_t1p1_data.js"></script>
+<script>
+const au=document.getElementById("au");
+const passage=document.getElementById("passage");
+const sentEls=[];
+let follow=true, seeking=false, cur=-1;
+
+function slug(s){
+  return String(s).trim().toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
+}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+
+function renderMarked(parent, raw){
+  const re=/\{([^{}]+)\}/g; let i=0, m;
+  while((m=re.exec(raw))){
+    if(m.index>i) parent.appendChild(document.createTextNode(raw.slice(i,m.index)));
+    const tok=m[1];
+    if(/^\*+$/.test(tok)){
+      const s=document.createElement("sup"); s.className="fnm"; s.textContent=tok; parent.appendChild(s);
+    }else{
+      let id=tok, show=null;
+      const bar=tok.indexOf("|");
+      if(bar>=0){id=tok.slice(0,bar); show=tok.slice(bar+1)}
+      const item=LEX[id];
+      const b=document.createElement("button");
+      b.type="button"; b.className="mk"; b.dataset.id=id;
+      b.textContent=show||(item?item.word:id);
+      b.setAttribute("aria-label","查看 "+b.textContent);
+      b.addEventListener("click",ev=>{ev.stopPropagation(); openWord(id)});
+      parent.appendChild(b);
+    }
+    i=m.index+m[0].length;
+  }
+  if(i<raw.length) parent.appendChild(document.createTextNode(raw.slice(i)));
+}
+
+ARTICLE.paras.forEach(p=>{
+  const box=el("div","para");
+  const tools=el("div","tools");
+  const from=el("button","from","从这里听");
+  from.type="button";
+  const first=p.sentences[0];
+  from.addEventListener("click",()=>playFrom(first));
+  tools.appendChild(from);
+  box.appendChild(tools);
+  const block=el(p.kind==="sub"?"p":"p", p.kind==="sub"?"lead":"");
+  p.sentences.forEach((si,k)=>{
+    if(k) block.appendChild(document.createTextNode(" "));
+    const sp=el("span","sent"); sp.dataset.i=String(si);
+    renderMarked(sp, ARTICLE.sentences[si]);
+    block.appendChild(sp);
+    sentEls[si]=sp;
+  });
+  box.appendChild(block);
+  passage.appendChild(box);
+});
+
+const notes=el("div","notes");
+ARTICLE.notes.forEach(n=>{
+  const p=el("p");
+  const sup=document.createElement("sup"); sup.className="fnm"; sup.textContent=n.n;
+  p.appendChild(sup); p.appendChild(document.createTextNode(" "+n.en));
+  const z=el("span","zh",n.zh); p.appendChild(z);
+  notes.appendChild(p);
+});
+passage.appendChild(notes);
+
+function fmt(t){t=Math.max(0,t|0);return (t/60|0)+":"+String(t%60).padStart(2,"0")}
+function timeAt(i){const t=ARTICLE.times; return (t&&t[i]!=null)?t[i]:null}
+function indexAt(sec){
+  const t=ARTICLE.times; if(!t||!t.length) return -1;
+  let r=-1;
+  for(let i=0;i<t.length;i++){ if(t[i]<=sec+0.05) r=i; else break; }
+  return r;
+}
+function upd(force){
+  const d=au.duration||ARTICLE.dur||0;
+  document.getElementById("tm").textContent=fmt(au.currentTime)+" / "+fmt(d);
+  if(!seeking) document.getElementById("seek").value=d?Math.round(au.currentTime/d*1000):0;
+  const i=indexAt(au.currentTime);
+  if(i!==cur){
+    if(cur>=0&&sentEls[cur]) sentEls[cur].classList.remove("cur");
+    cur=i;
+    if(i>=0&&sentEls[i]){
+      sentEls[i].classList.add("cur");
+      if(follow&&force!=="noscr"&&!document.body.classList.contains("sheet-open"))
+        sentEls[i].scrollIntoView({block:"center",behavior:force?"auto":"smooth"});
+    }
+  }
+}
+function playFrom(i){
+  const t=timeAt(i);
+  if(t==null){au.play();return}
+  au.currentTime=Math.max(0,t+0.02);
+  au.play();
+  upd(true);
+}
+document.getElementById("play").onclick=()=>{au.paused?au.play():au.pause()};
+au.addEventListener("play",()=>{document.getElementById("play").textContent="❚❚";document.getElementById("play").setAttribute("aria-label","暂停")});
+au.addEventListener("pause",()=>{document.getElementById("play").textContent="▶";document.getElementById("play").setAttribute("aria-label","播放")});
+au.addEventListener("timeupdate",()=>upd(false));
+au.addEventListener("loadedmetadata",()=>upd("noscr"));
+setInterval(()=>{if(!au.paused)upd(false)},250);
+document.querySelectorAll(".spd").forEach(b=>{
+  b.onclick=()=>{
+    au.playbackRate=Number(b.dataset.rate);
+    document.querySelectorAll(".spd").forEach(x=>x.classList.toggle("on",x===b));
+  };
+});
+const seek=document.getElementById("seek");
+seek.addEventListener("input",()=>{seeking=true;const d=au.duration||ARTICLE.dur||0;document.getElementById("tm").textContent=fmt(seek.value/1000*d)+" / "+fmt(d)});
+seek.addEventListener("change",()=>{const d=au.duration||0;if(d)au.currentTime=seek.value/1000*d;seeking=false;upd(true)});
+document.getElementById("fol").onclick=e=>{follow=!follow;e.target.classList.toggle("on",follow)};
+
+let wordAu=null;
+function speak(text){
+  const s=slug(text);
+  if(!wordAu){
+    wordAu=document.createElement("audio");
+    wordAu.setAttribute("playsinline","");
+    wordAu.preload="auto";
+    document.body.appendChild(wordAu);
+  }
+  if(!au.paused) au.pause();
+  wordAu.onerror=()=>speakFallback(text);
+  wordAu.src="audio/ielts/w/"+encodeURI(s)+".mp3";
+  const p=wordAu.play();
+  if(p&&p.catch) p.catch(()=>speakFallback(text));
+}
+function speakFallback(text){
+  if(!window.speechSynthesis) return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-GB"; u.rate=0.95;
+  const vs=speechSynthesis.getVoices()||[];
+  const fem=vs.find(v=>/en-GB/i.test(v.lang)&&/female|sonia|libby|serena|kate|fiona|martha/i.test(v.name));
+  const gb=vs.find(v=>/en-GB/i.test(v.lang));
+  u.voice=fem||gb||vs.find(v=>/^en/i.test(v.lang))||null;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+
+function spkBtn(say,label){
+  const b=el("button","spk","🔊");
+  b.type="button";
+  b.setAttribute("aria-label","朗读 "+(label||say));
+  b.addEventListener("click",()=>speak(say));
+  return b;
+}
+function openWord(id){
+  const it=LEX[id]; if(!it) return;
+  document.getElementById("shtitle").textContent=it.word;
+  const pos=it.pos?el("span","pos",it.pos):null;
+  const h=document.getElementById("shtitle");
+  h.textContent=it.word;
+  if(pos) h.appendChild(pos);
+  const body=document.getElementById("sbody");
+  body.innerHTML="";
+  const hipa=el("div","hipa");
+  hipa.appendChild(el("span","ipa",it.ipa||""));
+  hipa.appendChild(spkBtn(it.say||it.word,it.word));
+  body.appendChild(hipa);
+  body.appendChild(el("p","ctx",it.ctx));
+
+  const addH=(t)=>{body.appendChild(el("div","h3",t))};
+  addH("词族 · 不同词性");
+  (it.family||[]).forEach(f=>{
+    const row=el("div","fitem");
+    const head=el("div","fhead");
+    head.appendChild(el("b",null,f.w));
+    head.appendChild(el("span","fpos",f.pos));
+    head.appendChild(el("span","ipa",f.ipa));
+    head.appendChild(spkBtn(f.say||f.w,f.w));
+    row.appendChild(head);
+    row.appendChild(el("div","fzh",f.zh));
+    body.appendChild(row);
+  });
+  addH("常见搭配");
+  (it.cols||[]).forEach(c=>{
+    const d=el("div","col");
+    d.appendChild(el("b",null,c.en));
+    d.appendChild(document.createTextNode("　"+c.zh));
+    body.appendChild(d);
+  });
+  addH("例句");
+  (it.ex||[]).forEach(e=>{
+    const d=el("div","ex");
+    d.appendChild(el("p","en",e.en));
+    d.appendChild(el("p","zh",e.zh));
+    body.appendChild(d);
+  });
+  addH("同义替换 · 雅思改写");
+  (it.syn||[]).forEach(s=>{
+    const row=el("div","sitem");
+    const head=el("div","fhead");
+    head.appendChild(el("b",null,s.w));
+    head.appendChild(el("span","ipa",s.ipa));
+    head.appendChild(spkBtn(s.say||s.w,s.w));
+    row.appendChild(head);
+    row.appendChild(el("div","fzh",s.zh));
+    body.appendChild(row);
+  });
+  const mask=document.getElementById("mask"), sheet=document.getElementById("sheet");
+  mask.hidden=false; sheet.hidden=false;
+  requestAnimationFrame(()=>{mask.classList.add("show");sheet.classList.add("show")});
+  document.body.classList.add("sheet-open");
+  document.getElementById("x").focus();
+}
+function closeSheet(){
+  const mask=document.getElementById("mask"), sheet=document.getElementById("sheet");
+  mask.classList.remove("show"); sheet.classList.remove("show");
+  document.body.classList.remove("sheet-open");
+  setTimeout(()=>{if(!sheet.classList.contains("show")){mask.hidden=true;sheet.hidden=true}},220);
+}
+document.getElementById("x").onclick=closeSheet;
+document.getElementById("mask").onclick=closeSheet;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+</script>
+</body>
+</html>
