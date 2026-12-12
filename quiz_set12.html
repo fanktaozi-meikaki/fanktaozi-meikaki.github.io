@@ -79,6 +79,9 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .c6{--tb:#e6e1ff;--tbd:#bcb1f2;--tf:#3b2a8a;--ta:#5a46b5}
 .c7{--tb:#f6dfff;--tbd:#dcaef2;--tf:#5e2178;--ta:#8038a0}
 @media (prefers-color-scheme:dark){
+ .mk .xb{border-color:rgba(255,255,255,.85);background:#f0485f}
+ .tile.marked{border-color:#f0485f;box-shadow:0 0 0 2px rgba(240,72,95,.6),0 6px 16px rgba(0,0,0,.25)}
+ .cnt.has{background:#fff;color:#c9243f}
  .bar{box-shadow:0 6px 18px rgba(0,0,0,.45)}
  .tb{background:rgba(255,255,255,.92);color:#3a2399}
  .tb.flip{background:#f2cf5a;color:#3d2a00}
@@ -93,7 +96,28 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
  .c6{--tb:#2a2552;--tbd:#443d86;--tf:#dcd6ff;--ta:#a79bec}
  .c7{--tb:#3a2347;--tbd:#5d3a72;--tf:#f1d3ff;--ta:#cb97e6}
 }
-@media (max-width:359px){.ttl{font-size:14px}.tb{font-size:15px}.tile{padding:11px 8px;min-height:80px}.tile .w{font-size:18px}.tile .ans.en{font-size:18px}.tile .q{font-size:15.5px}.grid{gap:8px}}
+.tile.marked{padding-top:32px}
+@media (max-width:359px){.row1{gap:6px}.back{font-size:13px;padding:5px 8px 5px 6px}.mode{font-size:12px;padding:4px 8px}.cnt{padding:0 8px;font-size:12px}.ttl{font-size:14px}.tb{font-size:15px}.tile{padding:11px 8px;min-height:80px}.tile .w{font-size:18px}.tile .ans.en{font-size:18px}.tile .q{font-size:15.5px}.grid{gap:8px}}
+
+/* ❌ marking (v2): unmarked tiles are completely clean; long-press marks, tapping the ❌ badge unmarks */
+.tile{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile.pressing{transform:scale(.965);filter:brightness(.97)}
+.mk{position:absolute;left:0;top:0;width:36px;height:36px;display:none;align-items:flex-start;justify-content:flex-start;padding:4px 0 0 5px;z-index:3;cursor:pointer;border-radius:16px 0 12px 0;-webkit-tap-highlight-color:transparent}
+.tile.marked .mk{display:flex}
+.mk .xb{display:flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#e23a55;color:#fff;font-size:11px;line-height:1;box-shadow:0 1px 3px rgba(120,10,30,.35);border:1.5px solid #fff}
+.mk:active .xb{transform:scale(.88)}
+.tile.marked{padding-top:32px}   /* keep first line clear of the ❌ badge even when the tile is open/tall */
+.tile.marked{border-color:#e23a55;box-shadow:0 0 0 2px rgba(226,58,85,.55),0 4px 12px rgba(20,30,60,.08)}
+.tile:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+/* counter / pin pill */
+.cnt{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:12.5px;font-weight:800;white-space:nowrap;cursor:default;letter-spacing:.01em}
+.cnt.has{background:#fff;color:#c9243f;border-color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(20,10,60,.18)}
+.cnt.on{background:#ffe27a;color:#5a3a00;border-color:#ffe27a;cursor:pointer;box-shadow:0 2px 6px rgba(20,10,60,.18)}
+.cnt:active{transform:scale(.96)}
+/* pin divider */
+.pindiv{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin:4px 0 2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;min-height:30px;width:100%}
+.pindiv::before,.pindiv::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
+.pindiv .tx{flex:none;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .foot{max-width:1100px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:12.5px}
 </style>
 </head>
@@ -102,6 +126,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   <div class="row1">
     <a class="back" href="quiz.html">‹ 测试题</a>
     <span class="ttl">第一二组 · 453 词</span>
+    <button type="button" class="cnt" id="cnt" aria-disabled="true" aria-pressed="false" aria-label="❌ 标记数，点击临时置顶">❌ 0</button>
     <span class="mode" id="mode" aria-live="polite">英 → 中</span>
   </div>
   <div class="row2">
@@ -109,7 +134,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
     <button type="button" class="tb" id="shuffle"><span class="ic">🔀</span>刷新打散</button>
   </div>
 </div></div>
-<p class="hint">点单词看全部中文意思，再点收起。<b>一键翻转</b>＝全部变成「中 → 英」，每个词只随机显示一个中文意思，点开看英文。<b>刷新打散</b>＝重新随机排序（中 → 英时换一个意思）。</p>
+<p class="hint">点词看答案；长按标 ❌（点 ❌ 可取消）；点顶部 ❌ 计数可临时置顶；刷新后清空 ❌。<br><b>一键翻转</b>切换英→中 / 中→英，❌ 和置顶保留；<b>刷新打散</b>重新随机排序（中→英时换一个意思）。</p>
 <main class="grid" id="grid" aria-label="单词方块"></main>
 <div class="foot">Fan's English Study</div>
 <script>
@@ -134,35 +159,117 @@ function tileHtml(i,pos){
     var m=flatM[i][pick[i]];
     inner='<span class="q">'+posHtml(m[0])+esc(mask(m[1]))+'</span>'+(isOpen?'<span class="ans en">'+esc(w)+'</span><span class="ans">'+fullHtml(i)+'</span>':'');
   }
-  return '<button type="button" class="'+cls+'" data-i="'+i+'" data-mi="'+(mode==='zh'?pick[i]:'')+'" aria-expanded="'+isOpen+'">'+inner+'</button>';
+  var mk=!!marked[i];
+  if(mk)cls+=' marked';
+  var badge='<span class="mk" data-mk="1" role="button" aria-label="取消 ❌ 标记" title="点一下取消 ❌"><span class="xb" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.6 2.6l6.8 6.8M9.4 2.6L2.6 9.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span></span>';
+  return '<div class="'+cls+'" role="button" tabindex="0" data-i="'+i+'" data-mi="'+(mode==='zh'?pick[i]:'')+'" aria-expanded="'+isOpen+'">'+badge+inner+'</div>';
+}
+var marked={}, pinOn=false;
+var cntEl=document.getElementById('cnt');
+function countMarked(){var c=0;for(var k in marked)c++;return c}
+function displayOrder(){
+  if(!pinOn)return order.slice();
+  var a=[],b=[];for(var p=0;p<order.length;p++){(marked[order[p]]?a:b).push(order[p])}
+  return a.concat(b);
+}
+function updateCnt(){
+  var c=countMarked();
+  if(c===0){cntEl.className='cnt';cntEl.textContent='❌ 0';cntEl.setAttribute('aria-disabled','true');cntEl.setAttribute('aria-pressed','false')}
+  else if(pinOn){cntEl.className='cnt on';cntEl.textContent='📌 已置顶 ('+c+')';cntEl.setAttribute('aria-disabled','false');cntEl.setAttribute('aria-pressed','true')}
+  else {cntEl.className='cnt has';cntEl.textContent='❌ '+c+' · 置顶';cntEl.setAttribute('aria-disabled','false');cntEl.setAttribute('aria-pressed','false')}
+  document.body.setAttribute('data-marked',c);document.body.setAttribute('data-pin',pinOn?'1':'0');
 }
 function render(){
-  var h='';for(var p=0;p<order.length;p++)h+=tileHtml(order[p],p);
+  var disp=displayOrder(), nTop=pinOn?countMarked():0, h='', p;
+  for(p=0;p<disp.length;p++){
+    if(pinOn&&p===nTop&&nTop>0)h+='<button type="button" class="pindiv" id="pindiv"><span class="tx">以上为 ❌ 置顶词（'+nTop+' 个）· 点击取消置顶</span></button>';
+    h+=tileHtml(disp[p],p);
+  }
   grid.innerHTML=h;
   modeEl.textContent=mode==='en'?'英 → 中':'中 → 英';
   document.body.setAttribute('data-mode',mode);
+  updateCnt();
+}
+function setMarked(i,on){
+  if(on)marked[i]=true;else delete marked[i];
+  if(pinOn&&countMarked()===0)pinOn=false;       // last ❌ removed while pinned -> pin off
+  render();
+  if(navigator.vibrate){try{navigator.vibrate(15)}catch(_){}}
 }
 function pickAll(){for(var i=0;i<N;i++)pick[i]=pickMeaning(i,-1)}
-grid.addEventListener('click',function(e){
-  var t=e.target.closest('.tile');if(!t)return;
+function toggleOpen(t){
   var i=+t.getAttribute('data-i');open[i]=!open[i];if(!open[i])delete open[i];
-  var pos=Array.prototype.indexOf.call(grid.children,t);
+  var pos=Array.prototype.indexOf.call(grid.querySelectorAll('.tile'),t);
   var tmp=document.createElement('div');tmp.innerHTML=tileHtml(i,pos);grid.replaceChild(tmp.firstChild,t);
+}
+var suppressClick=false, suppressTimer=null;
+function armSuppress(){suppressClick=true;clearTimeout(suppressTimer);suppressTimer=setTimeout(function(){suppressClick=false},700)}
+grid.addEventListener('click',function(e){
+  if(suppressClick){suppressClick=false;clearTimeout(suppressTimer);e.preventDefault();e.stopPropagation();return}
+  if(e.target.closest('.pindiv')){pinOn=false;render();return}
+  var mk=e.target.closest('.mk');
+  if(mk){                                   // tapping the ❌ badge removes the mark, never toggles the answer
+    e.stopPropagation();e.preventDefault();
+    var mt=mk.closest('.tile');setMarked(+mt.getAttribute('data-i'),false);return;
+  }
+  var t=e.target.closest('.tile');if(!t)return;
+  toggleOpen(t);
+});
+grid.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var t=e.target.closest('.tile');if(!t||e.target!==t)return;
+  e.preventDefault();
+  if(e.shiftKey){var i=+t.getAttribute('data-i');setMarked(i,!marked[i])}else toggleOpen(t);
+});
+/* long-press (~400ms) toggles ❌ */
+var LP_MS=400, LP_MOVE=10, lpTimer=null, lpTile=null, lpX=0, lpY=0, lpMoved=false;
+function lpCancel(){if(lpTimer){clearTimeout(lpTimer);lpTimer=null}if(lpTile){lpTile.classList.remove('pressing');lpTile=null}}
+grid.addEventListener('pointerdown',function(e){
+  suppressClick=false;clearTimeout(suppressTimer);lpMoved=false;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(e.target.closest('.mk')||e.target.closest('.pindiv'))return;
+  var t=e.target.closest('.tile');if(!t)return;
+  lpCancel();lpTile=t;lpX=e.clientX;lpY=e.clientY;
+  lpTimer=setTimeout(function(){
+    lpTimer=null;var tt=lpTile;lpTile=null;if(!tt||!tt.isConnected)return;
+    tt.classList.remove('pressing');
+    armSuppress();
+    var i=+tt.getAttribute('data-i');setMarked(i,!marked[i]);
+  },LP_MS);
+  setTimeout(function(){if(lpTile===t&&lpTimer)t.classList.add('pressing')},140);
+});
+grid.addEventListener('pointermove',function(e){
+  if(!lpTimer)return;
+  var dx=e.clientX-lpX, dy=e.clientY-lpY;
+  if(dx*dx+dy*dy>LP_MOVE*LP_MOVE){lpCancel();lpMoved=true}
+});
+grid.addEventListener('pointerup',function(){lpCancel();if(lpMoved){lpMoved=false;armSuppress()}});   // dragged/scrolled >10px: not a tap
+grid.addEventListener('pointercancel',lpCancel);
+grid.addEventListener('pointerleave',lpCancel);
+window.addEventListener('scroll',lpCancel,{passive:true});
+grid.addEventListener('contextmenu',function(e){if(e.target.closest('.tile'))e.preventDefault()});
+grid.addEventListener('selectstart',function(e){e.preventDefault()});
+/* counter / pin pill */
+cntEl.addEventListener('click',function(){
+  if(countMarked()===0)return;
+  pinOn=!pinOn;render();
+  if(pinOn)window.scrollTo({top:0,behavior:'smooth'});
 });
 document.getElementById('flip').addEventListener('click',function(){
-  mode=mode==='en'?'zh':'en';open={};
+  mode=mode==='en'?'zh':'en';open={};          // ❌ marks and pin state are kept
   if(mode==='zh')pickAll();
   render();
 });
 document.getElementById('shuffle').addEventListener('click',function(){
   shuffle(order);open={};
+  marked={};pinOn=false;                        // refresh clears all ❌ marks and turns pin-to-top off
   if(mode==='zh'){for(var i=0;i<N;i++)pick[i]=pickMeaning(i,pick[i])}   // always a different meaning when there are ≥2
   render();
   window.scrollTo(0,0);
 });
 for(var i=0;i<N;i++)order.push(i);
 shuffle(order);pickAll();render();
-window.__quiz={N:N,D:D};
+window.__quiz={N:N,D:D,state:function(){return {marked:Object.keys(marked).map(Number),pin:pinOn,order:order.slice(),disp:displayOrder()}}};
 })();
 </script>
 </body>
