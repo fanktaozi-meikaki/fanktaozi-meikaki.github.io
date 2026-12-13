@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5b21b6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4c1d95" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>单词测试 · YUKI的英检复习</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="section section-wordtest">
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="index.html"><span aria-hidden="true">‹</span> 回首页</a>
+    <h1>单词测试</h1>
+    <p class="sub">课文里标出的词，按篇自己检查。</p>
+  </div>
+</header>
+
+<div class="quizbar" id="quizbar" hidden>
+  <div class="in">
+    <div class="row1">
+      <a class="back" href="index.html"><span aria-hidden="true">‹</span> 回首页</a>
+      <h1 class="ttl">单词测试</h1>
+      <button type="button" class="cnt" id="cnt" aria-disabled="true" aria-pressed="false">❌ 0</button>
+      <span class="mode" id="mode" aria-live="polite">英 → 中</span>
+    </div>
+    <div class="row2">
+      <button type="button" class="tb flip" id="flip"><span class="ic" aria-hidden="true">🔄</span>一键翻转</button>
+      <button type="button" class="tb" id="shuffle"><span class="ic" aria-hidden="true">🔀</span>刷新打散</button>
+    </div>
+  </div>
+</div>
+<p class="hint" id="hint" hidden>点一下看答案。按住词块打 ❌，再点 ❌ 取消。点上面的数字，打叉的词会排到这一篇最前面。<br>一键翻转：看中文想英文。刷新打散：每一篇重新排队，❌ 会清掉。</p>
+
+<main class="wrap">
+  <div id="groups" class="quiz" hidden></div>
+  <div class="empty" id="empty">
+    <div class="tiles-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h2>资料整理中</h2>
+    <p>课文放进来以后，荧光笔标出的词会按篇排成小方块。点一下看答案，也可以一键翻转、刷新打散，自己检查。</p>
+  </div>
+  <p class="site-foot">YUKI的英检复习</p>
+</main>
+<!-- 每加一篇课文，在下一行之前插入 <script src="那篇的数据文件.js"></script>。格式见 wordtest.js 顶部。 -->
+<script src="wordtest.js"></script>
+</body>
+</html>
