@@ -5,6 +5,10 @@
   function start() {
   var raw = window.YUKI_PASSAGES;
   if (!Array.isArray(raw)) return;
+  if (window.YUKI && YUKI.queryId && YUKI.queryId()) {
+    var onlyId = YUKI.queryId();
+    raw = raw.filter(function (g) { return g && g.id === onlyId; });
+  }
 
   function safeHref(h) {
     if (typeof h !== "string") return "";

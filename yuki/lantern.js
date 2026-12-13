@@ -11960,3 +11960,39 @@ window.YUKI_PASSAGES.push({
   }
  }
 });
+
+/* 「译」的分组：每 2 到 3 句，不跨段。中文用 listening.sentences 里的 zh 接起来。 */
+(function () {
+  var list = window.YUKI_PASSAGES || [];
+  var passage = list[list.length - 1];
+  if (!passage || passage.id !== "lantern") return;
+  passage.groups = [
+    { sentences: [0, 1, 2] },
+    { sentences: [3, 4] },
+    { sentences: [5, 6] },
+    { sentences: [7, 8, 9] },
+    { sentences: [10, 11] },
+    { sentences: [12, 13] },
+    { sentences: [14, 15] },
+    { sentences: [16, 17] },
+    { sentences: [18, 19] },
+    { sentences: [20, 21, 22] },
+    { sentences: [23, 24] },
+    { sentences: [25, 26] },
+    { sentences: [27, 28] },
+    { sentences: [29, 30] },
+    { sentences: [31, 32] },
+    { sentences: [33, 34, 35] },
+    { sentences: [36, 37, 38] },
+    { sentences: [39, 40] },
+    { sentences: [41, 42, 43] },
+    { sentences: [44, 45] },
+    { sentences: [46, 47, 48] },
+    { sentences: [49, 50, 51] },
+    { sentences: [52, 53, 54] },
+    { sentences: [55, 56] },
+    { sentences: [57, 58] },
+    { sentences: [59, 60] },
+    { sentences: [61] }
+  ];
+})();

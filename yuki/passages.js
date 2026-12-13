@@ -6,7 +6,8 @@
     var host = document.getElementById("passage-list");
     if (empty) empty.hidden = true;
     list.forEach(function (p, i) {
-      var href = YUKI.safeSrc(p.href || "");
+      var idOk = p.id && /^[a-z0-9_-]+$/i.test(p.id);
+      var href = idOk ? ("lesson.html?id=" + encodeURIComponent(p.id)) : "";
       var card = document.createElement(href ? "a" : "div");
       card.className = "card card-passages";
       if (href) card.href = href;
@@ -21,7 +22,7 @@
       title.textContent = p.title || "课文";
       var sub = document.createElement("span");
       sub.className = "card-sub";
-      sub.textContent = href ? "女声朗读 · 绿色的词可以点" : "课文页还在整理";
+      sub.textContent = href ? "课文、单词、单词测试、语法、听力、写作" : "这一课还在整理";
       txt.appendChild(title);
       txt.appendChild(sub);
       var chev = document.createElement("span");
