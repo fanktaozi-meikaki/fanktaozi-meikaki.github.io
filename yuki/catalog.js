@@ -4,4 +4,5 @@
  */
 window.YUKI_PASSAGES = window.YUKI_PASSAGES || [];
 window.YUKI_CATALOG = window.YUKI_CATALOG || [
+  "lantern.js",
 ];

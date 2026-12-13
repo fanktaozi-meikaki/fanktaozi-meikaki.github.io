@@ -17,10 +17,15 @@
       art.appendChild(lab);
       var ul = document.createElement("ul");
       ul.className = "phrases";
-      phrases.forEach(function (text) {
+      phrases.forEach(function (item) {
+        var text = item, src = "";
+        if (item && typeof item === "object") {
+          text = item.en || "";
+          src = item.audio || "";
+        }
         if (typeof text !== "string" || !text) return;
         var li = document.createElement("li");
-        li.appendChild(YUKI.playButton(text, "", "播放这句"));
+        li.appendChild(YUKI.playButton(text, YUKI.safeSrc(src), "播放这句"));
         var span = document.createElement("span");
         span.textContent = text;
         li.appendChild(span);
@@ -28,21 +33,39 @@
       });
       art.appendChild(ul);
     }
-    if (block.model) {
+    if (block.model || block.notes) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "reveal";
       btn.textContent = "看范文";
-      var model = document.createElement("pre");
-      model.className = "model";
-      model.hidden = true;
-      model.textContent = block.model;
+      var model = null;
+      if (block.model) {
+        model = document.createElement("pre");
+        model.className = "model";
+        model.hidden = true;
+        model.textContent = block.model;
+      }
+      var nlab = null, notes = null;
+      if (block.notes) {
+        nlab = document.createElement("p");
+        nlab.className = "mini";
+        nlab.hidden = true;
+        nlab.textContent = "中文笔记";
+        notes = document.createElement("p");
+        notes.className = "explain";
+        notes.hidden = true;
+        notes.textContent = block.notes;
+      }
       btn.addEventListener("click", function () {
-        model.hidden = false;
+        if (model) model.hidden = false;
+        if (nlab) nlab.hidden = false;
+        if (notes) notes.hidden = false;
         btn.hidden = true;
       });
       art.appendChild(btn);
-      art.appendChild(model);
+      if (model) art.appendChild(model);
+      if (nlab) art.appendChild(nlab);
+      if (notes) art.appendChild(notes);
     }
     return art;
   }
