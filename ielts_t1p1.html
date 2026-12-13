@@ -74,6 +74,8 @@ main.wrap{padding-top:18px}
 button.mk{all:unset;cursor:pointer;background:var(--hl);color:inherit;border-radius:4px;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:inset 0 -2px 0 var(--hl-line);-webkit-tap-highlight-color:transparent}
 button.mk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
 .hf{text-decoration-line:underline;text-decoration-color:#0f766e;text-decoration-thickness:2px;text-underline-offset:.16em}
+button.hf{all:unset;font:inherit;color:inherit;display:inline;cursor:pointer;text-decoration-line:underline;text-decoration-color:#0f766e;text-decoration-thickness:2px;text-underline-offset:.16em;-webkit-tap-highlight-color:transparent}
+button.hf:focus-visible{outline:2px solid #0f766e;outline-offset:1px}
 body.nohf .hf{text-decoration:none}
 body.nohf .hfleg .hf{text-decoration-line:underline;text-decoration-color:#0f766e;text-decoration-thickness:2px;text-underline-offset:.16em}
 @media (prefers-color-scheme:dark){
@@ -171,6 +173,27 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
   .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(640px,calc(100% - 40px));max-height:min(82vh,820px);border-radius:20px;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none}
   .sheet.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
   .sheet .grab{display:none}
+}
+.hfbadge{display:inline-flex;align-items:center;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:800;letter-spacing:.04em}
+.hfhint{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.sheet.hfcard{background:#f3fbfa}
+.sheet.hfcard .shead{flex-wrap:wrap;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:8px 12px 14px;border-radius:18px 18px 0 0}
+.sheet.hfcard .shead h2{color:#fff}
+.sheet.hfcard .shead .pos{background:#042f2e}
+.sheet.hfcard .x{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
+.sheet.hfcard .hfextra{flex:1 0 100%;min-width:0;padding-top:4px}
+.sheet.hfcard .shead .hfbadge{background:#99f6e4;color:#042f2e;margin:0 0 6px}
+.sheet.hfcard .shead .ipa{color:rgba(255,255,255,.92)}
+.sheet.hfcard .shead .spk{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
+.sheet.hfcard .sbody .h3,.sheet.hfcard details.aff summary{color:#0f766e;filter:none}
+.sheet.hfcard .sbody .spk{color:#0f766e;border-color:#99f6e4}
+.sheet.hfcard .ctx{background:#ccfbf1;border-color:#99f6e4;color:#134e4a}
+@media (prefers-color-scheme:dark){
+  .hfbadge{background:#134e4a;color:#99f6e4}
+  .sheet.hfcard{background:#0c1c1b}
+  .sheet.hfcard .shead{background:linear-gradient(135deg,#115e59,#0f766e)}
+  .sheet.hfcard .sbody .h3,.sheet.hfcard .sbody .spk,.sheet.hfcard details.aff summary{color:#5eead4;border-color:#115e59}
+  .sheet.hfcard .ctx{background:#134e4a;border-color:#115e59;color:#ccfbf1}
 }
 @media (max-width:359px){
   .band h1{font-size:22px}
@@ -273,6 +296,7 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
 <script src="ielts_t1p1_affix.js"></script>
 <script src="ielts_t1p1_links.js"></script>
 <script src="ielts_t1p1_hf.js"></script>
+<script src="ielts_t1p1_hfcard.js"></script>
 <script>
 const au=document.getElementById("au");
 const passage=document.getElementById("passage");
@@ -285,16 +309,26 @@ function slug(s){
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function normHF(w){return String(w).toLowerCase().replace(/[^a-z]/g,"")}
 function isHF(w){const n=normHF(w);return n.length>=3&&window.HF&&HF[n]===1}
-function appendHF(parent,text){
+function textHasHF(text){
+  const re=/[A-Za-z]+(?:['’][A-Za-z]+)?/g; let m;
+  while((m=re.exec(text||""))){ if(isHF(m[0])) return true; }
+  return false;
+}
+function appendHF(parent,text,tap){
   const re=/[A-Za-z]+(?:['’][A-Za-z]+)?|[^A-Za-z]+/g;
   let m;
   while((m=re.exec(text))){
     const t=m[0];
     if(/[A-Za-z]/.test(t)&&isHF(t)){
-      const s=document.createElement("span");
-      s.className="hf";
-      s.textContent=t;
-      parent.appendChild(s);
+      if(tap&&hfOn){
+        const b=document.createElement("button");
+        b.type="button"; b.className="hf"; b.textContent=t;
+        b.setAttribute("aria-label","雅思高频词 "+t);
+        b.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault(); closeLink(); openHF(t);});
+        parent.appendChild(b);
+      }else{
+        const s=document.createElement("span"); s.className="hf"; s.textContent=t; parent.appendChild(s);
+      }
     }else parent.appendChild(document.createTextNode(t));
   }
 }
@@ -312,7 +346,7 @@ function withLinks(raw, si){
 function renderMarked(parent, raw){
   const re=/\{([^{}]+)\}/g; let i=0, m;
   while((m=re.exec(raw))){
-    if(m.index>i) appendHF(parent, raw.slice(i,m.index));
+    if(m.index>i) appendHF(parent, raw.slice(i,m.index), true);
     const tok=m[1];
     if(tok.charAt(0)==="#"){
       const id=tok.slice(1);
@@ -370,7 +404,7 @@ function renderPassage(){
   ARTICLE.notes.forEach(n=>{
     const p=el("p");
     const sup=document.createElement("sup"); sup.className="fnm"; sup.textContent=n.n;
-    p.appendChild(sup); appendHF(p, " "+n.en);
+    p.appendChild(sup); appendHF(p, " "+n.en, true);
     const z=el("span","zh",n.zh); p.appendChild(z);
     notes.appendChild(p);
   });
@@ -404,6 +438,8 @@ document.getElementById("hftog").onclick=()=>{
   hfOn=!hfOn;
   localStorage.setItem("ielts-t1p1-hf", hfOn?"on":"off");
   syncHF();
+  closeLink();
+  renderPassage();
 };
 syncHF();
 renderPassage();
@@ -556,8 +592,22 @@ function spkBtn(say,label){
   b.addEventListener("click",()=>speak(say));
   return b;
 }
+function sheetEl(){return document.getElementById("sheet")}
+function clearHfHead(){sheetEl().querySelectorAll(".hfextra").forEach(n=>n.remove())}
+function setSheetKind(kind){
+  sheetEl().classList.toggle("hfcard", kind==="hf");
+  if(kind!=="hf") clearHfHead();
+}
+function openHF(surface){
+  const n=normHF(surface);
+  const gid=window.HF_GREEN&&HF_GREEN[n];
+  if(gid&&LEX[gid]){openWord(gid);return}
+  const id=window.HF_LEMMA&&HF_LEMMA[n];
+  if(id&&window.HFC&&HFC[id]){openHfCard(id);return}
+}
 function openWord(id){
   const it=LEX[id]; if(!it) return;
+  setSheetKind("green");
   document.getElementById("shtitle").textContent=it.word;
   const pos=it.pos?el("span","pos",it.pos):null;
   const h=document.getElementById("shtitle");
@@ -570,6 +620,10 @@ function openWord(id){
   hipa.appendChild(el("span","ipa",it.ipa||""));
   hipa.appendChild(spkBtn(it.say||it.word,it.word));
   body.appendChild(hipa);
+  if(textHasHF(it.word)){
+    body.appendChild(el("div","hfbadge","雅思高频词"));
+    body.appendChild(el("p","hfhint","这个词既是你划出的重点，也在雅思高频范围里。下面这一张就是要掌握的内容，不再另开一张高频卡。"));
+  }
   body.appendChild(el("p","ctx",it.ctx));
   renderAffix(body, id);
 
@@ -625,6 +679,93 @@ function openWord(id){
   mask.hidden=false; sheet.hidden=false;
   requestAnimationFrame(()=>{mask.classList.add("show");sheet.classList.add("show")});
   document.body.classList.add("sheet-open");
+  body.scrollTop=0;
+  document.getElementById("x").focus();
+}
+function addFamily(body, it){
+  (it.family||[]).forEach(f=>{
+    const row=el("div","fitem");
+    const head=el("div","fhead");
+    const fb=el("b"); appendHF(fb, f.w); head.appendChild(fb);
+    head.appendChild(el("span","fpos",f.pos));
+    head.appendChild(el("span","ipa",f.ipa));
+    head.appendChild(spkBtn(f.say||f.w,f.w));
+    row.appendChild(head);
+    row.appendChild(el("div","fzh",f.zh));
+    body.appendChild(row);
+  });
+}
+function addCols(body, it){
+  (it.cols||[]).forEach(c=>{
+    const d=el("div","col");
+    const row=el("div","colrow");
+    row.appendChild(spkBtn(c.en, c.en));
+    const g=el("div","grow");
+    const cb=el("b"); appendHF(cb, c.en); g.appendChild(cb);
+    g.appendChild(el("div","fzh",c.zh));
+    row.appendChild(g);
+    d.appendChild(row);
+    body.appendChild(d);
+  });
+}
+function addEx(body, it){
+  (it.ex||[]).forEach(e=>{
+    const d=el("div","ex");
+    const row=el("div","exrow");
+    row.appendChild(spkBtn(e.en, "例句"));
+    const g=el("div","grow");
+    const ep=el("p","en"); appendHF(ep, e.en); g.appendChild(ep);
+    g.appendChild(el("p","zh",e.zh));
+    row.appendChild(g);
+    d.appendChild(row);
+    body.appendChild(d);
+  });
+}
+function addSyn(body, it){
+  (it.syn||[]).forEach(s=>{
+    const row=el("div","sitem");
+    const head=el("div","fhead");
+    const sb=el("b"); appendHF(sb, s.w); head.appendChild(sb);
+    head.appendChild(el("span","ipa",s.ipa));
+    head.appendChild(spkBtn(s.say||s.w,s.w));
+    row.appendChild(head);
+    row.appendChild(el("div","fzh",s.zh));
+    body.appendChild(row);
+  });
+}
+function openHfCard(id){
+  const it=HFC[id]; if(!it) return;
+  setSheetKind("hf");
+  const h=document.getElementById("shtitle");
+  h.textContent="";
+  appendHF(h, it.word);
+  if(it.pos){ const pos=el("span","pos",it.pos); h.appendChild(pos); }
+  clearHfHead();
+  const extra=el("div","hfextra");
+  extra.appendChild(el("div","hfbadge","雅思高频词"));
+  const hipa=el("div","hipa");
+  hipa.appendChild(el("span","ipa",it.ipa||""));
+  hipa.appendChild(spkBtn(it.say||it.word,it.word));
+  extra.appendChild(hipa);
+  document.querySelector("#sheet .shead").appendChild(extra);
+  const body=document.getElementById("sbody");
+  body.innerHTML="";
+  body.appendChild(el("p","ctx",it.ctx));
+  renderAffix(body, id);
+  const addH=(t)=>{body.appendChild(el("div","h3",t))};
+  addH("同义替换");
+  addSyn(body, it);
+  addH("词族");
+  addFamily(body, it);
+  addH("固定搭配");
+  addCols(body, it);
+  addH("例句");
+  addEx(body, it);
+  const mask=document.getElementById("mask"), sheet=document.getElementById("sheet");
+  mask.hidden=false; sheet.hidden=false;
+  requestAnimationFrame(()=>{mask.classList.add("show");sheet.classList.add("show")});
+  document.body.classList.add("sheet-open");
+  body.scrollTop=0;
   document.getElementById("x").focus();
 }
 function closeSheet(){
