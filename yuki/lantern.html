@@ -70,6 +70,11 @@ main.wrap{padding-top:18px}
 .passage p{margin:0;font-size:17.5px;line-height:1.75;overflow-wrap:anywhere}
 button.mk{all:unset;font:inherit;cursor:pointer;background:var(--hl);color:inherit;border-radius:4px;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:inset 0 -2px 0 var(--hl-line);-webkit-tap-highlight-color:transparent}
 button.mk:focus-visible{outline:2px solid var(--t2);outline-offset:1px}
+button.trbtn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin:0 0 0 .2em;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:10px;font-weight:800;line-height:1;vertical-align:.15em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.trbtn.on{color:#fff;background:var(--t2);border-color:var(--t2)}
+button.trbtn:focus-visible{outline:2px solid var(--t2);outline-offset:2px}
+.trline{display:block;margin:.15em 0 .45em;padding:.2em 0 .15em;font-size:13px;line-height:1.55;font-weight:500;color:var(--muted);overflow-wrap:anywhere}
+.trline[hidden]{display:none !important}
 .hint{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 
@@ -156,7 +161,7 @@ details.aff[open] summary::before{content:"▾"}
 <body>
 <header class="band">
   <div class="wrap">
-    <a class="back" href="passages.html">‹ 课文</a>
+    <a class="back" href="lesson.html?id=lantern">‹ 这一课</a>
     <h1>The <button class="mk" type="button" data-id="lantern">Lantern</button></h1>
     <p class="sub">Lesson 14 · The Ancient World: Yellow · 英式女声朗读全文。绿色的词可以点开。</p>
   </div>
@@ -182,7 +187,7 @@ details.aff[open] summary::before{content:"▾"}
 
 <main class="wrap">
   <article class="passage" id="passage"></article>
-  <p class="hint">绿色是课文里标出的词。点一下，看中文、读音、词族、词根、搭配、例句和同义说法，都可以听。课本方括号里的猜词，例如 [searched : cried]，没有写进正文，相关的词卡里会说明。</p>
+  <p class="hint">绿色是课文里标出的词。点一下，看中文、读音、词族、词根、搭配、例句和同义说法，都可以听。句尾的小圆圈「译」打开这两三句的中文。课本方括号里的猜词，例如 [searched : cried]，没有写进正文，相关的词卡里会说明。</p>
   <section class="qs" id="pair"></section>
   <section class="qs" id="test"></section>
   <footer>YUKI的英检复习 · Lesson 14</footer>
@@ -198,6 +203,7 @@ details.aff[open] summary::before{content:"▾"}
   <div class="sbody" id="sbody"></div>
 </div>
 <audio id="au" src="audio/lantern/the-lantern.mp3" preload="metadata" playsinline></audio>
+<script src="passage.js"></script>
 <script src="lantern.js"></script>
 <script>
 const au=document.getElementById("au");
@@ -228,9 +234,24 @@ function renderMarked(parent, raw){
   }
   if(i<raw.length) parent.appendChild(document.createTextNode(raw.slice(i)));
 }
+function lanternPassage(){
+  const list=window.YUKI_PASSAGES||[];
+  for(let i=0;i<list.length;i++) if(list[i]&&list[i].id==="lantern") return list[i];
+  return null;
+}
+function groupEnds(){
+  const map={};
+  const groups=(window.YUKI&&YUKI.sentenceGroups)?YUKI.sentenceGroups(lanternPassage()):[];
+  groups.forEach(g=>{
+    const last=g.sentences[g.sentences.length-1];
+    map[last]=g;
+  });
+  return map;
+}
 function renderPassage(){
   passage.innerHTML="";
   sentEls.length=0;
+  const ends=groupEnds();
   ARTICLE.paras.forEach(p=>{
     if(p.kind==="label"){
       passage.appendChild(el("h2","seclabel",p.title));
@@ -251,6 +272,25 @@ function renderPassage(){
       renderMarked(sp, ARTICLE.sentences[si]);
       block.appendChild(sp);
       sentEls[si]=sp;
+      const g=ends[si];
+      if(!g) return;
+      const btn=el("button","trbtn","译");
+      btn.type="button";
+      btn.setAttribute("aria-expanded","false");
+      btn.setAttribute("aria-label","显示这几句的中文");
+      const line=el("span","trline",g.zh);
+      line.hidden=true;
+      btn.addEventListener("click",ev=>{
+        ev.preventDefault();
+        ev.stopPropagation();
+        const open=line.hidden;
+        line.hidden=!open;
+        btn.classList.toggle("on", open);
+        btn.setAttribute("aria-expanded", open?"true":"false");
+        btn.setAttribute("aria-label", open?"收起这几句的中文":"显示这几句的中文");
+      });
+      block.appendChild(btn);
+      block.appendChild(line);
     });
     box.appendChild(block);
     passage.appendChild(box);

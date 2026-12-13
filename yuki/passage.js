@@ -52,6 +52,14 @@
  *     ],
  *   },
  *
+ *   // 课文页的「译」：每 2 到 3 句一组，不跨段。
+ *   // sentences 是 listening.sentences 的下标，最后一句的句号后面出现按钮。
+ *   // zh 可以不写，不写就把这几句的 zh 接成一段。
+ *   groups: [
+ *     { sentences: [0, 1] },
+ *     { sentences: [2, 3, 4], zh: "也可以写成一整段更顺的中文。" },
+ *   ],
+ *
  *   // 写作：围绕这一篇的题目，英检 3 级的两种写法。范文默认藏着。
  *   writing: {
  *     topic: "去学校",
@@ -91,7 +99,7 @@
     var files = (root.YUKI_CATALOG || []).map(YUKI.safeSrc).filter(Boolean);
     var i = 0;
     function next() {
-      if (i >= files.length) { fn(); return; }
+      if (i >= files.length) { YUKI.tuneBack(); YUKI.openRef(); fn(); return; }
       var s = document.createElement("script");
       s.src = files[i++];
       s.onload = next;
@@ -170,6 +178,66 @@
     var block = passage && passage.listening;
     if (!block || !Array.isArray(block.sentences)) return [];
     return block.sentences.filter(function (s) { return s && typeof s.en === "string" && s.en; });
+  };
+
+  YUKI.queryId = function () {
+    var q = "";
+    try { q = new URLSearchParams(root.location.search).get("id") || ""; } catch (e) { q = ""; }
+    return /^[a-z0-9_-]+$/i.test(q) ? q : "";
+  };
+
+  YUKI.forLesson = function (list) {
+    var id = YUKI.queryId();
+    if (!id) return list || [];
+    return (list || []).filter(function (p) { return p && p.id === id; });
+  };
+
+  YUKI.sentenceGroups = function (passage) {
+    var sentences = YUKI.listeningSentences(passage);
+    var raw = passage && Array.isArray(passage.groups) ? passage.groups : [];
+    var out = [];
+    raw.forEach(function (g) {
+      if (!g || !Array.isArray(g.sentences)) return;
+      var idx = [];
+      g.sentences.forEach(function (n) {
+        if (typeof n === "number" && sentences[n]) idx.push(n);
+      });
+      if (!idx.length) return;
+      var zh = typeof g.zh === "string" ? g.zh : "";
+      if (!zh) zh = idx.map(function (n) { return sentences[n].zh || ""; }).filter(Boolean).join("");
+      if (!zh) return;
+      out.push({ sentences: idx, zh: zh });
+    });
+    return out;
+  };
+
+  YUKI.tuneBack = function () {
+    var id = YUKI.queryId();
+    if (!id) return;
+    var path = String(root.location.pathname || "");
+    if (/lesson\.html$/i.test(path)) return;
+    var href = "lesson.html?id=" + encodeURIComponent(id);
+    var links = root.document.querySelectorAll("a.back");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      a.href = href;
+      var mark = a.querySelector("span");
+      a.textContent = "";
+      if (mark) a.appendChild(mark);
+      a.appendChild(root.document.createTextNode(" 回这篇"));
+    }
+  };
+
+  YUKI.openRef = function () {
+    var ref = root.document.getElementById("ref");
+    if (!ref) return;
+    if (YUKI.queryId()) {
+      ref.hidden = true;
+      var sub = root.document.querySelector(".band .sub");
+      if (sub) sub.textContent = "只看这一课。";
+      return;
+    }
+    if (root.location.hash === "#ref") ref.open = true;
   };
 
   YUKI.writingBlock = function (passage) {

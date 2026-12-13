@@ -89,7 +89,7 @@
   YUKI.ready(function () {
     var host = document.getElementById("passage-slot");
     var empty = document.getElementById("empty");
-    var list = YUKI.passages().filter(function (p) { return YUKI.listeningSentences(p).length; });
+    var list = YUKI.forLesson(YUKI.passages().filter(function (p) { return YUKI.listeningSentences(p).length; }));
     if (!list.length) return;
     empty.hidden = true;
     list.forEach(function (p) {

@@ -74,7 +74,7 @@
     var host = document.getElementById("passage-slot");
     var empty = document.getElementById("empty");
     var list = [];
-    YUKI.passages().forEach(function (p) {
+    YUKI.forLesson(YUKI.passages()).forEach(function (p) {
       var block = YUKI.writingBlock(p);
       if (block) list.push({ passage: p, block: block });
     });
