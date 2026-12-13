@@ -1,24 +1,8 @@
-/* 单词测试。词从课文数据文件来，不要在本文件里写词表。
- *
- * 每一篇课文一个 js，在 wordtest.html 里、本脚本之前引入。文件里写：
- *
- *   window.YUKI_PASSAGES = window.YUKI_PASSAGES || [];
- *   window.YUKI_PASSAGES.push({
- *     id: "p1",
- *     title: "课文标题",
- *     href: "p1.html",
- *     words: [
- *       ["english", [["n.", ["中文意思"]], ["v.", ["另一个词性"]]]],
- *     ],
- *   });
- *
- * words 和仓库根目录 quiz_set12.html 里的 D 数组形状一样：
- *   [英文, [[词性, [中文意思, ...]], ...]]
- * 同一篇里按数组顺序显示（一般就是课文里出现的顺序）。
- * 打开时不打乱。点「刷新打散」才打乱每一篇内部的顺序。
- * 课文页以后也可以用同一个文件放全文和音频，词不要另抄一份。
+/* 单词测试。词从课文数据来，格式见 passage.js。也仍接受旧的数组形状：
+ *   ["english", [["n.", ["中文意思"]]]]
  */
 (function () {
+  function start() {
   var raw = window.YUKI_PASSAGES;
   if (!Array.isArray(raw)) return;
 
@@ -27,15 +11,25 @@
     if (/^[a-z0-9._/-]+$/i.test(h) && h.indexOf("..") === -1) return h;
     return "";
   }
-  function validWord(item) {
-    return Array.isArray(item) && typeof item[0] === "string" && item[0] && Array.isArray(item[1]);
+  function asTuple(item) {
+    if (Array.isArray(item) && typeof item[0] === "string" && item[0] && Array.isArray(item[1])) return item;
+    if (item && typeof item.w === "string" && item.w && Array.isArray(item.senses) && item.senses.length) return [item.w, item.senses];
+    var n = window.YUKI && YUKI.normWord ? YUKI.normWord(item) : null;
+    if (!n) return null;
+    var zh = Array.isArray(n.zh) ? n.zh.filter(Boolean) : (n.zh ? [n.zh] : []);
+    if (!zh.length) return null;
+    return [n.w, [[n.pos || "", zh]]];
   }
 
   var flat = [];
   var groups = [];
   raw.forEach(function (g) {
     if (!g || !Array.isArray(g.words)) return;
-    var words = g.words.filter(validWord);
+    var words = [];
+    g.words.forEach(function (item) {
+      var tuple = asTuple(item);
+      if (tuple) words.push(tuple);
+    });
     if (!words.length) return;
     var ids = [];
     words.forEach(function (w) {
@@ -321,4 +315,7 @@
       };
     }
   };
+  }
+  if (window.YUKI && typeof YUKI.ready === "function") YUKI.ready(start);
+  else start();
 })();

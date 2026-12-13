@@ -17,16 +17,26 @@
   <div class="wrap">
     <a class="back" href="index.html"><span aria-hidden="true">‹</span> 回首页</a>
     <h1>单词</h1>
-    <p class="sub">生词会收在这里。</p>
+    <p class="sub">先看每篇课文里标出的词。下面的 3 级参考可以收起来。</p>
   </div>
 </header>
 <main class="wrap">
-  <div class="empty">
-    <div class="sheet" aria-hidden="true"><span></span><span class="accent"></span><span></span><span class="short"></span></div>
-    <h2>资料整理中</h2>
-    <p>单词会收在这里。现在还在整理。</p>
+  <div id="passage-slot">
+    <div class="passage-empty" id="empty">
+      <div class="sheet" aria-hidden="true"><span></span><span class="accent"></span><span></span><span class="short"></span></div>
+      <h2>资料整理中</h2>
+      <p>课文放进来以后，里面标出的词会按篇出现在这里。点喇叭就能听。</p>
+    </div>
   </div>
+  <details class="ref" id="ref">
+    <summary>3级备考参考</summary>
+    <div id="ref-body"></div>
+  </details>
   <p class="site-foot">YUKI的英检复习</p>
 </main>
+<script src="catalog.js"></script>
+<script src="passage.js"></script>
+<script src="ref-vocab.js"></script>
+<script src="vocab.js"></script>
 </body>
 </html>

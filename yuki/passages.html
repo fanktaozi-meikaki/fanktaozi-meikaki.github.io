@@ -21,27 +21,16 @@
   </div>
 </header>
 <main class="wrap">
-  <!--
-    新增一篇：用下面这种卡片换掉 .empty，放进 <div class="stack">。
-    课文页单独做，做法对齐仓库根目录的 ielts_t1p1.html：
-    全文女声朗读、荧光绿色可点的词、点开后的词卡。
-    标出的词写进那篇的数据文件，不要写在这张卡片里。
-    再把数据文件加到 wordtest.html（见 wordtest.js 顶部）。
-    <a class="card card-passages" href="p1.html">
-      <span class="mark" aria-hidden="true">1</span>
-      <span class="txt">
-        <span class="card-title">课文标题</span>
-        <span class="card-sub">女声朗读 · 绿色的词可以点</span>
-      </span>
-      <span class="chev" aria-hidden="true">›</span>
-    </a>
-  -->
-  <div class="empty">
+  <div class="stack" id="passage-list"></div>
+  <div class="empty" id="empty">
     <div class="sheet" aria-hidden="true"><span></span><span class="accent"></span><span></span><span class="short"></span></div>
     <h2>资料整理中</h2>
     <p>课本里的课文会放在这里。每篇都能听女声朗读全文，荧光绿色标出的词可以点开看。</p>
   </div>
   <p class="site-foot">YUKI的英检复习</p>
 </main>
+<script src="catalog.js"></script>
+<script src="passage.js"></script>
+<script src="passages.js"></script>
 </body>
 </html>
