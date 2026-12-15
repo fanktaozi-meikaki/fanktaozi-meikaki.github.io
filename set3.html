@@ -103,6 +103,30 @@ main{padding:8px 10px calc(40px + env(safe-area-inset-bottom))}
 .exfoot{display:flex;gap:8px;justify-content:center;margin-top:4px}
 .exfoot button{min-height:44px}
 select.rootsel{flex:none;max-width:46%;min-height:42px;font-size:16px;padding:8px 8px;border:1px solid #bbb;border-radius:12px;background:#fff;color:var(--ink)}
+
+/* ===== 电脑 / iPad 宽屏布局（2026-12-15）：每个词根下的单词卡片排成多列矩阵，一屏尽量看到整个词根。手机（<768px）完全不变 ===== */
+@media (min-width:768px){
+  header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  header>*{max-width:1760px;margin-left:auto;margin-right:auto}
+  input[type=search]{max-width:520px}
+  select.rootsel{max-width:260px}
+  main#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:stretch;
+    max-width:1800px;margin:0 auto;padding:10px 18px calc(48px + env(safe-area-inset-bottom))}
+  main#list>.root{grid-column:1 / -1;margin:16px 2px 0}
+  main#list>.card{margin:0;min-width:0;padding:9px 9px 9px 10px;gap:9px;align-items:center;border-radius:12px}
+  .card>div:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .pl{width:44px;height:44px;font-size:17px}
+  .w{font-size:18px}
+  .zhbtn{min-height:30px;margin:-2px 0 -2px 6px;padding:2px 10px;font-size:13.5px}
+  .side{flex-direction:column;gap:5px}
+  .sl,.exb{min-width:50px;min-height:38px;font-size:12.5px;border-radius:10px}
+  .sl .ic,.exb .ic{font-size:16px}
+}
+@media (min-width:1100px){main#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1600px){main#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 例句对话框：大屏上稍宽、居中 */
+@media (min-width:768px){.exbox{max-width:640px;padding:18px 22px 22px}}
+@media (min-width:1100px){.exbox{max-width:720px}}
 </style>
 </head>
 <body>
