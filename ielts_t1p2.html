@@ -201,6 +201,58 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
   .passage p,.passage .lead{font-size:16.5px}
   .spd{min-width:40px;padding:0 6px}
 }
+
+/* ===== 电脑 / iPad 适应屏幕（≥768px）。手机（<768px）样式完全不变。 ===== */
+@media (min-width:768px){
+  .wrap{max-width:960px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+  .band{padding-bottom:28px}
+  .band h1{font-size:34px;margin-top:18px}
+  .band .sub{font-size:16px;line-height:1.6;max-width:860px}
+  .back{font-size:16px}
+  main.wrap{padding-top:26px}
+  .player .wrap{padding-top:12px;padding-bottom:12px}
+  .prow{gap:14px}
+  .play{width:56px;height:56px;font-size:20px}
+  .spd{min-width:56px;height:40px;font-size:14.5px}
+  .tm{font-size:13.5px}
+  .seekbox input[type=range]{height:22px}
+  .follow{gap:10px;font-size:14.5px}
+  .follow button{font-size:14.5px;padding:5px 14px;min-height:36px}
+  .hfleg{font-size:14px}
+  details.hfinfo summary,details.hfinfo p{font-size:14px}
+  .passage{padding:24px 30px 14px;border-radius:22px}
+  .passage p,.passage .lead{font-size:20px;line-height:1.85}
+  .para{margin-bottom:22px}
+  .plabel{min-width:32px;height:32px;font-size:14.5px}
+  .from{font-size:13.5px;padding:4px 14px;min-height:32px}
+  .notes p{font-size:15px}
+  .qs summary{font-size:18px}
+  .qs .body{font-size:17px;line-height:1.7}
+  .qs h3{font-size:17px}
+  .qs .tf{font-size:15.5px}
+  .lpop{max-width:620px;padding:16px 18px 18px}
+  .lpop h3{font-size:18px}
+  .lpop .lzh{font-size:16px}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1080px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}
+  .band h1{font-size:38px}
+  .passage{padding:30px 40px 18px}
+  .passage p,.passage .lead{font-size:21.5px;line-height:1.9}
+}
+@media (min-width:1000px){
+  .sheet{width:min(760px,calc(100% - 64px));max-height:min(84vh,900px)}
+  .shead h2{font-size:26px}
+  .sbody{padding-left:24px;padding-right:24px}
+  .ctx{font-size:17px}
+  .fhead b{font-size:17.5px}
+  .fzh,.col,.ex .en{font-size:16.5px}
+  .ex .zh{font-size:15.5px}
+  .ipa{font-size:17px}
+  .h3{font-size:14px}
+  .seg{font-size:18.5px}
+  .alit{font-size:16.5px}
+}
 </style>
 </head>
 <body>
