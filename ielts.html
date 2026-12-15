@@ -73,6 +73,25 @@ body.t-rose{--t1:var(--rose1);--t2:var(--rose2)}
 body.t-green{--t1:var(--green1);--t2:var(--green2)}
 body.t-purple{--t1:var(--purple1);--t2:var(--purple2)}
 body.t-orange{--t1:var(--orange1);--t2:var(--orange2)}
+
+/* ===== 电脑 / iPad 适应屏幕（≥768px）。手机（<768px）样式完全不变。 ===== */
+@media (min-width:768px){
+  .wrap{max-width:1040px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+  .band h1{font-size:36px}
+  .band .sub{font-size:16px;max-width:860px}
+  main.wrap{padding-top:28px}
+  .grid{gap:16px}
+  a.card{padding:20px 18px 20px 20px;gap:16px;border-radius:20px}
+  .badge{width:56px;height:56px;font-size:21px}
+  .badge.sm{font-size:16px}
+  .kicker{font-size:13px}
+  .name{font-size:20px}
+  .meta{font-size:15px}
+  .note{font-size:14.5px}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1160px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}
+}
 </style>
 </head>
 <body class="t-orange">
