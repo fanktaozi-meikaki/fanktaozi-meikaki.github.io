@@ -1,4 +1,4 @@
-var CACHE = 'malu-paoku-v1';
+var CACHE = 'malu-paoku-v2';
 var FILES = [
   './',
   './index.html',
@@ -7,29 +7,50 @@ var FILES = [
   './icon-512.png',
   './apple-touch-icon.png'
 ];
+
+function isHtml(req) {
+  if (req.mode === 'navigate') return true;
+  var path = new URL(req.url).pathname;
+  return path.charAt(path.length - 1) === '/' || path.indexOf('index.html') !== -1;
+}
+
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(FILES);
+  }).then(function () { return self.skipWaiting(); }));
 });
+
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(e.request).then(function (res) {
-        if (res && res.ok && new URL(e.request.url).origin === location.origin) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        }
-        return res;
-      }).catch(function () {
-        if (e.request.mode === 'navigate') return caches.match('./index.html');
-        return Response.error();
-      });
-    })
-  );
+  var html = isHtml(e.request);
+  if (html) {
+    e.respondWith(fetch(e.request).then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) {
+          c.put(new Request(new URL('./index.html', self.location.href).href), copy);
+        });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match('./index.html');
+    }));
+    return;
+  }
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+    var net = fetch(e.request).then(function (res) {
+      if (res && res.ok && new URL(e.request.url).origin === location.origin) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      }
+      return res;
+    }).catch(function () { return hit || Response.error(); });
+    return hit || net;
+  }));
 });
