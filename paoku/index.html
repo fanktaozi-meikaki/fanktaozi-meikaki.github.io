@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="跑酷">
+<meta name="application-name" content="跑酷">
+<meta name="theme-color" content="#1b2230">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>马路跑酷</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #1b2230;
+    position: fixed; inset: 0;
+    touch-action: none; -ms-touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  #safeprobe {
+    position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  canvas { display: block; position: absolute; left: 0; top: 0; touch-action: none; }
+</style>
+</head>
+<body>
+<div id="safeprobe" aria-hidden="true"></div>
+<canvas id="c"></canvas>
+<script>
+(function () {
+'use strict';
+
+// ------------------------------------------------------------------ setup
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var W = 390, H = 844, DPR = 1;
+
+// Projection constants (recomputed on resize)
+var HZ, YP, F, XL, SC;
+
+function resize() {
+  W = Math.max(1, window.innerWidth);
+  H = Math.max(1, window.innerHeight);
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  HZ = H * 0.24;
+  YP = H * 0.75;
+  var aspect = H / W;
+  var L = aspect >= 1.45 ? 12 : 12 * (1.45 / aspect); // keep road inside narrow/short screens
+  F = L * (YP - HZ) / HZ;
+  SC = F / L; // == HZ / (YP - HZ) ... equals (YP-HZ)/L
+  // road half width at player depth: 44% of width, but limited on wide screens
+  var halfRoad = Math.min(W * 0.44, H * 0.30);
+  XL = halfRoad / 1.5;
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', resize);
+resize();
+
+function depthScale(z) { return F / (F + z); }
+function projX(x, s) { return W / 2 + x * XL * s; }
+function projY(z, y) { var s = depthScale(z); return HZ + (YP - HZ) * s - (y || 0) * XL * s; }
+
+// ------------------------------------------------------------------ constants
+var LANE_X = [-1, 0, 1];
+var BASE_SPEED = 15;       // m/s
+var MAX_SPEED = 31;        // m/s cap
+var RAMP = 0.014;         // m/s per metre
+var SPAWN_Z = 95;
+var JUMP_T = 0.64;         // seconds
+var JUMP_H = 1.55;         // metres
+var CROUCH_T = 0.8;        // seconds
+var LANE_T = 0.13;         // seconds per lane change
+
+var TYPES = {
+  tall: { label: '高墙', action: '换道躲开', color: '#e5484d' },
+  gap:  { label: '钻洞', action: '下滑趴下', color: '#f28c28' },
+  low:  { label: '矮障碍', action: '点一下跳', color: '#2fa36b' }
+};
+
+// ------------------------------------------------------------------ state
+var G = {};
+var best = 0;
+try { best = parseFloat(localStorage.getItem('malu_paoku_best') || '0') || 0; } catch (e) { best = 0; }
+
+function reset(state) {
+  G.state = state;            // 'ready' | 'running' | 'over'
+  G.time = 0;                 // run time
+  G.dist = 0;
+  G.speed = BASE_SPEED;
+  G.lane = 1; G.laneX = 0; G.fromX = 0; G.laneT = 1;
+  G.jumpT = -1; G.crouchT = -1; G.queuedCrouch = false;
+  G.jumpY = 0; G.crouching = false;
+  G.obstacles = [];
+  G.nextSpawnDist = 30;
+  G.lastSpawnDist = -999;
+  G.passed = 0;
+  G.hit = null;
+  G.hitFlash = 0;
+  G.overT = 0;
+  G.runPhase = 0;
+  G.shake = 0;
+  G.newBest = false;
+  G.scenery = [];
+  for (var i = 0; i < 14; i++) {
+    G.scenery.push({ z: i * 12, side: i % 2 ? 1 : -1, kind: i % 3, hue: (i * 47) % 360 });
+  }
+  G.clouds = [{ x: 0.15, y: 0.08, s: 1 }, { x: 0.7, y: 0.13, s: 0.8 }, { x: 0.45, y: 0.04, s: 0.6 }];
+}
+reset('ready');
+
+function startRun() {
+  var b = best;
+  reset('running');
+  best = b;
+}
+
+function speedNow() { return Math.min(MAX_SPEED, BASE_SPEED + RAMP * G.dist); }
+
+// ------------------------------------------------------------------ spawning
+function rnd(n) { return Math.floor(Math.random() * n); }
+
+function spawnRow() {
+  var z = SPAWN_Z;
+  var r = Math.random();
+  var list = [];
+  var types = ['tall', 'gap', 'low'];
+  if (r < 0.6) {
+    list.push({ lane: rnd(3), type: types[rnd(3)] });
+  } else if (r < 0.93) {
+    var free = rnd(3);
+    var t1 = types[rnd(3)], t2 = types[rnd(3)];
+    for (var l = 0; l < 3; l++) if (l !== free) list.push({ lane: l, type: list.length ? t2 : t1 });
+  } else {
+    // all three lanes: same kind that can be passed by one action (jump or crouch)
+    var t = Math.random() < 0.5 ? 'low' : 'gap';
+    for (var k = 0; k < 3; k++) list.push({ lane: k, type: t });
+  }
+  list.forEach(function (o) {
+    G.obstacles.push({ lane: o.lane, type: o.type, z: z, variant: rnd(2), passed: false, hit: false });
+  });
+  G.lastSpawnDist = G.dist;
+}
+
+// ------------------------------------------------------------------ input actions
+function moveLane(d) {
+  if (G.state !== 'running') return;
+  var nl = Math.max(0, Math.min(2, G.lane + d));
+  if (nl === G.lane) return;
+  G.fromX = G.laneX;
+  G.lane = nl;
+  G.laneT = 0;
+}
+
+function jump() {
+  if (G.state !== 'running') return;
+  if (G.jumpT >= 0) return;          // already in the air
+  G.crouchT = -1; G.crouching = false; G.queuedCrouch = false;
+  G.jumpT = 0;
+}
+
+function crouch() {
+  if (G.state !== 'running') return;
+  if (G.jumpT >= 0) {                 // in the air: slam down, crouch on landing
+    var p = G.jumpT / JUMP_T;
+    if (p < 0.5) G.jumpT = (1 - p) * JUMP_T;
+    G.queuedCrouch = true;
+    return;
+  }
+  G.crouchT = 0; G.crouching = true;
+}
+
+function tapAction() {
+  if (G.state === 'ready') { startRun(); return; }
+  if (G.state === 'over') { if (G.overT > 0.4) startRun(); return; }
+  jump();
+}
+
+// ------------------------------------------------------------------ update
+function update(dt) {
+  G.time += dt;
+  if (G.state === 'ready') {
+    G.runPhase += dt * 6;
+    return;
+  }
+  if (G.state === 'over') {
+    G.overT += dt;
+    G.hitFlash = Math.max(0, G.hitFlash - dt * 2);
+    G.shake = Math.max(0, G.shake - dt * 3);
+    return;
+  }
+
+  G.speed = speedNow();
+  var dz = G.speed * dt;
+  G.dist += dz;
+  G.runPhase += dt * (9 + G.speed * 0.25);
+
+  // lane interpolation
+  if (G.laneT < 1) {
+    G.laneT = Math.min(1, G.laneT + dt / LANE_T);
+    var e = G.laneT < 0.5 ? 2 * G.laneT * G.laneT : 1 - Math.pow(-2 * G.laneT + 2, 2) / 2;
+    G.laneX = G.fromX + (LANE_X[G.lane] - G.fromX) * e;
+  } else {
+    G.laneX = LANE_X[G.lane];
+  }
+
+  // jump
+  if (G.jumpT >= 0) {
+    G.jumpT += dt;
+    if (G.jumpT >= JUMP_T) {
+      G.jumpT = -1; G.jumpY = 0;
+      if (G.queuedCrouch) { G.queuedCrouch = false; G.crouchT = 0; G.crouching = true; }
+    } else {
+      var p = G.jumpT / JUMP_T;
+      G.jumpY = 4 * JUMP_H * p * (1 - p);
+    }
+  }
+  // crouch
+  if (G.crouchT >= 0) {
+    G.crouchT += dt;
+    if (G.crouchT >= CROUCH_T) { G.crouchT = -1; G.crouching = false; }
+  }
+
+  // move world
+  for (var i = 0; i < G.obstacles.length; i++) G.obstacles[i].z -= dz;
+  for (var s = 0; s < G.scenery.length; s++) {
+    G.scenery[s].z -= dz;
+    if (G.scenery[s].z < -8) { G.scenery[s].z += 14 * 12; G.scenery[s].kind = rnd(3); }
+  }
+
+  // collisions
+  for (var j = 0; j < G.obstacles.length; j++) {
+    var o = G.obstacles[j];
+    if (o.z < 1.0 && o.z > -1.0) {
+      var sameLane = Math.abs(G.laneX - LANE_X[o.lane]) < 0.5;
+      if (sameLane) {
+        var ok = true;
+        if (o.type === 'tall') ok = false;
+        else if (o.type === 'gap') ok = G.crouching && G.jumpT < 0;
+        else if (o.type === 'low') ok = G.jumpT >= 0 && G.jumpY > 0.7;
+        if (!ok) { gameOver(o); return; }
+      }
+    }
+    if (o.z <= -1.0 && !o.passed) { o.passed = true; G.passed++; }
+  }
+  G.obstacles = G.obstacles.filter(function (o) { return o.z > -8; });
+
+  // spawn with a minimum reaction time between rows
+  if (G.dist >= G.nextSpawnDist) {
+    spawnRow();
+    var gapTime = Math.max(1.3, 1.75 - G.dist / 2500);
+    G.nextSpawnDist = G.dist + G.speed * gapTime + Math.random() * G.speed * 0.35;
+  }
+}
+
+function gameOver(o) {
+  o.hit = true;
+  G.state = 'over';
+  G.overT = 0;
+  G.hit = o;
+  G.hitFlash = 1;
+  G.shake = 1;
+  var m = Math.floor(G.dist);
+  if (m > best) { best = m; G.newBest = true; try { localStorage.setItem('malu_paoku_best', String(best)); } catch (e) {} }
+}
+
+// ------------------------------------------------------------------ drawing helpers
+function rr(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function text(str, x, y, size, color, align, weight) {
+  ctx.font = (weight || 'bold') + ' ' + size + 'px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
+  ctx.fillStyle = color;
+  ctx.textAlign = align || 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(str, x, y);
+}
+
+// ------------------------------------------------------------------ background & road
+function drawBackground() {
+  var sky = ctx.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, '#6fc3f5');
+  sky.addColorStop(1, '#d7f0ff');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, HZ + 2);
+
+  // sun
+  ctx.fillStyle = 'rgba(255, 236, 150, 0.95)';
+  ctx.beginPath(); ctx.arc(W * 0.82, HZ * 0.32, W * 0.07, 0, Math.PI * 2); ctx.fill();
+
+  // clouds
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  G.clouds.forEach(function (c) {
+    var cx = ((c.x * W - G.dist * 1.5) % (W + 120) + W + 120) % (W + 120) - 60;
+    var cy = c.y * H, s = c.s * W / 390;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16 * s, 0, Math.PI * 2);
+    ctx.arc(cx + 18 * s, cy - 6 * s, 20 * s, 0, Math.PI * 2);
+    ctx.arc(cx + 38 * s, cy, 15 * s, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // distant city skyline
+  var seed = [0.5, 0.8, 0.35, 0.65, 0.95, 0.45, 0.7, 0.55, 0.85, 0.4, 0.75, 0.6];
+  var bw = W / seed.length;
+  for (var i = 0; i < seed.length; i++) {
+    var bh = HZ * 0.28 * seed[i];
+    ctx.fillStyle = i % 2 ? '#9fb8d6' : '#8fabc9';
+    ctx.fillRect(i * bw, HZ - bh, bw - 2, bh + 2);
+  }
+
+  // ground
+  var g = ctx.createLinearGradient(0, HZ, 0, H);
+  g.addColorStop(0, '#8ccf6a');
+  g.addColorStop(1, '#5ea845');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, HZ, W, H - HZ);
+}
+
+function roadEdgeX(x, z) { return projX(x, depthScale(z)); }
+
+function drawRoad() {
+  var zFar = 400, zNear = -F * 0.82; // extend below the bottom of the screen
+  function quad(x1, x2, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(roadEdgeX(x1, zFar), projY(zFar));
+    ctx.lineTo(roadEdgeX(x2, zFar), projY(zFar));
+    ctx.lineTo(roadEdgeX(x2, zNear), projY(zNear));
+    ctx.lineTo(roadEdgeX(x1, zNear), projY(zNear));
+    ctx.closePath();
+    ctx.fill();
+  }
+  // sidewalks
+  quad(-2.05, -1.5, '#d9d2c3');
+  quad(1.5, 2.05, '#d9d2c3');
+  // curbs
+  quad(-1.58, -1.5, '#f4efe4');
+  quad(1.5, 1.58, '#f4efe4');
+  // asphalt
+  quad(-1.5, 1.5, '#4a4f5a');
+
+  // side stripes (red/white alternating) moving with distance
+  var seg = 6;
+  var off = G.dist % (seg * 2);
+  for (var z = zFar; z > zNear; z -= seg) {
+    var z0 = z - off, z1 = z0 - seg;
+    if (z1 > zFar) continue;
+    var a = Math.min(z0, zFar), b = Math.max(z1, zNear);
+    if (a <= b) continue;
+    var idx = Math.floor((z0 + G.dist) / seg);
+    ctx.fillStyle = (idx % 2 === 0) ? '#e5484d' : '#f7f7f7';
+    [-1, 1].forEach(function (sd) {
+      var xa = sd * 1.5, xb = sd * 1.42;
+      ctx.beginPath();
+      ctx.moveTo(roadEdgeX(xa, a), projY(a));
+      ctx.lineTo(roadEdgeX(xb, a), projY(a));
+      ctx.lineTo(roadEdgeX(xb, b), projY(b));
+      ctx.lineTo(roadEdgeX(xa, b), projY(b));
+      ctx.closePath();
+      ctx.fill();
+    });
+  }
+
+  // dashed lane lines
+  var dseg = 4, dgap = 4;
+  var doff = G.dist % (dseg + dgap);
+  [-0.5, 0.5].forEach(function (lx) {
+    for (var zz = zFar; zz > zNear; zz -= (dseg + dgap)) {
+      var a2 = Math.min(zz - doff, zFar), b2 = Math.max(zz - doff - dseg, zNear);
+      if (a2 <= b2) continue;
+      var wdt = 0.035;
+      ctx.fillStyle = '#f4f4f4';
+      ctx.beginPath();
+      ctx.moveTo(roadEdgeX(lx - wdt, a2), projY(a2));
+      ctx.lineTo(roadEdgeX(lx + wdt, a2), projY(a2));
+      ctx.lineTo(roadEdgeX(lx + wdt, b2), projY(b2));
+      ctx.lineTo(roadEdgeX(lx - wdt, b2), projY(b2));
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+}
+
+function drawSceneryItem(sc) {
+  var z = sc.z;
+  if (z < -6 || z > 170) return;
+  var s = depthScale(z);
+  var x = projX(sc.side * 2.45, s);
+  var y = projY(z);
+  var u = XL * s;
+  if (sc.kind === 0) {
+    // tree
+    ctx.fillStyle = '#7a5230';
+    ctx.fillRect(x - 0.07 * u, y - 0.9 * u, 0.14 * u, 0.9 * u);
+    ctx.fillStyle = '#3f9a45';
+    ctx.beginPath(); ctx.arc(x, y - 1.35 * u, 0.62 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#55b458';
+    ctx.beginPath(); ctx.arc(x - 0.18 * u, y - 1.55 * u, 0.38 * u, 0, Math.PI * 2); ctx.fill();
+  } else if (sc.kind === 1) {
+    // street lamp
+    ctx.fillStyle = '#3b4252';
+    ctx.fillRect(x - 0.04 * u, y - 2.6 * u, 0.08 * u, 2.6 * u);
+    ctx.fillStyle = '#ffe08a';
+    ctx.beginPath(); ctx.arc(x, y - 2.65 * u, 0.16 * u, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // small building
+    var w = 1.3 * u, h = (2.2 + (sc.hue % 3) * 0.5) * u;
+    ctx.fillStyle = 'hsl(' + (sc.hue % 60 + 15) + ', 35%, 72%)';
+    ctx.fillRect(x - w / 2, y - h, w, h);
+    ctx.fillStyle = 'rgba(80,120,170,0.7)';
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 2; c++) {
+      ctx.fillRect(x - w / 2 + 0.2 * u + c * 0.55 * u, y - h + 0.25 * u + r * 0.6 * u, 0.3 * u, 0.32 * u);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ obstacles
+function drawObstacle(o) {
+  var z = o.z;
+  if (z < -6 || z > SPAWN_Z + 5) return;
+  var s = depthScale(z);
+  var u = XL * s;
+  var cx = projX(LANE_X[o.lane], s);
+  var gy = projY(z);
+  var hw = 0.44 * u; // half width
+
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.beginPath(); ctx.ellipse(cx, gy, hw * 1.15, hw * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (o.type === 'tall') {
+    var h = 3.3 * u;
+    // tall red wall / container
+    ctx.fillStyle = '#c9313a';
+    rr(cx - hw, gy - h, hw * 2, h, 0.08 * u); ctx.fill();
+    ctx.fillStyle = '#e5484d';
+    rr(cx - hw + 0.06 * u, gy - h + 0.06 * u, hw * 2 - 0.12 * u, h - 0.06 * u, 0.06 * u); ctx.fill();
+    // warning stripes near top
+    ctx.save();
+    rr(cx - hw, gy - h, hw * 2, h, 0.08 * u); ctx.clip();
+    ctx.fillStyle = '#ffd84a';
+    ctx.fillRect(cx - hw, gy - h, hw * 2, 0.45 * u);
+    ctx.fillStyle = '#2b2b2b';
+    for (var k = -3; k < 4; k++) {
+      ctx.beginPath();
+      var sx = cx + k * 0.26 * u;
+      ctx.moveTo(sx, gy - h + 0.45 * u);
+      ctx.lineTo(sx + 0.13 * u, gy - h + 0.45 * u);
+      ctx.lineTo(sx + 0.13 * u + 0.25 * u, gy - h);
+      ctx.lineTo(sx + 0.25 * u, gy - h);
+      ctx.closePath(); ctx.fill();
+    }
+    // panel lines
+    ctx.strokeStyle = 'rgba(120,10,20,0.45)';
+    ctx.lineWidth = Math.max(1, 0.025 * u);
+    for (var p = 1; p < 4; p++) {
+      ctx.beginPath(); ctx.moveTo(cx - hw + p * hw / 2, gy - h + 0.5 * u); ctx.lineTo(cx - hw + p * hw / 2, gy); ctx.stroke();
+    }
+    ctx.restore();
+    // white X sign: cannot pass
+    if (u > 25) {
+      var r = 0.26 * u, yc = gy - 1.9 * u;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(cx, yc, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#c9313a'; ctx.lineWidth = Math.max(2, 0.09 * u); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx - r * 0.5, yc - r * 0.5); ctx.lineTo(cx + r * 0.5, yc + r * 0.5);
+      ctx.moveTo(cx + r * 0.5, yc - r * 0.5); ctx.lineTo(cx - r * 0.5, yc + r * 0.5); ctx.stroke();
+    }
+  } else if (o.type === 'gap') {
+    var top = 3.1 * u, hole = 0.98 * u;
+    // posts
+    ctx.fillStyle = '#c46a12';
+    ctx.fillRect(cx - hw, gy - top, 0.12 * u, top);
+    ctx.fillRect(cx + hw - 0.12 * u, gy - top, 0.12 * u, top);
+    // upper board
+    ctx.fillStyle = '#f28c28';
+    rr(cx - hw, gy - top, hw * 2, top - hole, 0.05 * u); ctx.fill();
+    // stripes on board
+    ctx.save();
+    rr(cx - hw, gy - top, hw * 2, top - hole, 0.05 * u); ctx.clip();
+    ctx.fillStyle = '#fff3d6';
+    for (var q = -3; q < 4; q++) {
+      var qx = cx + q * 0.28 * u;
+      ctx.beginPath();
+      ctx.moveTo(qx, gy - hole);
+      ctx.lineTo(qx + 0.12 * u, gy - hole);
+      ctx.lineTo(qx + 0.12 * u + 0.3 * u, gy - top);
+      ctx.lineTo(qx + 0.3 * u, gy - top);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    // lower lip of the hole (dark edge) and hanging curtain strips
+    ctx.fillStyle = '#8a4708';
+    ctx.fillRect(cx - hw, gy - hole - 0.08 * u, hw * 2, 0.08 * u);
+    ctx.fillStyle = 'rgba(255, 216, 74, 0.9)';
+    for (var c2 = 0; c2 < 5; c2++) {
+      var fx = cx - hw + 0.14 * u + c2 * (hw * 2 - 0.28 * u) / 4;
+      ctx.fillRect(fx - 0.025 * u, gy - hole, 0.05 * u, 0.16 * u);
+    }
+    if (u > 25) {
+      // down arrow on the board
+      var ay = gy - (top + hole) / 2;
+      ctx.fillStyle = '#c0392b';
+      ctx.beginPath(); ctx.arc(cx, ay, 0.3 * u, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.moveTo(cx - 0.07 * u, ay - 0.2 * u); ctx.lineTo(cx + 0.07 * u, ay - 0.2 * u);
+      ctx.lineTo(cx + 0.07 * u, ay + 0.02 * u); ctx.lineTo(cx + 0.17 * u, ay + 0.02 * u);
+      ctx.lineTo(cx, ay + 0.21 * u); ctx.lineTo(cx - 0.17 * u, ay + 0.02 * u);
+      ctx.lineTo(cx - 0.07 * u, ay + 0.02 * u); ctx.closePath(); ctx.fill();
+    }
+  } else {
+    if (o.variant === 0) {
+      // bush
+      var bh = 0.78 * u;
+      ctx.fillStyle = '#2e8b46';
+      ctx.beginPath();
+      ctx.arc(cx - hw * 0.5, gy - bh * 0.55, bh * 0.55, 0, Math.PI * 2);
+      ctx.arc(cx + hw * 0.5, gy - bh * 0.55, bh * 0.55, 0, Math.PI * 2);
+      ctx.arc(cx, gy - bh * 0.8, bh * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#3fae59';
+      ctx.beginPath(); ctx.arc(cx - hw * 0.15, gy - bh * 0.95, bh * 0.32, 0, Math.PI * 2); ctx.fill();
+      // berries
+      ctx.fillStyle = '#e5484d';
+      ctx.beginPath(); ctx.arc(cx + hw * 0.35, gy - bh * 0.6, bh * 0.08, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx - hw * 0.45, gy - bh * 0.4, bh * 0.08, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // trash can
+      var th = 0.8 * u, tw = hw * 1.25;
+      ctx.fillStyle = '#6b7785';
+      rr(cx - tw / 2, gy - th, tw, th, 0.06 * u); ctx.fill();
+      ctx.fillStyle = '#8b97a5';
+      ctx.fillRect(cx - tw / 2 + tw * 0.08, gy - th, tw * 0.18, th);
+      ctx.fillStyle = '#4d5763';
+      rr(cx - tw / 2 - 0.05 * u, gy - th - 0.1 * u, tw + 0.1 * u, 0.14 * u, 0.04 * u); ctx.fill();
+      ctx.fillStyle = '#3c444e';
+      rr(cx - 0.1 * u, gy - th - 0.18 * u, 0.2 * u, 0.09 * u, 0.03 * u); ctx.fill();
+      // recycle mark
+      if (u > 30) {
+        ctx.strokeStyle = '#d6f5dd'; ctx.lineWidth = Math.max(1.5, 0.035 * u);
+        ctx.beginPath(); ctx.arc(cx + tw * 0.1, gy - th * 0.5, 0.1 * u, 0.3, Math.PI * 1.7); ctx.stroke();
+      }
+    }
+  }
+}
+
+function drawObstacleHint(o) {
+  // floating action label above each obstacle while it is ahead
+  var z = o.z;
+  if (z < 6 || z > 110 || G.state !== 'running') return;
+  var s = depthScale(z);
+  var u = XL * s;
+  var cx = projX(LANE_X[o.lane], s);
+  var topY;
+  if (o.type === 'tall') topY = projY(z, 3.3);
+  else if (o.type === 'gap') topY = projY(z, 3.1);
+  else topY = projY(z, 0.95);
+  var label = o.type === 'tall' ? '↔ 换道' : o.type === 'gap' ? '↓ 趴下' : '↑ 跳';
+  var size = Math.max(11, Math.min(17, 0.26 * u));
+  ctx.font = 'bold ' + size + 'px -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  var tw = ctx.measureText(label).width + size * 0.9;
+  var th = size * 1.55;
+  var y = topY - th * 0.75;
+  var alpha = Math.min(1, (z - 6) / 6) * Math.min(1, (110 - z) / 20);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = 'rgba(255,255,255,0.94)';
+  rr(cx - tw / 2, y - th / 2, tw, th, th / 2); ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = TYPES[o.type].color; ctx.stroke();
+  text(label, cx, y + 1, size, TYPES[o.type].color);
+  ctx.globalAlpha = 1;
+}
+
+
+function drawObstacleHints() {
+  if (G.state !== 'running') return;
+  var ahead = G.obstacles.filter(function (o) { return !o.passed && o.z > 4; }).sort(function (a, b) { return a.z - b.z; });
+  if (!ahead.length) return;
+  var z0 = ahead[0].z;
+  var row = ahead.filter(function (o) { return Math.abs(o.z - z0) < 0.5; });
+  var s = depthScale(z0);
+  var u = XL * s;
+  var sep = XL * s; // screen distance between adjacent lanes
+  row.forEach(function (o) {
+    var cx = projX(LANE_X[o.lane], s);
+    var topY;
+    if (o.type === 'tall') topY = projY(z0, 3.3);
+    else if (o.type === 'gap') topY = projY(z0, 3.1);
+    else topY = projY(z0, 0.95);
+    var full = o.type === 'tall' ? '\u2194 \u6362\u9053' : o.type === 'gap' ? '\u2193 \u8db4\u4e0b' : '\u2191 \u8df3';
+    var shortL = o.type === 'tall' ? '\u2194' : o.type === 'gap' ? '\u2193' : '\u2191';
+    var size = Math.max(12, Math.min(17, 0.26 * u));
+    ctx.font = 'bold ' + size + 'px -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif';
+    var label = full;
+    var tw = ctx.measureText(label).width + size * 0.9;
+    if (row.length > 1 && tw > sep - 3) { label = shortL; tw = ctx.measureText(label).width + size * 1.1; }
+    var th = size * 1.55;
+    var y = topY - th * 0.75;
+    var alpha = Math.min(1, (z0 - 4) / 4);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    rr(cx - tw / 2, y - th / 2, tw, th, th / 2); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = TYPES[o.type].color; ctx.stroke();
+    text(label, cx, y + 1, size, TYPES[o.type].color);
+    ctx.globalAlpha = 1;
+  });
+}
+
+// ------------------------------------------------------------------ character
+function drawCharacter() {
+  var s = 1;
+  var u = XL * s;
+  var cx = projX(G.laneX, s);
+  var gy = projY(0);
+  var jy = G.jumpY * XL;
+  var flash = G.state === 'over' && Math.floor(G.overT * 10) % 2 === 0;
+
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,' + (0.28 - Math.min(0.15, G.jumpY * 0.08)) + ')';
+  ctx.beginPath(); ctx.ellipse(cx, gy + 2, 0.36 * u * (1 - Math.min(0.4, G.jumpY * 0.2)), 0.09 * u, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.translate(cx, gy - jy);
+  // lean slightly toward lane change direction
+  var lean = 0;
+  if (G.laneT < 1) lean = (LANE_X[G.lane] - G.fromX) * 0.18 * Math.sin(G.laneT * Math.PI);
+  ctx.rotate(lean);
+
+  var skin = '#ffd9b8';
+  var shirt = flash ? '#ffffff' : '#ff6b6b';
+  var pants = '#2f5fb3';
+  var hair = '#3b2a20';
+  var shoe = '#ffffff';
+  var ph = G.runPhase;
+  var swing = Math.sin(ph);
+
+  if (G.crouching && G.jumpT < 0) {
+    // ---- crouch / crawl pose (seen from behind, low)
+    var base = 0;
+    // legs tucked
+    ctx.fillStyle = pants;
+    rr(-0.3 * u, -0.36 * u, 0.6 * u, 0.26 * u, 0.1 * u); ctx.fill();
+    ctx.fillStyle = shoe;
+    rr(-0.36 * u, -0.16 * u, 0.2 * u, 0.15 * u, 0.05 * u); ctx.fill();
+    rr(0.16 * u, -0.16 * u, 0.2 * u, 0.15 * u, 0.05 * u); ctx.fill();
+    // arms reaching forward (to the sides)
+    ctx.fillStyle = skin;
+    var arm = Math.sin(ph * 1.3) * 0.05 * u;
+    rr(-0.46 * u, -0.42 * u + arm, 0.16 * u, 0.3 * u, 0.07 * u); ctx.fill();
+    rr(0.30 * u, -0.42 * u - arm, 0.16 * u, 0.3 * u, 0.07 * u); ctx.fill();
+    // back / shirt
+    ctx.fillStyle = shirt;
+    rr(-0.29 * u, -0.66 * u, 0.58 * u, 0.36 * u, 0.14 * u); ctx.fill();
+    // head low
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.arc(0, -0.7 * u, 0.2 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.arc(0, -0.73 * u, 0.205 * u, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
+    ctx.fillStyle = '#ff8fab';
+    ctx.beginPath(); ctx.arc(0.17 * u, -0.86 * u, 0.06 * u, 0, Math.PI * 2); ctx.fill();
+    // wristband (blue) visible
+    ctx.fillStyle = '#3aa0ff';
+    ctx.fillRect(-0.45 * u, -0.2 * u + arm, 0.14 * u, 0.05 * u);
+  } else if (G.jumpT >= 0) {
+    // ---- jump pose: legs tucked up, arms up
+    ctx.fillStyle = pants;
+    rr(-0.25 * u, -0.62 * u, 0.2 * u, 0.4 * u, 0.08 * u); ctx.fill();
+    rr(0.05 * u, -0.62 * u, 0.2 * u, 0.4 * u, 0.08 * u); ctx.fill();
+    ctx.fillStyle = shoe;
+    rr(-0.28 * u, -0.3 * u, 0.25 * u, 0.13 * u, 0.05 * u); ctx.fill();
+    rr(0.03 * u, -0.3 * u, 0.25 * u, 0.13 * u, 0.05 * u); ctx.fill();
+    // arms up
+    ctx.fillStyle = skin;
+    ctx.save(); ctx.translate(-0.27 * u, -1.05 * u); ctx.rotate(0.5); rr(-0.07 * u, -0.36 * u, 0.14 * u, 0.4 * u, 0.07 * u); ctx.restore();
+    ctx.save(); ctx.translate(0.27 * u, -1.05 * u); ctx.rotate(-0.5); rr(-0.07 * u, -0.36 * u, 0.14 * u, 0.4 * u, 0.07 * u); ctx.restore();
+    // body
+    ctx.fillStyle = shirt;
+    rr(-0.27 * u, -1.2 * u, 0.54 * u, 0.62 * u, 0.14 * u); ctx.fill();
+    // head
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.arc(0, -1.42 * u, 0.23 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.arc(0, -1.45 * u, 0.235 * u, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+    ctx.fillRect(-0.225 * u, -1.5 * u, 0.45 * u, 0.2 * u);
+    // ponytail flying up
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.ellipse(0.2 * u, -1.62 * u, 0.08 * u, 0.16 * u, -0.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff8fab';
+    ctx.beginPath(); ctx.arc(0.17 * u, -1.6 * u, 0.065 * u, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // ---- running pose
+    var bob = Math.abs(Math.sin(ph)) * 0.04 * u;
+    ctx.translate(0, -bob);
+    // legs
+    var l1 = swing * 0.22 * u, l2 = -swing * 0.22 * u;
+    ctx.fillStyle = pants;
+    rr(-0.22 * u, -0.62 * u, 0.18 * u, 0.5 * u - Math.max(0, l1), 0.07 * u); ctx.fill();
+    rr(0.04 * u, -0.62 * u, 0.18 * u, 0.5 * u - Math.max(0, l2), 0.07 * u); ctx.fill();
+    ctx.fillStyle = shoe;
+    rr(-0.25 * u, -0.14 * u - Math.max(0, l1) - (l1 > 0 ? 0.08 * u : 0), 0.23 * u, 0.13 * u, 0.05 * u); ctx.fill();
+    rr(0.02 * u, -0.14 * u - Math.max(0, l2) - (l2 > 0 ? 0.08 * u : 0), 0.23 * u, 0.13 * u, 0.05 * u); ctx.fill();
+    // arms swinging
+    ctx.fillStyle = skin;
+    ctx.save(); ctx.translate(-0.28 * u, -1.12 * u); ctx.rotate(-swing * 0.6); rr(-0.065 * u, -0.02 * u, 0.13 * u, 0.4 * u, 0.065 * u); ctx.restore();
+    ctx.save(); ctx.translate(0.28 * u, -1.12 * u); ctx.rotate(swing * 0.6); rr(-0.065 * u, -0.02 * u, 0.13 * u, 0.4 * u, 0.065 * u); ctx.restore();
+    // body
+    ctx.fillStyle = shirt;
+    rr(-0.26 * u, -1.2 * u, 0.52 * u, 0.62 * u, 0.14 * u); ctx.fill();
+    // shirt stripe
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillRect(-0.26 * u, -0.78 * u, 0.52 * u, 0.06 * u);
+    // head
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.arc(0, -1.42 * u, 0.23 * u, 0, Math.PI * 2); ctx.fill();
+    // ears
+    ctx.beginPath(); ctx.arc(-0.22 * u, -1.4 * u, 0.05 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0.22 * u, -1.4 * u, 0.05 * u, 0, Math.PI * 2); ctx.fill();
+    // hair (back of head)
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.arc(0, -1.45 * u, 0.235 * u, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+    ctx.fillRect(-0.22 * u, -1.5 * u, 0.44 * u, 0.12 * u);
+    // ponytail bouncing
+    ctx.beginPath(); ctx.ellipse(0.0, -1.3 * u + Math.abs(swing) * 0.03 * u, 0.09 * u, 0.17 * u, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff8fab';
+    ctx.beginPath(); ctx.arc(0, -1.44 * u, 0.06 * u, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ HUD
+function safeInsets() {
+  var el = document.getElementById('safeprobe');
+  if (!el) return { t: 0, b: 0 };
+  var cs = getComputedStyle(el);
+  return { t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0 };
+}
+
+function drawHUD() {
+  var pad = 12;
+  var top = 12 + safeInsets().t;
+  // distance pill
+  ctx.fillStyle = 'rgba(20, 28, 45, 0.62)';
+  rr(pad, top, 150, 58, 14); ctx.fill();
+  text('距离', pad + 14, top + 17, 13, '#cfe3ff', 'left');
+  text(Math.floor(G.dist) + ' 米', pad + 14, top + 40, 24, '#ffffff', 'left');
+
+  // best pill
+  ctx.fillStyle = 'rgba(20, 28, 45, 0.62)';
+  rr(W - pad - 120, top, 120, 30, 12); ctx.fill();
+  text('最高 ' + Math.floor(best) + ' 米', W - pad - 60, top + 15, 14, '#ffe08a');
+
+  // speed bar
+  var bx = W - pad - 120, by = top + 36, bw = 120, bh = 22;
+  ctx.fillStyle = 'rgba(20, 28, 45, 0.62)';
+  rr(bx, by, bw, bh, 11); ctx.fill();
+  var frac = (G.speed - BASE_SPEED) / (MAX_SPEED - BASE_SPEED);
+  if (G.state === 'ready') frac = 0;
+  var fw = Math.max(0, (bw - 6) * Math.min(1, frac));
+  if (fw > 4) {
+    var sg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+    sg.addColorStop(0, '#5ad1a0'); sg.addColorStop(0.6, '#ffd84a'); sg.addColorStop(1, '#ff5a5f');
+    ctx.fillStyle = sg;
+    rr(bx + 3, by + 3, fw, bh - 6, (bh - 6) / 2); ctx.fill();
+  }
+  var mult = (G.state === 'ready' ? 1 : G.speed / BASE_SPEED).toFixed(1);
+  text('速度 ×' + mult, bx + bw / 2, by + bh / 2 + 1, 12, '#ffffff');
+}
+
+function drawLegend() {
+  // small legend at bottom during first seconds / start
+  var items = [
+    { c: TYPES.tall.color, t: '高墙：换道' },
+    { c: TYPES.gap.color, t: '钻洞：下滑' },
+    { c: TYPES.low.color, t: '矮障碍：跳' }
+  ];
+  var y = H - 26 - safeInsets().b;
+  var total = W - 24;
+  var iw = total / 3;
+  ctx.fillStyle = 'rgba(20, 28, 45, 0.55)';
+  rr(12, y - 15, total, 30, 15); ctx.fill();
+  items.forEach(function (it, i) {
+    var x = 12 + iw * i + 10;
+    ctx.fillStyle = it.c;
+    ctx.beginPath(); ctx.arc(x + 6, y, 6, 0, Math.PI * 2); ctx.fill();
+    text(it.t, x + 17, y + 1, 13, '#ffffff', 'left');
+  });
+}
+
+function drawStart() {
+  ctx.fillStyle = 'rgba(12, 18, 32, 0.45)';
+  ctx.fillRect(0, 0, W, H);
+  var cw = Math.min(W - 36, 350), ch = 330;
+  var x = (W - cw) / 2, y = H * 0.2;
+  ctx.fillStyle = 'rgba(255,255,255,0.97)';
+  rr(x, y, cw, ch, 22); ctx.fill();
+  text('马路跑酷', W / 2, y + 44, 36, '#ff6b6b');
+  text('小人会一直往前跑，越跑越快！', W / 2, y + 82, 15, '#555', 'center', 'normal');
+
+  var lines = [
+    ['← →', '左右滑：换道'],
+    ['●', '点一下 或 上滑：跳跃'],
+    ['↓', '下滑：趴下钻洞']
+  ];
+  lines.forEach(function (ln, i) {
+    var ly = y + 122 + i * 40;
+    ctx.fillStyle = '#eef4ff';
+    rr(x + 22, ly - 16, cw - 44, 32, 16); ctx.fill();
+    text(ln[0], x + 50, ly + 1, 18, '#2f5fb3');
+    text(ln[1], x + 80, ly + 1, 17, '#222', 'left');
+  });
+
+  // start button
+  var pulse = 1 + Math.sin(G.time * 4) * 0.03;
+  var bw = 200 * pulse, bh = 52 * pulse;
+  ctx.fillStyle = '#ff6b6b';
+  rr(W / 2 - bw / 2, y + ch - 72, bw, bh, bh / 2); ctx.fill();
+  text('点击开始', W / 2, y + ch - 46, 22, '#fff');
+}
+
+function drawOver() {
+  ctx.fillStyle = 'rgba(12, 18, 32, 0.5)';
+  ctx.fillRect(0, 0, W, H);
+  var cw = Math.min(W - 36, 340), ch = 300;
+  var x = (W - cw) / 2, y = H * 0.2;
+  ctx.fillStyle = 'rgba(255,255,255,0.97)';
+  rr(x, y, cw, ch, 22); ctx.fill();
+  text('撞到了！', W / 2, y + 44, 34, '#e5484d');
+
+  var reason = '';
+  if (G.hit) {
+    if (G.hit.type === 'tall') reason = '撞上了高墙 —— 高墙跳不过去，要换道躲开';
+    else if (G.hit.type === 'gap') reason = '撞上了钻洞障碍 —— 要下滑趴下才能钻过去';
+    else reason = '撞上了矮障碍 —— 要点一下或上滑跳过去';
+  }
+  text(reason, W / 2, y + 82, 14, '#666', 'center', 'normal');
+
+  text('距离', W / 2 - 70, y + 120, 15, '#888', 'center', 'normal');
+  text(Math.floor(G.dist) + ' 米', W / 2 - 70, y + 150, 28, '#222');
+  text('最高', W / 2 + 70, y + 120, 15, '#888', 'center', 'normal');
+  text(Math.floor(best) + ' 米', W / 2 + 70, y + 150, 28, '#d99a00');
+  if (G.newBest) text('新纪录！', W / 2 + 70, y + 180, 14, '#ff6b6b');
+
+  var ready = true;
+  ctx.fillStyle = ready ? '#3aa0ff' : '#a9c8e8';
+  var bw = 200, bh = 52;
+  rr(W / 2 - bw / 2, y + ch - 76, bw, bh, bh / 2); ctx.fill();
+  text('再来一次', W / 2, y + ch - 50, 22, '#fff');
+}
+
+// ------------------------------------------------------------------ render
+function render() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.save();
+  if (G.shake > 0) {
+    ctx.translate((Math.random() - 0.5) * 10 * G.shake, (Math.random() - 0.5) * 10 * G.shake);
+  }
+  drawBackground();
+  drawRoad();
+
+  // scenery & obstacles, far to near
+  var items = [];
+  G.scenery.forEach(function (sc) { items.push({ z: sc.z, sc: sc }); });
+  G.obstacles.forEach(function (o) { items.push({ z: o.z, o: o }); });
+  items.sort(function (a, b) { return b.z - a.z; });
+  var drewChar = false;
+  items.forEach(function (it) {
+    if (!drewChar && it.z < -0.2) { drawCharacter(); drewChar = true; }
+    if (it.sc) drawSceneryItem(it.sc);
+    else drawObstacle(it.o);
+  });
+  if (!drewChar) drawCharacter();
+
+  drawObstacleHints();
+  ctx.restore();
+
+  if (G.hitFlash > 0) {
+    ctx.fillStyle = 'rgba(255, 60, 60,' + (0.35 * G.hitFlash) + ')';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  drawHUD();
+  if (G.state === 'ready' || (G.state === 'running' && G.dist < 120)) drawLegend();
+  if (G.state === 'ready') drawStart();
+  if (G.state === 'over') drawOver();
+}
+
+// ------------------------------------------------------------------ loop
+var last = performance.now();
+function frame(now) {
+  var dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  update(dt);
+  render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ------------------------------------------------------------------ touch / mouse controls
+var startPt = null;
+var SWIPE_MIN = 24;
+
+function ptOf(e) {
+  if (e.changedTouches && e.changedTouches.length) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+  return { x: e.clientX, y: e.clientY };
+}
+
+function onDown(e) {
+  if (e.cancelable) e.preventDefault();
+  var p = ptOf(e);
+  startPt = { x: p.x, y: p.y, t: performance.now(), done: false };
+}
+
+function onMove(e) {
+  if (e.cancelable) e.preventDefault();
+  if (!startPt || startPt.done) return;
+  var p = ptOf(e);
+  var dx = p.x - startPt.x, dy = p.y - startPt.y;
+  // trigger swipe as soon as threshold is passed (responsive)
+  if (Math.max(Math.abs(dx), Math.abs(dy)) >= SWIPE_MIN) {
+    startPt.done = true;
+    if (G.state !== 'running') return;
+    if (Math.abs(dx) > Math.abs(dy)) moveLane(dx > 0 ? 1 : -1);
+    else if (dy < 0) jump();
+    else crouch();
+  }
+}
+
+function onUp(e) {
+  if (e.cancelable) e.preventDefault();
+  if (!startPt) return;
+  var wasDone = startPt.done;
+  var dt = performance.now() - startPt.t;
+  startPt = null;
+  if (wasDone) return;
+  // no significant movement -> tap
+  if (dt < 600) tapAction();
+  else tapAction();
+}
+
+var opts = { passive: false };
+window.addEventListener('touchstart', onDown, opts);
+window.addEventListener('touchmove', onMove, opts);
+window.addEventListener('touchend', onUp, opts);
+window.addEventListener('touchcancel', function () { startPt = null; }, opts);
+window.addEventListener('mousedown', onDown, opts);
+window.addEventListener('mousemove', function (e) { if (startPt) onMove(e); }, opts);
+window.addEventListener('mouseup', onUp, opts);
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+  window.addEventListener(n, function (e) { e.preventDefault(); }, opts);
+});
+document.addEventListener('dblclick', function (e) { e.preventDefault(); }, opts);
+
+window.addEventListener('keydown', function (e) {
+  var k = e.key;
+  if (k === 'ArrowLeft' || k === 'a') { if (G.state !== 'running') tapAction(); else moveLane(-1); }
+  else if (k === 'ArrowRight' || k === 'd') { if (G.state !== 'running') tapAction(); else moveLane(1); }
+  else if (k === 'ArrowUp' || k === 'w') { if (G.state !== 'running') tapAction(); else jump(); }
+  else if (k === 'ArrowDown' || k === 's') { if (G.state !== 'running') tapAction(); else crouch(); }
+  else if (k === ' ' || k === 'Enter') tapAction();
+  else return;
+  e.preventDefault();
+});
+
+// ------------------------------------------------------------------ debug / test hook
+window.__runner = {
+  get state() {
+    return {
+      state: G.state, dist: G.dist, speed: G.speed, lane: G.lane, laneX: G.laneX,
+      jumpY: G.jumpY, jumping: G.jumpT >= 0, crouching: G.crouching, passed: G.passed,
+      best: best, hit: G.hit ? { type: G.hit.type, lane: G.hit.lane } : null,
+      obstacles: G.obstacles.map(function (o) { return { lane: o.lane, type: o.type, z: o.z, passed: o.passed }; }),
+      nextSpawnDist: G.nextSpawnDist
+    };
+  },
+  start: startRun,
+  moveLane: moveLane, jump: jump, crouch: crouch,
+  spawn: function (type, lane, z) { G.obstacles.push({ lane: lane, type: type, z: z == null ? 40 : z, variant: rnd(2), passed: false, hit: false }); },
+  clear: function () { G.obstacles = []; },
+  noSpawn: function () { G.nextSpawnDist = 1e12; },
+  setDist: function (d) { G.dist = d; },
+  consts: { BASE_SPEED: BASE_SPEED, MAX_SPEED: MAX_SPEED, JUMP_T: JUMP_T, CROUCH_T: CROUCH_T }
+};
+})();
+</script>
+<script>
+// ------------------------------------------------------------------ PWA: offline cache
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
