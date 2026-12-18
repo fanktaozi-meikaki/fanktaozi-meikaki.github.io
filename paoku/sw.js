@@ -1,4 +1,4 @@
-var CACHE = 'malu-paoku-v2';
+var CACHE = 'malu-paoku-v3';
 var FILES = [
   './',
   './index.html',
