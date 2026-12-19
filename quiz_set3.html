@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<title>词根地图 第三组 · 单独自测 · 测试题 · Fan's English Study</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f5fa; --card:#ffffff; --text:#1b2233; --muted:#5f6b80; --line:#e6e9f0;
+  --shadow:0 1px 2px rgba(20,30,60,.04),0 6px 18px rgba(20,30,60,.06);
+  --hero1:#4f6df5; --hero2:#7b5cf0; --hero3:#a45be0;
+  --blue1:#3b6cf6; --blue2:#5b86ff;
+  --rose1:#e0567a; --rose2:#f07a97;
+  --green1:#0f9d78; --green2:#2bbd95;
+  --purple1:#7c4dff; --purple2:#9b78ff;
+  --orange1:#f08a24; --orange2:#f7a94f;
+  --note-bg:#fff8e6; --note-line:#f3e2b3; --note-text:#6b5416;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1117; --card:#171c26; --text:#e8ecf4; --muted:#9aa5b8; --line:#262d3b;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.28);
+    --hero1:#2f46b8; --hero2:#5237b5; --hero3:#74399f;
+    --blue1:#2f57d6; --blue2:#4a72ee;
+    --rose1:#c23f62; --rose2:#dd5d80;
+    --green1:#0b7f62; --green2:#18a17d;
+    --purple1:#6438d6; --purple2:#7d55ea;
+    --orange1:#c96c12; --orange2:#e0862c;
+    --note-bg:#2a2416; --note-line:#4a3f22; --note-text:#e6d39a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Color Emoji",sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom));--t1:var(--purple1);--t2:var(--purple2);overflow-x:hidden}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+/* sticky compact toolbar */
+.bar{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(135deg,var(--t1),var(--t2));border-radius:0 0 20px 20px;box-shadow:0 6px 18px rgba(40,20,100,.22);
+  padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+.bar .in{max-width:1100px;margin:0 auto}
+.row1{display:flex;align-items:center;gap:8px;min-width:0}
+.back{flex:none;display:inline-flex;align-items:center;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:5px 11px 5px 8px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+.ttl{flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode{flex:none;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff;color:var(--t1);letter-spacing:.02em}
+.row2{display:flex;gap:8px;margin-top:8px}
+.tb{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:#4a2fb0;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 2px 6px rgba(20,10,60,.18);padding:0 8px;white-space:nowrap}
+.tb:active{transform:scale(.97)}
+.tb.flip{background:#ffe27a;color:#4a3300}
+.tb .ic{font-size:18px;line-height:1}
+.hint{max-width:1100px;margin:12px auto 4px;padding:0 max(14px,env(safe-area-inset-left));font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center}
+/* grid */
+.grid{max-width:1100px;margin:8px auto 0;padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.tile{--tb:#fff;--tbd:#ddd;--tf:#222;--ta:#666;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;min-height:86px;padding:12px 10px;border-radius:18px;border:1.5px solid var(--tbd);background:var(--tb);color:var(--tf);text-align:center;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,60,.05),0 4px 12px rgba(20,30,60,.05);transition:transform .1s ease,box-shadow .15s ease}
+.tile:active{transform:scale(.97)}
+.tile .w{display:block;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:.005em;overflow-wrap:anywhere;word-break:break-word}
+.tile .q{display:block;font-size:16.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+.tile .q .pos,.tile .ans .pos{display:inline-block;font-size:11.5px;font-weight:800;font-style:italic;padding:0 6px;margin-right:5px;border-radius:7px;background:rgba(255,255,255,.55);color:var(--ta);vertical-align:1px}
+.tile .ans{display:block;margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--tbd);text-align:left;font-size:14.5px;line-height:1.6;font-weight:500;overflow-wrap:anywhere}
+.tile .ans .ln{display:block}
+.tile .ans .ln+.ln{margin-top:3px}
+.tile.open{box-shadow:0 2px 4px rgba(20,30,60,.08),0 8px 20px rgba(20,30,60,.12);border-style:solid}
+.tile.open .w,.tile.zh.open .w{font-size:20px}
+.tile.zh.open .q{font-size:14px;font-weight:600;opacity:.85}
+.tile .ans.en{border-top:0;margin-top:0;padding-top:0;text-align:center;font-size:20px;font-weight:800;line-height:1.25}
+.tile .ans.en+.ans{margin-top:8px}
+/* 8 pastel tile colours (light) */
+.c0{--tb:#ffe3ea;--tbd:#f7b8c8;--tf:#7a1f3d;--ta:#a63358}
+.c1{--tb:#ffe8d6;--tbd:#f8c8a3;--tf:#7a3a0c;--ta:#a85a1f}
+.c2{--tb:#fff4c7;--tbd:#f0dc86;--tf:#6b5200;--ta:#8f7000}
+.c3{--tb:#dcf5df;--tbd:#a9dfaf;--tf:#1b5a26;--ta:#2c7c3a}
+.c4{--tb:#d7f3f1;--tbd:#9ad8d3;--tf:#0f5753;--ta:#1a7a75}
+.c5{--tb:#dcebff;--tbd:#a8c9f5;--tf:#1b4380;--ta:#2c5fa8}
+.c6{--tb:#e6e1ff;--tbd:#bcb1f2;--tf:#3b2a8a;--ta:#5a46b5}
+.c7{--tb:#f6dfff;--tbd:#dcaef2;--tf:#5e2178;--ta:#8038a0}
+@media (prefers-color-scheme:dark){
+ .mk .xb{border-color:rgba(255,255,255,.85);background:#f0485f}
+ .tile.marked{border-color:#f0485f;box-shadow:0 0 0 2px rgba(240,72,95,.6),0 6px 16px rgba(0,0,0,.25)}
+ .cnt.has{background:#fff;color:#c9243f}
+ .bar{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+ .tb{background:rgba(255,255,255,.92);color:#3a2399}
+ .tb.flip{background:#f2cf5a;color:#3d2a00}
+ .tile{box-shadow:0 1px 2px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.25)}
+ .tile .q .pos,.tile .ans .pos{background:rgba(255,255,255,.10)}
+ .c0{--tb:#43202b;--tbd:#6d3445;--tf:#ffd3df;--ta:#f1a2b8}
+ .c1{--tb:#41281a;--tbd:#6a4128;--tf:#ffdcc2;--ta:#efb184}
+ .c2{--tb:#3b3414;--tbd:#615622;--tf:#fbec9f;--ta:#dcc561}
+ .c3{--tb:#1d3a24;--tbd:#2f5e3a;--tf:#c9efcf;--ta:#8ccf98}
+ .c4{--tb:#143a38;--tbd:#235e5a;--tf:#c0eeea;--ta:#7ccdc7}
+ .c5{--tb:#1c2f4d;--tbd:#2f4d7c;--tf:#cfe2ff;--ta:#8db4ee}
+ .c6{--tb:#2a2552;--tbd:#443d86;--tf:#dcd6ff;--ta:#a79bec}
+ .c7{--tb:#3a2347;--tbd:#5d3a72;--tf:#f1d3ff;--ta:#cb97e6}
+}
+.tile.marked{padding-top:32px}
+@media (max-width:359px){.row1{gap:6px}.back{font-size:13px;padding:5px 8px 5px 6px}.mode{font-size:12px;padding:4px 8px}.cnt{padding:0 8px;font-size:12px}.ttl{font-size:14px}.tb{font-size:15px}.tile{padding:11px 8px;min-height:80px}.tile .w{font-size:18px}.tile .ans.en{font-size:18px}.tile .q{font-size:15.5px}.grid{gap:8px}}
+
+/* ❌ marking (v2): unmarked tiles are completely clean; long-press marks, tapping the ❌ badge unmarks */
+.tile{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile.pressing{transform:scale(.965);filter:brightness(.97)}
+.mk{position:absolute;left:0;top:0;width:36px;height:36px;display:none;align-items:flex-start;justify-content:flex-start;padding:4px 0 0 5px;z-index:3;cursor:pointer;border-radius:16px 0 12px 0;-webkit-tap-highlight-color:transparent}
+.tile.marked .mk{display:flex}
+.mk .xb{display:flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#e23a55;color:#fff;font-size:11px;line-height:1;box-shadow:0 1px 3px rgba(120,10,30,.35);border:1.5px solid #fff}
+.mk:active .xb{transform:scale(.88)}
+.tile.marked{padding-top:32px}   /* keep first line clear of the ❌ badge even when the tile is open/tall */
+.tile.marked{border-color:#e23a55;box-shadow:0 0 0 2px rgba(226,58,85,.55),0 4px 12px rgba(20,30,60,.08)}
+.tile:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+/* counter / pin pill */
+.cnt{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:12.5px;font-weight:800;white-space:nowrap;cursor:default;letter-spacing:.01em}
+.cnt.has{background:#fff;color:#c9243f;border-color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(20,10,60,.18)}
+.cnt.on{background:#ffe27a;color:#5a3a00;border-color:#ffe27a;cursor:pointer;box-shadow:0 2px 6px rgba(20,10,60,.18)}
+.cnt:active{transform:scale(.96)}
+/* pin divider */
+.pindiv{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin:4px 0 2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;min-height:30px;width:100%}
+.pindiv::before,.pindiv::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
+.pindiv .tx{flex:none;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.foot{max-width:1100px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body class="t-purple">
+<div class="bar"><div class="in">
+  <div class="row1">
+    <a class="back" href="quiz.html">‹ 测试题</a>
+    <span class="ttl">第三组 · 273 词</span>
+    <button type="button" class="cnt" id="cnt" aria-disabled="true" aria-pressed="false" aria-label="❌ 标记数，点击临时置顶">❌ 0</button>
+    <span class="mode" id="mode" aria-live="polite">英 → 中</span>
+  </div>
+  <div class="row2">
+    <button type="button" class="tb flip" id="flip"><span class="ic">🔄</span>一键翻转</button>
+    <button type="button" class="tb" id="shuffle"><span class="ic">🔀</span>刷新打散</button>
+  </div>
+</div></div>
+<p class="hint">点词看答案；长按标 ❌（点 ❌ 可取消）；点顶部 ❌ 计数可临时置顶；刷新后清空 ❌。<br><b>一键翻转</b>切换英→中 / 中→英，❌ 和置顶保留；<b>刷新打散</b>重新随机排序（中→英时换一个意思）。</p>
+<main class="grid" id="grid" aria-label="单词方块"></main>
+<div class="foot">Fan's English Study</div>
+<script>
+(function(){
+var D=[["subway",[["n.",["地铁（美）","地下通道（英）"]]]],["submarine",[["n.",["潜艇","潜水艇","（美）潜艇三明治"]],["adj.",["海底的","水下的"]]]],["subgroup",[["n.",["子群","小组","分组"]]]],["subnormal",[["adj.",["低于正常的","（智力）低下的"]]]],["subdivide",[["v.",["再分","细分","把…再划分"]]]],["subtitle",[["n.",["字幕","副标题"]],["v.",["给…加字幕","给…加副标题"]]]],["submerge",[["v.",["淹没","浸没","潜入水中","（使）湮没"]]]],["subject",[["n.",["主题","科目","学科","主语","臣民","受试者"]],["adj.",["易受…影响的（be subject to）","受…支配的"]],["v.",["使服从","使遭受"]]]],["subscribe",[["v.",["订阅","订购","认购（股份）","签署","赞同（subscribe to）"]]]],["suburb",[["n.",["郊区","近郊","城郊住宅区"]]]],["subside",[["v.",["平息","减弱","消退","（地面）下沉","沉降"]]]],["subordinate",[["n.",["下属","部下"]],["adj.",["下级的","次要的","从属的"]],["v.",["使居次要地位","使服从"]]]],["submit",[["v.",["提交","呈递","服从","屈服","主张"]]]],["transport",[["n.",["运输","交通工具","（英）交通运输系统"]],["v.",["运输","运送","使陶醉"]]]],["transmit",[["v.",["传输","传送","发射（信号）","传播（疾病）","传递"]]]],["transplant",[["v.",["移植（器官）","移栽","使迁移"]],["n.",["移植手术","移植物","移居者"]]]],["transparent",[["adj.",["透明的","清澈的","易识破的","坦率的"]]]],["transform",[["v.",["使改观","使变形","转变","改造","变换"]]]],["transgress",[["v.",["违反（法律、道德）","越界","犯罪"]]]],["transition",[["n.",["过渡","转变","变迁"]],["v.",["过渡","转变"]]]],["translucent",[["adj.",["半透明的","透光的"]]]],["transcribe",[["v.",["转录","抄写","誊写","把…改编（乐曲）"]]]],["transfer",[["v.",["转移","调动","转让","转乘"]],["n.",["转移","调动","转让","换乘"]]]],["transmute",[["v.",["使变形","使嬗变","（使）彻底改变"]]]],["transocean",[["adj.",["横渡大洋的","跨洋的"]]]],["translate",[["v.",["翻译","转化","解释","（使）转变"]]]],["transaction",[["n.",["交易","业务","办理","处理"]]]],["transfuse",[["v.",["输血","输液","灌输","使充满"]]]],["transit",[["n.",["运输","运送","中转","过境","（美）公共交通"]],["v.",["通过","经过","中转"]]]],["superman",[["n.",["超人"]]]],["supermarket",[["n.",["超市","超级市场"]]]],["superstar",[["n.",["超级巨星","超级明星"]]]],["supernatural",[["adj.",["超自然的","神奇的"]],["n.",["超自然现象","超自然力量（the supernatural）"]]]],["superpower",[["n.",["超级大国","超能力"]]]],["superhuman",[["adj.",["超人的","常人做不到的"]],["n.",["超人"]]]],["superstore",[["n.",["大型超市","大型商场"]]]],["supersonic",[["adj.",["超音速的","超声波的"]]]],["superior",[["adj.",["更好的","更优秀的","上级的","高傲的"]],["n.",["上级","上司","（修道院）院长"]]]],["internet",[["n.",["互联网","因特网（常作 the Internet）"]]]],["international",[["adj.",["国际的","国际性的"]],["n.",["国际比赛","国家队队员"]]]],["interview",[["n.",["面试","采访","访谈"]],["v.",["面试","采访","接见"]]]],["interact",[["v.",["互动","相互作用","交流"]]]],["intercede",[["v.",["调解","斡旋","说情"]]]],["interpose",[["v.",["插入","介入","插话","干预"]]]],["interrupt",[["v.",["打断","中断","阻碍"]],["n.",["（计算机）中断"]]]],["interval",[["n.",["间隔","间隙","幕间休息（英）","（音乐）音程"]]]],["intermarry",[["v.",["通婚","近亲结婚"]]]],["interdepend",[["v.",["互相依存","互相依赖"]]]],["intertwine",[["v.",["交织","缠绕","纠缠"]]]],["interject",[["v.",["插话","突然插入"]]]],["interlingual",[["adj.",["语际的","两种语言之间的"]]]],["interconnect",[["v.",["互相连接","互相联系"]]]],["interfere",[["v.",["干涉","干预","妨碍","干扰（信号）"]]]],["intermediate",[["adj.",["中级的","中间的","居中的"]],["n.",["中级学生","中间物","媒介"]]]],["unit",[["n.",["单元","单位","部件","装置","小组","（医院）病房"]]]],["uniform",[["n.",["制服","校服"]],["adj.",["统一的","一致的","均匀的"]],["v.",["使一致"]]]],["universe",[["n.",["宇宙","世界","领域","（统计）总体"]]]],["unicorn",[["n.",["独角兽","（商业）独角兽公司"]]]],["unify",[["v.",["统一","使联合","使一致"]]]],["unison",[["n.",["齐唱","齐奏","一致","和谐（in unison）"]]]],["unilateral",[["adj.",["单方面的","单边的","单侧的"]]]],["unimodular",[["adj.",["单模的","（数学）幺模的"]]]],["uniocular",[["adj.",["单眼的","单目的"]]]],["unipolar",[["adj.",["单极的","（医学）单相的"]]]],["unique",[["adj.",["独一无二的","独特的","唯一的","特有的"]]]],["unigrav",[["adj.",["单重力的（古旧/教学构词）"]]]],["unisex",[["adj.",["男女通用的","不分性别的"]],["n.",["男女通用（风格）"]]]],["union",[["n.",["联盟","联合","工会","结合","婚姻"]],["adj.",["工会的","联合的"]]]],["exit",[["n.",["出口","通道","退出","离开"]],["v.",["退出","离开","出去"]]]],["export",[["n.",["出口","出口商品","输出品"]],["v.",["出口","输出","（计算机）导出"]]]],["expel",[["v.",["驱逐","开除","赶走","排出（气体等）"]]]],["extract",[["v.",["提取","摘录","提炼","拔出","榨取"]],["n.",["摘录","选段","提取物","浓缩汁"]]]],["exhale",[["v.",["呼气","呼出","散发"]]]],["exceed",[["v.",["超过","超出","胜过","越过（限度）"]]]],["explain",[["v.",["解释","说明","阐明","为…辩解"]]]],["explode",[["v.",["爆炸","爆发","激增","驳倒（理论）"]]]],["eject",[["v.",["弹出","喷射","逐出","驱逐"]]]],["excursion",[["n.",["短途旅行","远足","游览","偏离"]]]],["expedite",[["v.",["加快","促进","迅速处理"]]]],["expose",[["v.",["暴露","揭露","使曝光","使接触"]]]],["exert",[["v.",["运用","施加（影响、压力）","发挥","尽力（exert oneself）"]]]],["extend",[["v.",["延伸","扩大","延长","伸出","给予（帮助、邀请）"]]]],["exodus",[["n.",["大批离去","成群外出","（Exodus）《出埃及记》"]]]],["excavate",[["v.",["挖掘","发掘","开凿"]]]],["exclude",[["v.",["排除","把…排斥在外","不包括"]]]],["bicycle",[["n.",["自行车","脚踏车"]],["v.",["骑自行车"]]]],["bisect",[["v.",["二等分","平分","对半切分"]]]],["biped",[["n.",["两足动物"]],["adj.",["两足的"]]]],["bilingual",[["adj.",["双语的","会两种语言的"]],["n.",["通两种语言的人"]]]],["biannual",[["adj.",["一年两次的","半年一次的"]]]],["biocular",[["adj.",["双目的","双眼的"]]]],["bifurcate",[["v.",["分叉","分支","分成两岔"]],["adj.",["分叉的"]]]],["bipartite",[["adj.",["由两部分组成的","双方的","双边的"]]]],["bivalent",[["adj.",["二价的","（遗传）二价染色体的"]]]],["bigon",[["n.",["二角形","二边形"]]]],["biplane",[["n.",["双翼飞机"]]]],["bicentennial",[["adj.",["两百周年的"]],["n.",["两百周年纪念"]]]],["bigraph",[["n.",["双图","二部图"]]]],["binomial",[["adj.",["二项式的","双名的"]],["n.",["二项式","双名（生物学名）"]]]],["bicorn",[["adj.",["双角的","有两只角的"]],["n.",["双角帽"]]]],["bilocate",[["v.",["同时身处两地","双重定位"]]]],["binary",[["adj.",["二进制的","二元的","双重的"]],["n.",["二进制","双星"]]]],["multimedia",[["n.",["多媒体"]],["adj.",["多媒体的"]]]],["multiply",[["v.",["乘","繁殖","成倍增加","增多"]]]],["multiform",[["adj.",["多种形态的","多样的"]]]],["multiracial",[["adj.",["多种族的"]]]],["multilingual",[["adj.",["通晓多种语言的","使用多种语言的"]]]],["multipart",[["adj.",["多部分的","多组件的"]]]],["multiplex",[["n.",["多厅影院","多路复用"]],["adj.",["多元的","多路复用的"]],["v.",["多路传输"]]]],["multinational",[["adj.",["跨国的","多国的"]],["n.",["跨国公司"]]]],["multicellular",[["adj.",["多细胞的"]]]],["multistory",[["adj.",["多层的（英式拼 multistorey）"]]]],["multimodal",[["adj.",["多模式的","多模态的","多式联运的"]]]],["multiverse",[["n.",["多元宇宙"]]]],["multifaceted",[["adj.",["多方面的","多才多艺的"]]]],["multiple",[["adj.",["多个的","多种的","多重的"]],["n.",["倍数","连锁店（英）"]]]],["semicircle",[["n.",["半圆","半圆形"]]]],["semifinal",[["n.",["半决赛"]],["adj.",["半决赛的"]]]],["semiconductor",[["n.",["半导体","半导体器件"]]]],["semitransparent",[["adj.",["半透明的"]]]],["semiannual",[["adj.",["半年一次的","一年两次的"]]]],["semiautomatic",[["adj.",["半自动的"]],["n.",["半自动武器"]]]],["semicircular",[["adj.",["半圆形的"]]]],["semisolid",[["n.",["半固体"]],["adj.",["半固体的"]]]],["semiliquid",[["adj.",["半流质的"]],["n.",["半流体"]]]],["semitone",[["n.",["半音"]]]],["semidiameter",[["n.",["半径"]]]],["semipublic",[["adj.",["半公开的","半公营的"]]]],["semipermeable",[["adj.",["半透性的","半渗透的"]]]],["semiarid",[["adj.",["半干旱的"]]]],["semicolon",[["n.",["分号"]]]],["semiskilled",[["adj.",["半熟练的"]]]],["return",[["v.",["返回","回来","归还","恢复","回报"]],["n.",["返回","归还","回报","收益","（英）往返票"]],["adj.",["返程的","往返的"]]]],["rewrite",[["v.",["重写","改写"]],["n.",["改写稿","修订稿"]]]],["review",[["v.",["复习","回顾","审查","评论"]],["n.",["评论","回顾","审查","复习"]]]],["react",[["v.",["反应","回应","起化学反应","反对（react against）"]]]],["rebuild",[["v.",["重建","重修","重新组装"]],["n.",["重建","重建物"]]]],["recall",[["v.",["回忆起","召回","收回"]],["n.",["回忆","记忆力","召回"]]]],["recycle",[["v.",["回收利用","循环使用","再利用"]]]],["reformation",[["n.",["改革","革新","改良","（the Reformation）宗教改革"]]]],["refresh",[["v.",["使恢复精神","提神","刷新","更新","使想起"]]]],["replace",[["v.",["替换","取代","把…放回原处"]]]],["remove",[["v.",["移除","去掉","搬迁","免职"]],["n.",["距离","差距"]]]],["recover",[["v.",["恢复","痊愈","找回","收回","重新获得"]]]],["repeat",[["v.",["重复","复述","重做"]],["n.",["重复","重播"]]]],["resemble",[["v.",["像","类似于"]]]],["resume",[["v.",["重新开始","继续","恢复"]],["n.",["简历","摘要（也写 résumé）"]]]],["reduce",[["v.",["减少","降低","缩小","使陷入（某种状态）","（化学）还原"]]]],["nonsense",[["n.",["胡说","废话","荒谬的行为"]],["int.",["胡说！"]]]],["nonstop",[["adj.",["直达的","不间断的"]],["adv.",["直达地","不停地"]]]],["nonprofit",[["adj.",["非营利的"]],["n.",["非营利组织"]]]],["nonfiction",[["n.",["纪实文学","非虚构作品"]],["adj.",["纪实的"]]]],["nonsmoking",[["adj.",["禁烟的","不吸烟的"]]]],["nonviolent",[["adj.",["非暴力的"]]]],["nonverbal",[["adj.",["非语言的","不用言语的"]]]],["nonrenewable",[["adj.",["不可再生的","不可续签的"]]]],["nonessential",[["adj.",["非必需的","不重要的"]],["n.",["非必需品"]]]],["nonlinear",[["adj.",["非线性的"]]]],["nonresident",[["adj.",["非居民的","不住校的"]],["n.",["非居民","非常住者"]]]],["nonexistent",[["adj.",["不存在的"]]]],["nonprofessional",[["adj.",["非专业的","业余的"]],["n.",["非专业人员"]]]],["nonalcoholic",[["adj.",["不含酒精的"]]]],["noncompliant",[["adj.",["不服从的","不符合规定的"]]]],["nonnative",[["adj.",["非母语的","非本地的","外来的"]],["n.",["非本地人"]]]],["connect",[["v.",["连接","联系","接通","衔接","（使）有关联"]]]],["consist",[["v.",["由…组成（consist of）","在于（consist in）","与…一致"]]]],["confer",[["v.",["商议","协商","授予（学位、称号）"]]]],["conclude",[["v.",["结束","推断","断定","达成（协议）"]]]],["convince",[["v.",["说服","使确信","使信服"]]]],["construct",[["v.",["建造","构建","构造"]],["n.",["构想","构成物","（心理学）构念"]]]],["contact",[["n.",["联系","接触","联系人","触点"]],["v.",["联系","与…接触"]]]],["congress",[["n.",["国会（Congress，美）","代表大会","会议"]]]],["conserve",[["v.",["保护","保存","节约"]],["n.",["蜜饯","果酱"]]]],["consolidate",[["v.",["巩固","加强","合并","统一"]]]],["conceive",[["v.",["构想","设想","怀孕","想象"]]]],["contract",[["n.",["合同","契约"]],["v.",["收缩","感染（疾病）","订立合同","缩小"]]]],["conflict",[["n.",["冲突","矛盾","争执"]],["v.",["冲突","抵触"]]]],["consume",[["v.",["消耗","消费","吃喝","（情绪）充满","烧毁"]]]],["convert",[["v.",["转换","转化","改造","兑换","（使）皈依"]],["n.",["皈依者","改变信仰者"]]]],["contribute",[["v.",["贡献","捐献","促成","投稿"]]]],["depart",[["v.",["离开","出发","背离（depart from）"]]]],["decay",[["v.",["腐烂","衰退","衰败"]],["n.",["腐烂","衰败","蛀牙"]]]],["decrease",[["v.",["减少","下降"]],["n.",["减少","减少量"]]]],["defend",[["v.",["防御","保卫","辩护","为…辩解"]]]],["define",[["v.",["定义","解释","界定","明确"]]]],["deform",[["v.",["使变形","使畸形","变形"]]]],["degrade",[["v.",["降级","贬低","使恶化","（使）降解"]]]],["delay",[["v.",["推迟","延误","耽搁"]],["n.",["延迟","延误"]]]],["demand",[["n.",["需求","要求"]],["v.",["强烈要求","需要","查问"]]]],["demonstrate",[["v.",["证明","演示","展示","示威游行"]]]],["deplete",[["v.",["耗尽","使枯竭","大量减少"]]]],["depress",[["v.",["使抑郁","使沮丧","压低","使萧条","按下"]]]],["derive",[["v.",["源自（derive from）","获得","推断"]]]],["despair",[["n.",["绝望","失望"]],["v.",["绝望","丧失信心"]]]],["detract",[["v.",["贬低","减损（detract from）","转移（注意力）"]]]],["decline",[["v.",["下降","减少","衰退","谢绝"]],["n.",["下降","衰退","衰落"]]]],["antivirus",[["adj.",["抗病毒的","防病毒的"]],["n.",["杀毒软件"]]]],["antibiotic",[["n.",["抗生素"]],["adj.",["抗生素的","抗菌的"]]]],["antisocial",[["adj.",["反社会的","不爱交际的"]]]],["antiwar",[["adj.",["反战的"]]]],["antibody",[["n.",["抗体"]]]],["antifreeze",[["n.",["防冻剂","防冻液"]]]],["antipathogen",[["adj.",["抗病原体的"]],["n.",["抗病原体物质"]]]],["anticlockwise",[["adj.",["逆时针的"]],["adv.",["逆时针地（英）"]]]],["anticorruption",[["adj.",["反腐败的"]],["n.",["反腐"]]]],["antiallergy",[["adj.",["抗过敏的"]]]],["antiknock",[["adj.",["抗爆的"]],["n.",["抗爆剂"]]]],["antiseptic",[["adj.",["防腐的","杀菌的","消过毒的"]],["n.",["抗菌剂","防腐剂"]]]],["antiterror",[["adj.",["反恐的"]]]],["antioxidant",[["n.",["抗氧化剂","抗氧化物"]],["adj.",["抗氧化的"]]]],["antibacterial",[["adj.",["抗菌的"]],["n.",["抗菌剂"]]]],["intracompany",[["adj.",["公司内部的"]]]],["intramural",[["adj.",["校内的","内部的","（体育）校内比赛的"]]]],["intracellular",[["adj.",["细胞内的"]]]],["intravenous",[["adj.",["静脉内的","静脉注射的"]],["n.",["静脉注射（缩写 IV）"]]]],["intrastate",[["adj.",["州内的"]]]],["intraocular",[["adj.",["眼内的"]]]],["intraregional",[["adj.",["区域内的"]]]],["intraatomic",[["adj.",["原子内的"]]]],["intramuscular",[["adj.",["肌肉内的","肌肉注射的"]]]],["intraparty",[["adj.",["党内的"]]]],["intranet",[["n.",["内部网","内联网"]]]],["monopoly",[["n.",["垄断","专卖","垄断企业","专利权","（Monopoly）大富翁游戏"]]]],["monotone",[["n.",["单调","单音调"]],["adj.",["单调的"]]]],["monologue",[["n.",["独白","长篇大论"]]]],["monoplane",[["n.",["单翼机"]]]],["monorail",[["n.",["单轨铁路","单轨列车"]]]],["monochromatic",[["adj.",["单色的","单频的"]]]],["monosyllable",[["n.",["单音节词"]]]],["monotheism",[["n.",["一神论","一神教"]]]],["monotonous",[["adj.",["单调乏味的","一成不变的"]]]],["predict",[["v.",["预测","预言","预示"]]]],["preview",[["n.",["预览","预演","预告片"]],["v.",["预览","预演","预告"]]]],["prepare",[["v.",["准备","预备","使做好准备","调制"]]]],["precede",[["v.",["先于","在…之前","领先"]]]],["precaution",[["n.",["预防","预防措施","警惕"]]]],["previous",[["adj.",["先前的","以前的","过早的"]]]],["permit",[["v.",["允许","许可"]],["n.",["许可证","执照"]]]],["persist",[["v.",["坚持","持续","固执"]]]],["perceive",[["v.",["察觉","感知","认为","理解"]]]],["perform",[["v.",["表演","演出","执行","履行","表现"]]]],["perturb",[["v.",["扰乱","使烦恼","使不安"]]]],["pervious",[["adj.",["可渗透的","透水的"]]]],["prevent",[["v.",["阻止","预防","防止"]]]],["progress",[["n.",["进步","进展","前进"]],["v.",["进步","进展","前进"]]]],["propel",[["v.",["推进","推动","驱使"]]]],["proceed",[["v.",["继续","进行","前往","（法律）起诉"]]]],["project",[["n.",["项目","工程","计划","（学生的）课题"]],["v.",["投射","预计","规划","突出"]]]],["promote",[["v.",["促进","提升","晋升","推销","宣传"]]]],["propose",[["v.",["提议","建议","求婚","打算"]]]],["proclaim",[["v.",["宣布","声明","显示"]]]],["protect",[["v.",["保护","防护"]]]],["prolong",[["v.",["延长","拉长","拖延"]]]],["prospect",[["n.",["前景","展望","可能性","潜在客户"]],["v.",["勘探","寻找（矿藏）"]]]],["provoke",[["v.",["激怒","挑起","引起","激发"]]]],["proficient",[["adj.",["熟练的","精通的"]],["n.",["能手"]]]],["pronounce",[["v.",["发音","宣布","宣判","断言"]]]],["prominent",[["adj.",["显著的","突出的","著名的","重要的"]]]],["prohibit",[["v.",["禁止","阻止"]]]],["produce",[["v.",["生产","产生","制造","出示","制作（影片等）"]],["n.",["农产品"]]]],["antebellum",[["adj.",["战前的（尤指美国南北战争前）"]]]],["antedate",[["v.",["早于","先于","把日期填早"]]]],["antecede",[["v.",["先行","在…之前"]]]],["antecessor",[["n.",["祖先","前辈","前任"]]]],["anteroom",[["n.",["前厅","接待室"]]]],["antenatal",[["adj.",["产前的"]],["n.",["产前检查（英）"]]]],["antediluvian",[["adj.",["远古的","史前的","极其过时的"]],["n.",["老古董","守旧的人"]]]],["antepenult",[["n.",["倒数第三个音节"]]]],["antemeridian",[["adj.",["午前的","上午的"]]]],["antemortem",[["adj.",["死前的","生前的"]]]],["antepast",[["n.",["开胃菜","前菜"]]]],["antescript",[["n.",["前言","序注"]]]],["anterior",[["adj.",["前面的","先前的","（解剖）前部的"]]]]];           // [ [word, [[pos,[meaning,...]],...]], ... ]
+var N=D.length, flatM=[];
+D.forEach(function(d,i){var a=[];d[1].forEach(function(g){g[1].forEach(function(t){a.push([g[0],t])})});flatM[i]=a});
+var NCOL=8, mode='en', order=[], open={}, pick=[];     // pick[i]=index into flatM[i] currently shown in 中→英
+var grid=document.getElementById('grid'), modeEl=document.getElementById('mode');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mask(t){var r=t.replace(/[（(][^）)]*[A-Za-z][^）)]*[）)]/g,'').trim();return r||t}   // hide notes that contain English (could leak the answer)
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pickMeaning(i,avoid){var n=flatM[i].length;if(n<2)return 0;var k;do{k=Math.floor(Math.random()*n)}while(k===avoid);return k}
+function posHtml(p){return p?'<span class="pos">'+esc(p)+'</span>':''}
+function fullHtml(i){var h='';D[i][1].forEach(function(g){h+='<span class="ln">'+posHtml(g[0])+esc(g[1].join('；'))+'</span>'});return h}
+function tileHtml(i,pos){
+  var isOpen=!!open[i], w=D[i][0], cls='tile c'+(pos%NCOL)+(mode==='zh'?' zh':' en')+(isOpen?' open':'');
+  var inner;
+  if(mode==='en'){
+    inner='<span class="w">'+esc(w)+'</span>'+(isOpen?'<span class="ans">'+fullHtml(i)+'</span>':'');
+  }else{
+    var m=flatM[i][pick[i]];
+    inner='<span class="q">'+posHtml(m[0])+esc(mask(m[1]))+'</span>'+(isOpen?'<span class="ans en">'+esc(w)+'</span><span class="ans">'+fullHtml(i)+'</span>':'');
+  }
+  var mk=!!marked[i];
+  if(mk)cls+=' marked';
+  var badge='<span class="mk" data-mk="1" role="button" aria-label="取消 ❌ 标记" title="点一下取消 ❌"><span class="xb" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.6 2.6l6.8 6.8M9.4 2.6L2.6 9.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span></span>';
+  return '<div class="'+cls+'" role="button" tabindex="0" data-i="'+i+'" data-mi="'+(mode==='zh'?pick[i]:'')+'" aria-expanded="'+isOpen+'">'+badge+inner+'</div>';
+}
+var marked={}, pinOn=false;
+var cntEl=document.getElementById('cnt');
+function countMarked(){var c=0;for(var k in marked)c++;return c}
+function displayOrder(){
+  if(!pinOn)return order.slice();
+  var a=[],b=[];for(var p=0;p<order.length;p++){(marked[order[p]]?a:b).push(order[p])}
+  return a.concat(b);
+}
+function updateCnt(){
+  var c=countMarked();
+  if(c===0){cntEl.className='cnt';cntEl.textContent='❌ 0';cntEl.setAttribute('aria-disabled','true');cntEl.setAttribute('aria-pressed','false')}
+  else if(pinOn){cntEl.className='cnt on';cntEl.textContent='📌 已置顶 ('+c+')';cntEl.setAttribute('aria-disabled','false');cntEl.setAttribute('aria-pressed','true')}
+  else {cntEl.className='cnt has';cntEl.textContent='❌ '+c+' · 置顶';cntEl.setAttribute('aria-disabled','false');cntEl.setAttribute('aria-pressed','false')}
+  document.body.setAttribute('data-marked',c);document.body.setAttribute('data-pin',pinOn?'1':'0');
+}
+function render(){
+  var disp=displayOrder(), nTop=pinOn?countMarked():0, h='', p;
+  for(p=0;p<disp.length;p++){
+    if(pinOn&&p===nTop&&nTop>0)h+='<button type="button" class="pindiv" id="pindiv"><span class="tx">以上为 ❌ 置顶词（'+nTop+' 个）· 点击取消置顶</span></button>';
+    h+=tileHtml(disp[p],p);
+  }
+  grid.innerHTML=h;
+  modeEl.textContent=mode==='en'?'英 → 中':'中 → 英';
+  document.body.setAttribute('data-mode',mode);
+  updateCnt();
+}
+function setMarked(i,on){
+  if(on)marked[i]=true;else delete marked[i];
+  if(pinOn&&countMarked()===0)pinOn=false;       // last ❌ removed while pinned -> pin off
+  render();
+  if(navigator.vibrate){try{navigator.vibrate(15)}catch(_){}}
+}
+function pickAll(){for(var i=0;i<N;i++)pick[i]=pickMeaning(i,-1)}
+function toggleOpen(t){
+  var i=+t.getAttribute('data-i');open[i]=!open[i];if(!open[i])delete open[i];
+  var pos=Array.prototype.indexOf.call(grid.querySelectorAll('.tile'),t);
+  var tmp=document.createElement('div');tmp.innerHTML=tileHtml(i,pos);grid.replaceChild(tmp.firstChild,t);
+}
+var suppressClick=false, suppressTimer=null;
+function armSuppress(){suppressClick=true;clearTimeout(suppressTimer);suppressTimer=setTimeout(function(){suppressClick=false},700)}
+grid.addEventListener('click',function(e){
+  if(suppressClick){suppressClick=false;clearTimeout(suppressTimer);e.preventDefault();e.stopPropagation();return}
+  if(e.target.closest('.pindiv')){pinOn=false;render();return}
+  var mk=e.target.closest('.mk');
+  if(mk){                                   // tapping the ❌ badge removes the mark, never toggles the answer
+    e.stopPropagation();e.preventDefault();
+    var mt=mk.closest('.tile');setMarked(+mt.getAttribute('data-i'),false);return;
+  }
+  var t=e.target.closest('.tile');if(!t)return;
+  toggleOpen(t);
+});
+grid.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var t=e.target.closest('.tile');if(!t||e.target!==t)return;
+  e.preventDefault();
+  if(e.shiftKey){var i=+t.getAttribute('data-i');setMarked(i,!marked[i])}else toggleOpen(t);
+});
+/* long-press (~400ms) toggles ❌ */
+var LP_MS=400, LP_MOVE=10, lpTimer=null, lpTile=null, lpX=0, lpY=0, lpMoved=false;
+function lpCancel(){if(lpTimer){clearTimeout(lpTimer);lpTimer=null}if(lpTile){lpTile.classList.remove('pressing');lpTile=null}}
+grid.addEventListener('pointerdown',function(e){
+  suppressClick=false;clearTimeout(suppressTimer);lpMoved=false;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(e.target.closest('.mk')||e.target.closest('.pindiv'))return;
+  var t=e.target.closest('.tile');if(!t)return;
+  lpCancel();lpTile=t;lpX=e.clientX;lpY=e.clientY;
+  lpTimer=setTimeout(function(){
+    lpTimer=null;var tt=lpTile;lpTile=null;if(!tt||!tt.isConnected)return;
+    tt.classList.remove('pressing');
+    armSuppress();
+    var i=+tt.getAttribute('data-i');setMarked(i,!marked[i]);
+  },LP_MS);
+  setTimeout(function(){if(lpTile===t&&lpTimer)t.classList.add('pressing')},140);
+});
+grid.addEventListener('pointermove',function(e){
+  if(!lpTimer)return;
+  var dx=e.clientX-lpX, dy=e.clientY-lpY;
+  if(dx*dx+dy*dy>LP_MOVE*LP_MOVE){lpCancel();lpMoved=true}
+});
+grid.addEventListener('pointerup',function(){lpCancel();if(lpMoved){lpMoved=false;armSuppress()}});   // dragged/scrolled >10px: not a tap
+grid.addEventListener('pointercancel',lpCancel);
+grid.addEventListener('pointerleave',lpCancel);
+window.addEventListener('scroll',lpCancel,{passive:true});
+grid.addEventListener('contextmenu',function(e){if(e.target.closest('.tile'))e.preventDefault()});
+grid.addEventListener('selectstart',function(e){e.preventDefault()});
+/* counter / pin pill */
+cntEl.addEventListener('click',function(){
+  if(countMarked()===0)return;
+  pinOn=!pinOn;render();
+  if(pinOn)window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('flip').addEventListener('click',function(){
+  mode=mode==='en'?'zh':'en';open={};          // ❌ marks and pin state are kept
+  if(mode==='zh')pickAll();
+  render();
+});
+document.getElementById('shuffle').addEventListener('click',function(){
+  shuffle(order);open={};
+  marked={};pinOn=false;                        // refresh clears all ❌ marks and turns pin-to-top off
+  if(mode==='zh'){for(var i=0;i<N;i++)pick[i]=pickMeaning(i,pick[i])}   // always a different meaning when there are ≥2
+  render();
+  window.scrollTo(0,0);
+});
+for(var i=0;i<N;i++)order.push(i);
+shuffle(order);pickAll();render();
+window.__quiz={N:N,D:D,state:function(){return {marked:Object.keys(marked).map(Number),pin:pinOn,order:order.slice(),disp:displayOrder()}}};
+})();
+</script>
+</body>
+</html>
