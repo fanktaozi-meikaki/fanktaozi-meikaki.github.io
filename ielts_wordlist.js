@@ -210,10 +210,13 @@
       row.appendChild(main);
       if(typeof spkBtn==="function"){
         const spk=spkBtn(it.say, it.word);
-        spk.addEventListener("click", ev=>{ ev.stopPropagation(); }, true);
+        spk.addEventListener("click", ev=>{ ev.stopPropagation(); });
         row.appendChild(spk);
       }
-      row.addEventListener("click",()=>openItem(it));
+      row.addEventListener("click", ev=>{
+        if(ev.target && ev.target.closest && ev.target.closest(".spk")) return;
+        openItem(it);
+      });
       row.addEventListener("keydown", ev=>{
         if(ev.key==="Enter" || ev.key===" "){ ev.preventDefault(); openItem(it); }
       });
