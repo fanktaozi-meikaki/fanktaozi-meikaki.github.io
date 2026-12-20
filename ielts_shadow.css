@@ -131,7 +131,8 @@ body.shadow-on .shadowbar{display:block}
   margin:4px 0 0;
   font-size:12px;
   line-height:1.4;
-  color:var(--muted);
+  color:var(--rose1);
+  font-weight:700;
   overflow-wrap:anywhere;
 }
 .shhintline[hidden]{display:none}
@@ -140,6 +141,7 @@ body.shadow-on .shadowbar{display:block}
   .shbadge.wait{color:#5dce8a}
   .shadowbar button.rec{color:#ff8d96}
   .shbadge.recing{color:#ff8d96}
+  .shhintline{color:#ff8d96}
 }
 
 @media (max-width:359px){

@@ -3,7 +3,9 @@
   const GAP_KEY="ielts-shadow-gap";
   const LOOP_KEY="ielts-shadow-loop";
   const AUTO_KEY="ielts-shadow-autorec";
-  const MIME_CANDIDATES=["audio/mp4","audio/webm;codecs=opus","audio/webm"];
+  const MIME_CANDIDATES=["audio/mp4","audio/mp4;codecs=mp4a.40.2","audio/aac","audio/webm;codecs=opus","audio/webm"];
+  const SILENT_WAV="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+  const MAX_REC_SEC=90;
 
   const bar=document.getElementById("shadowbar");
   const tog=document.getElementById("shtog");
@@ -18,8 +20,10 @@
   let autoRec=localStorage.getItem(AUTO_KEY)==="on";
   let pauseTotal=0, pauseLeft=0, pauseTimer=0, pauseRaf=0, watchRaf=0;
   let rec=null, recStream=null, recChunks=[], recSent=-1, recMime="";
-  let recs={}; // i -> {url, blob}
+  let recs={}; // i -> {url, blob, type}
   let mineAu=null;
+  let audioCtx=null, wavNodes=null, wavChunks=[], wavRate=44100, recordingNow=false;
+  let mineSrc=null;
   let hint="";
   let abToken=0;
   let ignorePause=false;
@@ -62,7 +66,83 @@
     return "";
   }
   function recSupported(){
-    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    const AC=window.AudioContext||window.webkitAudioContext;
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (AC || window.MediaRecorder));
+  }
+  let audioUnlocked=false;
+  function unlockAudio(){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      if(!audioCtx) audioCtx=new AC();
+      if(audioCtx.state==="suspended"){
+        const p=audioCtx.resume();
+        if(p&&p.catch) p.catch(()=>{});
+      }
+    }
+    ensureMineAu();
+    if(audioUnlocked) return;
+    try{
+      mineAu.muted=true;
+      mineAu.src=SILENT_WAV;
+      const p=mineAu.play();
+      const done=()=>{
+        audioUnlocked=true;
+        try{
+          if((mineAu.getAttribute("src")||"")===SILENT_WAV) mineAu.pause();
+          mineAu.muted=false;
+        }catch(e){}
+      };
+      if(p&&p.then) p.then(done).catch(()=>{ mineAu.muted=false; });
+      else done();
+    }catch(e){ try{mineAu.muted=false;}catch(e2){} }
+  }
+  function ensureMineAu(){
+    if(mineAu) return mineAu;
+    mineAu=document.createElement("audio");
+    mineAu.id="shmineau";
+    mineAu.setAttribute("playsinline","");
+    mineAu.setAttribute("webkit-playsinline","");
+    mineAu.playsInline=true;
+    mineAu.preload="auto";
+    mineAu.controls=false;
+    document.body.appendChild(mineAu);
+    return mineAu;
+  }
+  function releaseMic(){
+    if(recStream){
+      try{ recStream.getTracks().forEach(t=>{ try{t.stop();}catch(e){} }); }catch(e){}
+      recStream=null;
+    }
+  }
+  function encodeWav(chunks, sampleRate){
+    let len=0;
+    chunks.forEach(c=>{ len+=c.length; });
+    const pcm=new Int16Array(len);
+    let o=0;
+    chunks.forEach(c=>{
+      for(let i=0;i<c.length;i++){
+        let s=Math.max(-1, Math.min(1, c[i]));
+        pcm[o++]=s<0 ? s*0x8000 : s*0x7fff;
+      }
+    });
+    const bytes=pcm.length*2;
+    const buf=new ArrayBuffer(44+bytes);
+    const v=new DataView(buf);
+    function ws(off, str){ for(let i=0;i<str.length;i++) v.setUint8(off+i, str.charCodeAt(i)); }
+    ws(0,"RIFF"); v.setUint32(4, 36+bytes, true); ws(8,"WAVE");
+    ws(12,"fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate*2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    ws(36,"data"); v.setUint32(40, bytes, true);
+    new Uint8Array(buf, 44).set(new Uint8Array(pcm.buffer));
+    return new Blob([buf], {type:"audio/wav"});
+  }
+  function stopWavNodes(){
+    if(!wavNodes) return;
+    try{ wavNodes.proc.onaudioprocess=null; }catch(e){}
+    try{ wavNodes.src.disconnect(); }catch(e){}
+    try{ wavNodes.proc.disconnect(); }catch(e){}
+    try{ wavNodes.mute.disconnect(); }catch(e){}
+    wavNodes=null;
   }
 
   function setHint(msg){
@@ -74,10 +154,15 @@
   }
 
   function stopMine(){
+    if(mineSrc){
+      try{ mineSrc.onended=null; mineSrc.stop(); }catch(e){}
+      try{ mineSrc.disconnect(); }catch(e){}
+      mineSrc=null;
+    }
     if(mineAu){
       try{mineAu.pause()}catch(e){}
-      mineAu.removeAttribute("src");
-      try{mineAu.load()}catch(e){}
+      mineAu.onended=null;
+      mineAu.onerror=null;
     }
   }
   function stopWord(){
@@ -131,7 +216,7 @@
       b.classList.toggle("on", b.dataset.gap===gap);
     });
     const recBtn=document.getElementById("shrec");
-    const recording=!!(rec && rec.state==="recording");
+    const recording=!!recordingNow;
     recBtn.textContent=recording?"⏹ 停止":"🎙 录音";
     recBtn.classList.toggle("on", recording);
     recBtn.classList.toggle("rec", true);
@@ -185,7 +270,8 @@
     clearPauseClock();
     stopWatch();
     stopMine();
-    if(rec && rec.state==="recording") stopRecord(true);
+    if(recordingNow) stopRecord(true);
+    releaseMic();
     pauseMain();
     phase="idle";
     starting=false;
@@ -198,7 +284,11 @@
       setHint("当前浏览器不支持录音，影子跟读仍可继续使用。");
       return null;
     }
-    if(recStream) return recStream;
+    if(recStream){
+      const live=recStream.getTracks().some(t=>t.readyState==="live");
+      if(live) return recStream;
+      recStream=null;
+    }
     try{
       recStream=await navigator.mediaDevices.getUserMedia({audio:true});
       setHint("");
@@ -216,60 +306,150 @@
     delete recs[i];
   }
 
-  async function startRecord(){
-    if(!on) return;
-    const keepPause=phase==="pause"||phase==="manual";
-    if(keepPause){
-      stopMine();
-      pauseMain();
-      if(rec && rec.state==="recording") stopRecord(true);
-    }else{
-      interrupt(true);
+  function saveRecording(blob, type){
+    if(!blob || blob.size<44 || recSent<0){
+      setHint("录音太短或没有录到声音，请再录一次。");
+      return false;
     }
-    const stream=await ensureMic();
-    if(!stream){ render(); return; }
-    recMime=pickMime();
-    if(recMime===null){
-      setHint("当前浏览器不支持录音，影子跟读仍可继续使用。");
-      render();
+    revokeSent(recSent);
+    recs[recSent]={blob:blob, url:URL.createObjectURL(blob), type:type||blob.type||"audio/wav"};
+    setHint("");
+    return true;
+  }
+
+  function startWav(stream){
+    unlockAudio();
+    if(!audioCtx) return false;
+    stopWavNodes();
+    wavChunks=[];
+    wavRate=audioCtx.sampleRate||44100;
+    recSent=clampSent(sent);
+    try{
+      const src=audioCtx.createMediaStreamSource(stream);
+      const proc=audioCtx.createScriptProcessor(4096, 1, 1);
+      const mute=audioCtx.createGain();
+      mute.gain.value=0;
+      proc.onaudioprocess=ev=>{
+        if(!recordingNow) return;
+        const input=ev.inputBuffer;
+        const ch0=input.getChannelData(0);
+        let mono=ch0;
+        if(input.numberOfChannels>1){
+          mono=new Float32Array(ch0.length);
+          for(let c=0;c<input.numberOfChannels;c++){
+            const data=input.getChannelData(c);
+            for(let i=0;i<data.length;i++) mono[i]+=data[i]/input.numberOfChannels;
+          }
+        }else{
+          mono=new Float32Array(ch0);
+        }
+        wavChunks.push(mono);
+        let samples=0;
+        wavChunks.forEach(x=>{ samples+=x.length; });
+        if(samples >= wavRate*MAX_REC_SEC) stopRecord();
+      };
+      src.connect(proc);
+      proc.connect(mute);
+      mute.connect(audioCtx.destination);
+      wavNodes={src:src, proc:proc, mute:mute};
+      recordingNow=true;
+      return true;
+    }catch(e){
+      stopWavNodes();
+      recordingNow=false;
+      return false;
+    }
+  }
+
+  function finishWav(){
+    recordingNow=false;
+    stopWavNodes();
+    const chunks=wavChunks;
+    wavChunks=[];
+    releaseMic();
+    let samples=0;
+    chunks.forEach(c=>{ samples+=c.length; });
+    if(samples < Math.floor((wavRate||44100)*0.18)){
+      setHint("录音太短或没有录到声音，请再录一次。");
       return;
     }
+    const blob=encodeWav(chunks, wavRate||44100);
+    saveRecording(blob, "audio/wav");
+  }
+
+  function startMediaRecorder(stream){
+    recMime=pickMime();
+    if(recMime===null) return false;
     recChunks=[];
     recSent=clampSent(sent);
     try{
       rec=recMime? new MediaRecorder(stream, {mimeType:recMime}) : new MediaRecorder(stream);
     }catch(e){
-      try{ rec=new MediaRecorder(stream); recMime=""; }
-      catch(e2){
-        setHint("当前浏览器不支持录音，影子跟读仍可继续使用。");
-        rec=null; render(); return;
-      }
+      try{ rec=new MediaRecorder(stream); recMime=rec.mimeType||""; }
+      catch(e2){ rec=null; return false; }
     }
     rec.ondataavailable=ev=>{ if(ev.data && ev.data.size) recChunks.push(ev.data); };
-    rec.onstop=()=>{
-      const type=(rec && rec.mimeType) || recMime || "audio/webm";
-      const blob=new Blob(recChunks, {type:type});
-      recChunks=[];
-      if(blob.size>0 && recSent>=0){
-        revokeSent(recSent);
-        recs[recSent]={blob:blob, url:URL.createObjectURL(blob)};
-      }
+    rec.onerror=()=>{
+      setHint("录音出错，请再试一次。影子跟读仍可继续。");
+      recordingNow=false;
+      releaseMic();
       rec=null;
       if(on) render();
     };
-    try{ rec.start(); }
-    catch(e){
-      setHint("录音未能开始。影子跟读仍可继续。");
+    rec.onstop=()=>{
+      const chunkType=(recChunks[0] && recChunks[0].type) || "";
+      const type=(rec && rec.mimeType) || chunkType || recMime || "audio/mp4";
+      const blob=new Blob(recChunks, {type:type});
+      recChunks=[];
+      recordingNow=false;
+      releaseMic();
+      saveRecording(blob, type);
       rec=null;
+      if(on) render();
+    };
+    try{ rec.start(250); recordingNow=true; return true; }
+    catch(e){
+      try{ rec.start(); recordingNow=true; return true; }
+      catch(e2){ rec=null; recordingNow=false; return false; }
+    }
+  }
+
+  async function startRecord(){
+    if(!on) return;
+    unlockAudio();
+    const keepPause=phase==="pause"||phase==="manual";
+    if(keepPause){
+      stopMine();
+      pauseMain();
+      if(recordingNow) stopRecord(true);
+    }else{
+      interrupt(true);
+    }
+    const stream=await ensureMic();
+    if(!stream){ render(); return; }
+    if(audioCtx && audioCtx.state==="suspended"){
+      try{ await audioCtx.resume(); }catch(e){}
+    }
+    let started=startWav(stream);
+    if(!started) started=startMediaRecorder(stream);
+    if(!started){
+      releaseMic();
+      setHint("当前浏览器不支持录音，影子跟读仍可继续使用。");
     }
     if(!keepPause) phase="idle";
     render();
   }
 
   function stopRecord(silent){
-    if(rec && rec.state==="recording"){
-      try{ rec.stop(); }catch(e){}
-    }else rec=null;
+    if(wavNodes || (recordingNow && !rec)){
+      finishWav();
+    }else if(rec && rec.state==="recording"){
+      try{ rec.stop(); }catch(e){ recordingNow=false; releaseMic(); }
+    }else{
+      recordingNow=false;
+      releaseMic();
+      rec=null;
+    }
     if(!silent && on) render();
   }
 
@@ -307,7 +487,7 @@
 
   function finishPause(){
     clearPauseClock();
-    if(rec && rec.state==="recording") stopRecord(true);
+    if(recordingNow) stopRecord(true);
     if(loopOn){
       playSentence(sent);
       return;
@@ -368,22 +548,59 @@
     playSentence(i==null? currentFromAudio() : i);
   }
 
+  function playMineViaWebAudio(item){
+    unlockAudio();
+    if(!audioCtx) return Promise.reject(new Error("noctx"));
+    return item.blob.arrayBuffer().then(buf=>audioCtx.decodeAudioData(buf.slice(0))).then(decoded=>{
+      if(mineSrc){ try{mineSrc.stop();}catch(e){} }
+      mineSrc=audioCtx.createBufferSource();
+      mineSrc.buffer=decoded;
+      mineSrc.connect(audioCtx.destination);
+      mineSrc.onended=()=>{ mineSrc=null; phase="idle"; if(on) render(); };
+      mineSrc.start(0);
+    });
+  }
+
   function playMine(){
     const item=recFor(sent);
-    if(!item) return;
-    interrupt(true);
-    stopWord();
-    if(!mineAu){
-      mineAu=document.createElement("audio");
-      mineAu.setAttribute("playsinline","");
-      mineAu.preload="auto";
-      document.body.appendChild(mineAu);
+    if(!item){
+      setHint("这一句还没有录音。");
+      return;
     }
+    if(!item.blob || item.blob.size<44){
+      setHint("录音太短或没有录到声音，请再录一次。");
+      return;
+    }
+    unlockAudio();
+    releaseMic();
+    stopWord();
+    pauseMain();
+    clearPauseClock();
+    stopWatch();
+    stopMine();
     phase="mine";
+    setHint("");
+    ensureMineAu();
+    mineAu.muted=false;
     mineAu.src=item.url;
     mineAu.onended=()=>{ phase="idle"; if(on) render(); };
+    mineAu.onerror=()=>{
+      playMineViaWebAudio(item).catch(()=>{
+        phase="idle";
+        setHint("录音无法播放。请再点一次「听自己」，并确认手机没有静音、音量已打开。");
+        if(on) render();
+      });
+    };
     const p=mineAu.play();
-    if(p&&p.catch) p.catch(()=>{ phase="idle"; render(); });
+    if(p&&p.catch){
+      p.catch(()=>{
+        playMineViaWebAudio(item).catch(()=>{
+          phase="idle";
+          setHint("录音无法播放。请再点一次「听自己」，并确认手机没有静音、音量已打开。");
+          if(on) render();
+        });
+      });
+    }
     render();
   }
 
@@ -411,17 +628,33 @@
 
   function playAB(){
     const item=recFor(sent);
-    if(!item) return;
+    if(!item){
+      setHint("这一句还没有录音。");
+      return;
+    }
+    unlockAudio();
+    releaseMic();
     interrupt(true);
     stopWord();
     phase="ab";
-    playClipThen(()=>{
-      const token=abToken;
-      setTimeout(()=>{
-        if(token!==abToken) return;
-        playMine();
-      }, 380);
-    });
+    // 先在这次点击里解锁播放器，后面原句结束后才能接着播自己的录音。
+    ensureMineAu();
+    mineAu.muted=true;
+    mineAu.src=item.url;
+    const prime=mineAu.play();
+    const afterPrime=()=>{
+      try{ mineAu.pause(); mineAu.currentTime=0; mineAu.muted=false; }catch(e){}
+      playClipThen(()=>{
+        const token=abToken;
+        const goMine=()=>{
+          if(token!==abToken) return;
+          playMine();
+        };
+        setTimeout(goMine, 380);
+      });
+    };
+    if(prime&&prime.then) prime.then(afterPrime).catch(afterPrime);
+    else afterPrime();
   }
 
   function goPrev(){
@@ -432,7 +665,7 @@
     if(!on) return;
     if(phase==="pause"||phase==="manual"){
       clearPauseClock();
-      if(rec && rec.state==="recording") stopRecord(true);
+      if(recordingNow) stopRecord(true);
     }
     if(sent>=nSent()-1){
       interrupt(true);
@@ -448,6 +681,7 @@
   }
 
   function enable(){
+    unlockAudio();
     on=true;
     sent=clampSent(currentFromAudio()>=0? currentFromAudio(): 0);
     syncToggle();
@@ -511,23 +745,27 @@
     };
   });
   document.getElementById("shrec").onclick=()=>{
-    if(rec && rec.state==="recording") stopRecord();
+    unlockAudio();
+    if(recordingNow) stopRecord();
     else startRecord();
   };
   document.getElementById("shauto").onclick=async()=>{
+    unlockAudio();
     if(!autoRec){
       const stream=await ensureMic();
       if(!stream){ autoRec=false; localStorage.setItem(AUTO_KEY,"off"); render(); return; }
+      releaseMic();
       autoRec=true;
     }else autoRec=false;
     localStorage.setItem(AUTO_KEY, autoRec?"on":"off");
     render();
   };
-  document.getElementById("shmine").onclick=playMine;
+  document.getElementById("shmine").onclick=()=>{ unlockAudio(); playMine(); };
   document.getElementById("shab").onclick=playAB;
   document.getElementById("shclr").onclick=()=>{
     stopMine();
     revokeSent(sent);
+    setHint("");
     render();
   };
 
@@ -571,7 +809,7 @@
     if(on) interrupt(true);
     else {
       stopMine();
-      if(rec && rec.state==="recording") stopRecord(true);
+      if(recordingNow) stopRecord(true);
     }
     origSpeak(text);
   };
@@ -585,7 +823,7 @@
       else {
         pauseMain();
         stopMine();
-        if(rec && rec.state==="recording") stopRecord(true);
+        if(recordingNow) stopRecord(true);
       }
       return orig.apply(this, arguments);
     };
@@ -642,7 +880,9 @@
     active:()=>on,
     startFrom:startFrom,
     interrupt:interrupt,
-    state:()=>({on, phase, sent, gap, loopOn, autoRec, pauseLeft})
+    state:()=>({on, phase, sent, gap, loopOn, autoRec, pauseLeft, recording:recordingNow, hint:hint}),
+    recording:(i)=>recs[i==null?sent:i]||null,
+    micLive:()=>!!(recStream && recStream.getTracks().some(t=>t.readyState==="live"))
   };
 
   syncToggle();
