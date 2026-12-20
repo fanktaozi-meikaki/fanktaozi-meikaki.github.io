@@ -1,0 +1,159 @@
+/* 影子跟读：仅在两篇雅思阅读页加载。关闭时不改变原有外观。 */
+body.shadow-on .hfleg,
+body.shadow-on .hfinfo,
+body.shadow-on .follow .shhint{display:none}
+
+.shadowbar{
+  display:none;
+  margin-top:8px;
+  padding:8px 0 2px;
+  border-top:1px solid var(--line);
+  min-width:0;
+  max-width:100%;
+}
+body.shadow-on .shadowbar{display:block}
+
+.shrow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  max-width:100%;
+}
+.shrow + .shrow{margin-top:6px}
+
+.shidx{
+  flex:none;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  line-height:1.3;
+  padding:0 2px;
+}
+
+.shadowbar button,
+.shgap button{
+  font:inherit;
+  font-size:12.5px;
+  font-weight:700;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  padding:4px 9px;
+  min-height:34px;
+  min-width:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  white-space:nowrap;
+}
+.shadowbar button.on,
+.shgap button.on{
+  border-color:var(--t1);
+  color:var(--t1);
+}
+.shadowbar button.rec{
+  border-color:color-mix(in srgb,var(--rose1) 55%,var(--line));
+  color:var(--rose1);
+}
+.shadowbar button.rec.on{
+  background:linear-gradient(135deg,var(--rose1),var(--rose2));
+  border-color:transparent;
+  color:#fff;
+}
+.shadowbar button:disabled{
+  opacity:.45;
+  cursor:default;
+}
+
+.shgap{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.shgap .shlab{
+  flex:none;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+.shstat{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 8px;
+  min-width:0;
+  max-width:100%;
+}
+.shbadge{
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  padding:3px 10px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--t1) 14%,var(--card));
+  color:var(--t1);
+  font-size:12.5px;
+  font-weight:800;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.shbadge.wait{
+  background:color-mix(in srgb,var(--green1) 16%,var(--card));
+  color:var(--green1);
+}
+.shbadge.recing{
+  background:color-mix(in srgb,var(--rose1) 16%,var(--card));
+  color:var(--rose1);
+}
+.shprog{
+  flex:1 1 80px;
+  min-width:64px;
+  height:6px;
+  border-radius:999px;
+  background:var(--line);
+  overflow:hidden;
+}
+.shprog > i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--t1),var(--t2));
+  transition:width .08s linear;
+}
+.shhintline{
+  margin:4px 0 0;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.shhintline[hidden]{display:none}
+
+@media (prefers-color-scheme:dark){
+  .shbadge.wait{color:#5dce8a}
+  .shadowbar button.rec{color:#ff8d96}
+  .shbadge.recing{color:#ff8d96}
+}
+
+@media (max-width:359px){
+  .shadowbar button,
+  .shgap button{font-size:12px;padding:4px 7px;min-height:32px}
+  .shidx{font-size:12px}
+  .shbadge{font-size:12px;padding:3px 8px}
+}
+
+@media (min-width:768px){
+  .shadowbar{margin-top:10px;padding-top:10px}
+  .shadowbar button,
+  .shgap button{font-size:14px;padding:5px 12px;min-height:36px}
+  .shidx{font-size:14px}
+  .shbadge{font-size:14px}
+  .shhintline{font-size:13px}
+}

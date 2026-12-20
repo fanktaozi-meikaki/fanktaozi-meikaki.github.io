@@ -263,6 +263,8 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
 @media (prefers-color-scheme:dark){.trbtn{color:#f7a94f;border-color:#6b4a22}}
 @media (prefers-color-scheme:dark){.trbtn.on{color:#fff}}
 </style>
+<link rel="stylesheet" href="ielts_shadow.css">
+<link rel="stylesheet" href="ielts_wordlist.css">
 </head>
 <body>
 <header class="band">
@@ -287,7 +289,8 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
         <button class="spd" type="button" data-rate="1.25">1.25×</button>
       </div>
     </div>
-    <div class="follow"><button type="button" id="fol" class="on">跟随朗读</button><button type="button" id="lnktog" class="on" aria-pressed="true">连读标记 开</button><button type="button" id="hftog" class="on" aria-pressed="true">高频词 开</button><span>点「从这里听」，从该段开始。</span></div>
+    <div class="follow"><button type="button" id="fol" class="on">跟随朗读</button><button type="button" id="lnktog" class="on" aria-pressed="true">连读标记 开</button><button type="button" id="hftog" class="on" aria-pressed="true">高频词 开</button><button type="button" id="shtog" aria-pressed="false">影子跟读</button><span class="shhint">点「从这里听」，从该段开始。</span></div>
+    <div class="shadowbar" id="shadowbar" hidden></div>
     <p class="hfleg"><span class="hf">academic</span> 青绿下划线＝雅思高频。和绿色荧光笔、连读符号不是同一种标记。</p>
     <details class="hfinfo">
       <summary>高频词怎么定的</summary>
@@ -339,6 +342,7 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
       </ul>
     </div>
   </details>
+  <section class="wlist" id="wlist" aria-labelledby="wlist-title"></section>
   <footer>Fan's English Study</footer>
 </main>
 
@@ -901,5 +905,7 @@ document.getElementById("x").onclick=closeSheet;
 document.getElementById("mask").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();closeLink()}});
 </script>
+<script src="ielts_shadow.js"></script>
+<script src="ielts_wordlist.js"></script>
 </body>
 </html>
