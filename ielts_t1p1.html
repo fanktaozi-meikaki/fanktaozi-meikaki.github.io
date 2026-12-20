@@ -251,6 +251,17 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
   .seg{font-size:18.5px}
   .alit{font-size:16.5px}
 }
+
+/* 译文：每两句后面一个「译」小图标，点开显示这两句的中文译文 */
+.trbtn{display:inline-flex;align-items:center;justify-content:center;vertical-align:.12em;position:relative;width:24px;height:24px;margin:0 .12em 0 .3em;padding:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--t1) 42%,var(--line));background:color-mix(in srgb,var(--t1) 9%,var(--card));color:var(--t1);font:inherit;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.trbtn::after{content:"";position:absolute;inset:-7px -5px}
+.trbtn.on{background:linear-gradient(135deg,var(--t1),var(--t2));border-color:transparent;color:#fff}
+.trbtn:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+.trglue{white-space:nowrap}
+.trbox{display:block;margin:.45em 0 .55em;padding:.55em .8em .6em .85em;border-radius:12px;background:var(--note-bg);border:1px solid var(--note-line);border-left:4px solid var(--t1);color:var(--note-text);font-size:.9em;line-height:1.7;font-style:normal;overflow-wrap:anywhere}
+.trbox[hidden]{display:none}
+@media (prefers-color-scheme:dark){.trbtn{color:#f7a94f;border-color:#6b4a22}}
+@media (prefers-color-scheme:dark){.trbtn.on{color:#fff}}
 </style>
 </head>
 <body>
@@ -344,6 +355,7 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
 <div class="lpop" id="lpop" hidden role="dialog" aria-modal="false" aria-labelledby="lpt"></div>
 <audio id="au" src="audio/ielts/t1p1.mp3" preload="metadata" playsinline></audio>
 <script src="ielts_t1p1_data.js"></script>
+<script>window.TRANS = ["1908 年至 1924 年间，格温多琳·戴维斯和玛格丽特·戴维斯积累了英国规模最大的一批 19 世纪末至 20 世纪初法国绘画收藏之一。", "格温多琳（1882–1951）和玛格丽特（1884–1963）戴维斯是大卫·戴维斯的孙女。大卫是一位威尔士人，靠航运业和采矿业积累了一笔财富。1907 年，格温多琳继承了遗产（玛格丽特在 1909 年随后继承），据说这对姐妹是英国最富有的未婚女性。", "她们在威尔士乡村接受的宗教教养，使她们有强烈的社会责任感，她们选择把遗产用于文化和慈善事业。", "虽然家族并没有真正的艺术品收藏传统，但姐妹俩所受的教育被严格地引导向这类追求。她们在伦敦的学校偏重文化学习，而不是学术学习。她们还和家庭教师简·布莱克广泛旅行，参观艺术馆，并对那里的藏品做了详尽的笔记。", "姐妹俩从 1908 年开始定期购买艺术品，这大致与她们继承遗产的时间吻合。她们听取了很多人的建议，其中包括艺术品商人休·布莱克（简·布莱克的兄弟）和大卫·克罗尔·汤普森，后者也是一位艺术品商人。", "长期以来，人们一直认为这些人对姐妹俩收藏的性质起了主要作用，但最近人们普遍接受，格温多琳和玛格丽特在这个过程中保留了积极得多的角色。", "姐妹俩的日记显示出她们偏爱古典大师的画作。然而起初，她们几乎没有尝试去获得这类作品。", "虽然姐妹俩相对而言很富有，但她们的收入与同时期美国艺术品收藏家的财富相比微不足道，比如 J·皮尔庞特·摩根。", "简单地说，高质量的古典大师作品，即使没有超出她们的财力，也超出了她们愿意支付的价格。相反，她们早期购买的是流行的、稳妥的那一类作品，例如包括法国艺术家让-巴蒂斯特-卡米耶·柯罗的画作。", "然而，仅仅几年后，她们的收藏就有了新的方向，转向了法国印象派画家的作品。我们知道，作为法国当代艺术的拥护者，休·布莱克参与了这个决定；我们也知道，她们在多次去巴黎的旅行中应该见过这类作品的例子。", "无论这一转变的确切原因是什么，她们在 1912 年 10 月首次购买的印象派作品，是法国艺术家克劳德·莫奈描绘威尼斯的风景画。在接下来的 12 年里，姐妹俩积累了她们印象派收藏的大部分，其中包括莫奈的另外六件作品、马奈的另外两件，以及雷诺阿的三件，包括他著名的画作《巴黎女子》。", "第一次世界大战（1914–1918）对姐妹俩收藏的发展起到了作用。她们对战争事业最初的回应，是出资帮助被占领的比利时的艺术家安全前往威尔士，这既是一种人道主义行为，也寄希望于在该地区建立一个充满活力的艺术家群体。", "战争后期，姐妹俩都决定到法国北部特鲁瓦的一个士兵食堂做志愿者：格温多琳在 1916 年，玛格丽特在 1917 年随后加入。", "那是一份单调乏味、令人痛苦的工作，对格温多琳的健康造成了永久性的影响。然而，在她多次前往附近巴黎的一次旅行中，她参观了伯恩海姆-热纳画廊。", "在那里，她购得了塞尚的两件作品——《普罗旺斯风景》和《弗朗索瓦·左拉水坝》。这些画被直接运到英格兰的巴斯，成为塞尚作品中最早在英国公共美术馆展出的作品。", "评论家们常常把姐妹俩描述为不太可能成为先驱的收藏家。人们大谈她们在威尔士乡村的与世隔绝，以及她们没有和艺术家或画廊老板交朋友这一事实。", "然而，她们并不觉得自己必须追随流行的品味，而是可以自由地追求自己的偏好。虽然她们依靠一个值得信赖的顾问圈子，但她们经常前往伦敦和巴黎，也经常让人把画送到家里供她们考虑。", "到 20 世纪 20 年代初，面对第一次世界大战造成的贫困和社会动荡，格温多琳对购买艺术品越来越感到不安。此后，她的慈善活动几乎完全集中在社会事业上，以及把姐妹俩在格雷格诺格庄园的住所发展成会议中心和格雷格诺格音乐诗歌节的举办场地。", "格温多琳在 1926 年 3 月进行了最后一次艺术品购买。玛格丽特大约在同一时间也停止了收藏，但在 20 世纪 30 年代又重新开始，以相对较小的规模购买英国当代艺术家的作品。", "姐妹俩收藏法国印象派绘画的时候，这类艺术正普遍受到个人和机构的忽视。格温多琳和玛格丽特·戴维斯的收藏分别于 1951 年和 1963 年捐赠给威尔士国家博物馆，其中包含法国主要印象派画家的重要作品。", "通过收藏她们喜爱的画作，姐妹俩为威尔士及更远地方的人们创造了一份持久而有意义的文化遗产。"];</script>
 <script src="ielts_t1p1_affix.js"></script>
 <script src="ielts_t1p1_links.js"></script>
 <script src="ielts_t1p1_hf.js"></script>
@@ -427,10 +439,65 @@ function renderMarked(parent, raw){
   }
   if(i<raw.length) parent.appendChild(document.createTextNode(raw.slice(i)));
 }
+/* 译文：按段落、每两句一组；段落末尾落单的一句单独一组。 */
+const trOpen=new Set();
+function trGroups(p){
+  const out=[]; const s=p.sentences;
+  for(let k=0;k<s.length;k+=2) out.push(s.slice(k,k+2));
+  return out;
+}
+function glueTail(sent,nodes){
+  const kids=[...sent.childNodes];
+  let idx=kids.length-1;
+  const punct=[];
+  while(idx>0 && kids[idx].nodeType===3 && /^[\s.,;:!?’"'”]*$/.test(kids[idx].textContent)){ punct.unshift(kids[idx]); idx--; }
+  const last=kids[idx];
+  const glue=document.createElement("span"); glue.className="trglue";
+  if(last && last.nodeType===3){
+    const t=last.textContent; const m=/\S+\s*$/.exec(t);
+    if(m && m.index>0){
+      last.textContent=t.slice(0,m.index);
+      glue.appendChild(document.createTextNode(t.slice(m.index)));
+    }else{
+      sent.removeChild(last); glue.appendChild(last);
+    }
+  }else if(last){
+    sent.removeChild(last); glue.appendChild(last);
+  }
+  punct.forEach(n=>{ sent.removeChild(n); glue.appendChild(n); });
+  nodes.forEach(n=>glue.appendChild(n));
+  sent.appendChild(glue);
+}
+function addTrans(block, gi){
+  const zh=(window.TRANS||[])[gi];
+  if(zh==null) return;
+  const id="tr"+gi;
+  const b=document.createElement("button");
+  b.type="button"; b.className="trbtn"; b.textContent="译"; b.dataset.tr=String(gi);
+  b.setAttribute("aria-label","显示或隐藏译文");
+  b.setAttribute("aria-controls",id);
+  const box=document.createElement("span");
+  box.className="trbox"; box.id=id; box.lang="zh-CN"; box.textContent=zh;
+  const open=trOpen.has(gi);
+  box.hidden=!open; b.classList.toggle("on",open); b.setAttribute("aria-expanded",open?"true":"false");
+  b.addEventListener("click",ev=>{
+    ev.stopPropagation(); ev.preventDefault();
+    closeLink();
+    const now=box.hidden;
+    box.hidden=!now;
+    b.classList.toggle("on",now);
+    b.setAttribute("aria-expanded",now?"true":"false");
+    if(now) trOpen.add(gi); else trOpen.delete(gi);
+  });
+  block.appendChild(document.createTextNode(" "));
+  glueTail(block.lastElementChild && block.lastElementChild.classList.contains("sent") ? block.lastElementChild : block.querySelector(".sent:last-of-type"), [b]);
+  block.appendChild(box);
+}
 function renderPassage(){
   const keep=cur;
   passage.innerHTML="";
   sentEls.length=0;
+  let trGi=0;
   ARTICLE.paras.forEach(p=>{
     const box=el("div","para");
     const tools=el("div","tools");
@@ -447,6 +514,10 @@ function renderPassage(){
       renderMarked(sp, withLinks(ARTICLE.sentences[si], si));
       block.appendChild(sp);
       sentEls[si]=sp;
+      if(k%2===1 || k===p.sentences.length-1){
+        addTrans(block, trGi);
+        trGi++;
+      }
     });
     box.appendChild(block);
     passage.appendChild(box);

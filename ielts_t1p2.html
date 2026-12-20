@@ -253,6 +253,17 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
   .seg{font-size:18.5px}
   .alit{font-size:16.5px}
 }
+
+/* 译文：每两句后面一个「译」小图标，点开显示这两句的中文译文 */
+.trbtn{display:inline-flex;align-items:center;justify-content:center;vertical-align:.12em;position:relative;width:24px;height:24px;margin:0 .12em 0 .3em;padding:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--t1) 42%,var(--line));background:color-mix(in srgb,var(--t1) 9%,var(--card));color:var(--t1);font:inherit;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.trbtn::after{content:"";position:absolute;inset:-7px -5px}
+.trbtn.on{background:linear-gradient(135deg,var(--t1),var(--t2));border-color:transparent;color:#fff}
+.trbtn:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+.trglue{white-space:nowrap}
+.trbox{display:block;margin:.45em 0 .55em;padding:.55em .8em .6em .85em;border-radius:12px;background:var(--note-bg);border:1px solid var(--note-line);border-left:4px solid var(--t1);color:var(--note-text);font-size:.9em;line-height:1.7;font-style:normal;overflow-wrap:anywhere}
+.trbox[hidden]{display:none}
+@media (prefers-color-scheme:dark){.trbtn{color:#f7a94f;border-color:#6b4a22}}
+@media (prefers-color-scheme:dark){.trbtn.on{color:#fff}}
 </style>
 </head>
 <body>
@@ -305,6 +316,7 @@ button.lnk:focus-visible{outline:2px solid var(--t1);outline-offset:1px}
 <div class="lpop" id="lpop" hidden role="dialog" aria-modal="false" aria-labelledby="lpt"></div>
 <audio id="au" src="audio/ielts/t1p2.mp3" preload="metadata" playsinline></audio>
 <script src="ielts_t1p2_data.js"></script>
+<script>window.TRANS = ["人类对噪声的感知非常敏锐，这是有充分理由的。从进化的角度来看，声音为我们提供重要信息，帮助我们在世界中辨别方向、避开危险。", "为了确保响亮或意外的噪声得到应有的注意，我们体内的化学状态会随之改变。我们的血压升高，肌肉绷紧，腺体释放激素，让我们做好战斗或逃跑的准备。", "短期内，这是一件好事。然而，当我们长期暴露在过多的噪声中时，这些反应会导致大量健康问题，从睡眠障碍到心血管疾病。", "世界卫生组织最近把过度噪声认定为对公共健康“被低估的威胁”，并表示，生活在孟买、东京和布宜诺斯艾利斯等城市的人们，夜间所接触的噪声远远超过建议的 40 分贝。欧洲环境署的一份报告得出结论：噪声在欧洲是一个持续存在且普遍的问题，至少每 5 个人中就有 1 个人长期暴露在被认为有害健康的噪声水平中。", "“没有什么‘耳盖’能保护你的大脑不受噪声影响，”声学顾问尼克·安东尼奥说。他曾参与制定英国和国际的噪声标准。", "好消息是，已经有几个城市在努力把音量调低。最先这样做的城市之一是伦敦。", "“通过提出使用更安静公交车的建议、减少道路噪声，以及控制飞机噪声，他们得以让这座城市变得更安静，”安东尼奥说。其他城市则引入了降噪路面涂层，例如，同时还配上能减弱声音的绿化。", "有些解决办法更加具体：华盛顿特区禁止汽油动力吹叶机的禁令最近生效，而在纽约市，一项对改装车辆使其更吵的人处以罚款的立法已获批准。“人们正在看到城市中这些更安静的环境带来的好处，”安东尼奥说。", "“我预计将来我们会看到更多这样的做法。”", "研究人员也在设法弄清，安静体验的哪些方面对我们的健康最有益。研究最充分的之一是漂浮舱：一种不透光、隔音的盐水舱，人漂浮在其中，作为一种深度放松的方式。", "虽然有些人在舱内会出现感知改变，包括轻微的嗡嗡声和视觉效果，但这些效应是无害的，也不会减损这种体验的好处，临床神经心理学家贾斯廷·费恩斯坦说。“当你没有外界的感官刺激进入时，大脑会试图填补空白，来理解这个黑暗而寂静的世界，”他解释道。", "“在这些舱里，有些人甚至能听到自己眨眼的声音，”费恩斯坦说。“但正是专注于呼吸的能力，帮助人们进入放松或冥想的状态。”", "为了进一步探索漂浮舱作为一种治疗工具，费恩斯坦和他的同事招募了 50 名患有多种与压力相关疾病的人，让他们在一次漂浮前后分别填写问卷。参与者报告说，在一次 1 小时的漂浮之后，肌肉紧张、疼痛以及病情症状都有所减轻，同时放松感和整体幸福感有所增加。", "关于感官剥夺会对大脑产生什么影响，人们了解得较少。为了研究这一点，费恩斯坦的团队让 48 人参加三次 90 分钟的漂浮，或三次在可后仰的椅子上放松 90 分钟。", "在试验开始和结束时，参与者都接受了功能性磁共振成像的脑部扫描。只有漂浮课程使默认模式网络（DMN）的活动减少，这是一组通常与抑郁症相关的脑区。", "费恩斯坦说，这是一个令人兴奋的发现，因为漂浮舱似乎提供了一种“重置”我们神经系统的方式，防止它失去平衡。", "神经生物学家塔尔·多坦·本-苏桑也是把安静作为疗法的倡导者。“当我们找到让自己安静下来的方法时，我们不仅在环境中是安静的，在内心也是安静的，”她解释道。", "“这让我们更能意识到周围正在发生什么，以及当前情况可能对我们有什么要求，从而做出更恰当的回应。”", "并不是每个人都能从安静中得到同等程度的益处，但本-苏桑说，有一个特点是关键：这个人必须愿意投入这种体验。“我们从动物模型和人类研究中看到，意志和意向性很重要，”她说。", "“当人们不想要安静时，安静可能会让人非常痛苦。”", "心理治疗研究者埃里克·普费弗也承认，有些人可能无法从安静中受益，尤其是那些处于高度压力状态的人。“处于这些状态的人，在安静的环境中可能无法放松或平静下来，”他说。", "他补充说，专业指导可能很有用，它让人们慢慢地接近安静，从而逐渐享受其中的好处。普费弗还确信，在日常生活中获得安静比人们想象的更容易。", "首先，完全的安静并不是必需的。在最近的一项研究中，他发现，与完全安静的房间相比，参与者安静地坐在户外花园里时，报告的放松感更多，无聊感更少。", "其次，普费弗认为，我们不需要很多安静就能获得益处。“你不需要在安静中待上几个小时，”他说。", "“与其每周只进行一次较长时间的安静，不如更频繁地、每次几分钟地安静，这很可能更好。只要在日常生活中找到那些能获得一些安静的地方……就能带来很大的不同。”"];</script>
 <script src="ielts_t1p2_affix.js"></script>
 <script src="ielts_t1p2_links.js"></script>
 <script src="ielts_t1p2_hf.js"></script>
@@ -388,10 +400,65 @@ function renderMarked(parent, raw){
   }
   if(i<raw.length) parent.appendChild(document.createTextNode(raw.slice(i)));
 }
+/* 译文：按段落、每两句一组；段落末尾落单的一句单独一组。 */
+const trOpen=new Set();
+function trGroups(p){
+  const out=[]; const s=p.sentences;
+  for(let k=0;k<s.length;k+=2) out.push(s.slice(k,k+2));
+  return out;
+}
+function glueTail(sent,nodes){
+  const kids=[...sent.childNodes];
+  let idx=kids.length-1;
+  const punct=[];
+  while(idx>0 && kids[idx].nodeType===3 && /^[\s.,;:!?’"'”]*$/.test(kids[idx].textContent)){ punct.unshift(kids[idx]); idx--; }
+  const last=kids[idx];
+  const glue=document.createElement("span"); glue.className="trglue";
+  if(last && last.nodeType===3){
+    const t=last.textContent; const m=/\S+\s*$/.exec(t);
+    if(m && m.index>0){
+      last.textContent=t.slice(0,m.index);
+      glue.appendChild(document.createTextNode(t.slice(m.index)));
+    }else{
+      sent.removeChild(last); glue.appendChild(last);
+    }
+  }else if(last){
+    sent.removeChild(last); glue.appendChild(last);
+  }
+  punct.forEach(n=>{ sent.removeChild(n); glue.appendChild(n); });
+  nodes.forEach(n=>glue.appendChild(n));
+  sent.appendChild(glue);
+}
+function addTrans(block, gi){
+  const zh=(window.TRANS||[])[gi];
+  if(zh==null) return;
+  const id="tr"+gi;
+  const b=document.createElement("button");
+  b.type="button"; b.className="trbtn"; b.textContent="译"; b.dataset.tr=String(gi);
+  b.setAttribute("aria-label","显示或隐藏译文");
+  b.setAttribute("aria-controls",id);
+  const box=document.createElement("span");
+  box.className="trbox"; box.id=id; box.lang="zh-CN"; box.textContent=zh;
+  const open=trOpen.has(gi);
+  box.hidden=!open; b.classList.toggle("on",open); b.setAttribute("aria-expanded",open?"true":"false");
+  b.addEventListener("click",ev=>{
+    ev.stopPropagation(); ev.preventDefault();
+    closeLink();
+    const now=box.hidden;
+    box.hidden=!now;
+    b.classList.toggle("on",now);
+    b.setAttribute("aria-expanded",now?"true":"false");
+    if(now) trOpen.add(gi); else trOpen.delete(gi);
+  });
+  block.appendChild(document.createTextNode(" "));
+  glueTail(block.lastElementChild && block.lastElementChild.classList.contains("sent") ? block.lastElementChild : block.querySelector(".sent:last-of-type"), [b]);
+  block.appendChild(box);
+}
 function renderPassage(){
   const keep=cur;
   passage.innerHTML="";
   sentEls.length=0;
+  let trGi=0;
   ARTICLE.paras.forEach(p=>{
     const box=el("div","para");
     const tools=el("div","tools");
@@ -409,6 +476,10 @@ function renderPassage(){
       renderMarked(sp, withLinks(ARTICLE.sentences[si], si));
       block.appendChild(sp);
       sentEls[si]=sp;
+      if(k%2===1 || k===p.sentences.length-1){
+        addTrans(block, trGi);
+        trGi++;
+      }
     });
     box.appendChild(block);
     passage.appendChild(box);

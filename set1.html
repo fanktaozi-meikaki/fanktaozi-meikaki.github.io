@@ -291,20 +291,46 @@ function tryPlay(){
   const p = au.play();
   if(p && p.then){
     p.then(()=>{ unlocked = true; hideResume(); }).catch(err=>{
+      if(err && err.name === 'AbortError') return;       // interrupted by a newer load()/seek, not a real failure
       blocked = true;
-      resumeBar.style.display = 'block';
+      showResume(au.error ? '重新加载并播放' : '轻点继续播放' + (err && err.name && err.name !== 'NotAllowedError' ? '（' + err.name + '）' : ''));
     });
   } else {
     unlocked = true;
     hideResume();
   }
 }
-function hideResume(){ blocked=false; resumeBar.style.display='none'; }
+function hideResume(){ blocked=false; resumeBar.style.display='none'; document.getElementById('resumebtn').textContent='轻点继续播放'; }
 
 // Must be called from a user-gesture stack (click/touch).
 function playFromGesture(){
   // Calling play() synchronously keeps iOS Safari in the user-activation window.
   tryPlay();
+}
+
+// ---- robust seek for the sprite file (iOS/iPadOS Safari may ignore a currentTime set before the data is ready) ----
+// seekTarget stays set until a 'seeked' lands near it; it is re-applied on every media event that follows a (re)load.
+let seekTarget = null, seekTries = 0;
+function applySeek(){
+  if(seekTarget === null || au.readyState < 1) return;
+  if(Math.abs((au.currentTime||0) - seekTarget) <= 0.25){ seekTarget = null; pendingSeek = null; return; }
+  if(++seekTries > 8){ seekTarget = null; pendingSeek = null; return; }   // never leave the player stuck waiting
+  try{ au.currentTime = seekTarget; }catch(e){}
+}
+function queueSeek(t){
+  seekTarget = t;
+  seekTries = 0;
+  pendingSeek = t;
+  applySeek();                // no-op until metadata is there; the events below re-apply it
+}
+['loadedmetadata', 'loadeddata', 'canplay', 'playing', 'durationchange'].forEach(ev => au.addEventListener(ev, applySeek));
+au.addEventListener('seeked', () => {
+  if(seekTarget !== null && Math.abs((au.currentTime||0) - seekTarget) < 1){ seekTarget = null; pendingSeek = null; }
+});
+function setBuf(txt){ const b = document.getElementById('buf'); if(b) b.textContent = txt; }
+function showResume(msg){
+  resumeBar.style.display = 'block';
+  document.getElementById('resumebtn').textContent = msg || '轻点继续播放';
 }
 
 function afterMeta(fn){
@@ -368,13 +394,11 @@ function playSprite(start, endIdx, label, fromIdx){
   mode = label;
   stopIdx = (endIdx==null) ? null : endIdx;
   wordIdx = -2;           // take a fresh 完整/快速 snapshot when the first word starts
-  pendingSeek = start;
   setSrc(SET_SRC);
-  afterMeta(()=>{
-    try{ au.currentTime = start; }catch(e){}
-  });
+  queueSeek(start);
   playFromGesture();
   if(fromIdx>=0) highlight(fromIdx, true);
+  if(au.readyState < 3) setBuf('正在加载…');
 }
 
 function playRoot(r){
@@ -408,8 +432,7 @@ function jump(i){
     const keepEnd = stopIdx;
     const keepMode = mode;
     // stay in sprite session (play-all / play-root)
-    pendingSeek = items[i].a;
-    afterMeta(()=>{ try{ au.currentTime = items[i].a; }catch(e){} });
+    queueSeek(items[i].a);
     playFromGesture();
     highlight(i, true);
     stopIdx = keepEnd;
@@ -438,7 +461,7 @@ function render(){
   items.forEach((e,i)=>{
     if(e.r!==r){
       r=e.r;
-      h+=`<div class="root" data-root="${esc(r)}"><h2>${r==='附录'?'附录':'词根 '+esc(r)}</h2><button type="button" onclick="playRoot(${JSON.stringify(r)})">▶ 连播本词根</button></div>`;
+      h+=`<div class="root" data-root="${esc(r)}"><h2>${r==='附录'?'附录':'词根 '+esc(r)}</h2><button type="button" class="rootplay" data-rp="${esc(r)}">▶ 连播本词根</button></div>`;
     }
     h+=`<div class="card${allZh?' zh-on':''}" id="c${i}" data-i="${i}"><button type="button" class="pl" onclick="playOne(${i})">▶</button><div><div><span class="lab">${esc(e.l)}</span>${e.st?'<span class="star">★</span>':''}<span class="w">${esc(e.w)}</span>${e.m?`<button type="button" class="zhbtn${allZh?' on':''}" data-zh="${i}" aria-expanded="${allZh?'true':'false'}"><span class="zp">点击显示中文</span><span class="zt">${esc(e.m)}</span></button>`:''}</div><div class="ipa">${esc(e.p)}</div>${e.c?`<div class="c"><i>搭配</i>${hideZh(e.c)}</div>`:''}${e.x?`<div class="x"><i>拓展</i>${hideZh(e.x)}</div>`:''}${e.h?`<div class="h">${esc(e.h)}</div>`:''}</div><div class="side"><button type="button" class="sl" data-slow="${i}" aria-label="慢读 ${esc(e.w)}"><span class="ic">🐢</span><span>慢读</span></button><button type="button" class="exb" data-ex="${i}" aria-label="例句 ${esc(e.w)}"><span class="ic">💬</span><span>例句</span></button></div></div>`;
   });
@@ -651,17 +674,10 @@ function gotoRoot(root){
   stopIdx = null;              // continue through the rest of the set
   wordIdx = -2;
   mode = '从词根 ' + root + ' 开始';
-  pendingSeek = items[i].a;
   setSrc(SET_SRC, true);
-  if(au.readyState >= 1){
-    try{ au.currentTime = items[i].a; }catch(e){}
-  } else {
-    // iOS Safari may not fetch media (preload) before a user gesture: remember the position and
-    // apply it when metadata arrives (on the next ▶ tap).
-    au.addEventListener('loadedmetadata', () => {
-      if(pendingSeek !== null){ try{ au.currentTime = pendingSeek; }catch(e){} pendingSeek = null; }
-    }, {once:true});
-  }
+  // iOS Safari may not fetch media (preload) before a user gesture: the position is remembered and
+  // applied when metadata arrives (on the next ▶ tap).
+  queueSeek(items[i].a);
   if(wasPlaying) playFromGesture();
   else { try{ au.pause(); }catch(e){} }
   highlight(i, false);
@@ -731,6 +747,11 @@ function updateSeekBar(){
 
 au.addEventListener('play',()=>{ document.getElementById('pp').textContent='⏸ 暂停'; hideResume(); });
 au.addEventListener('pause',()=>{ document.getElementById('pp').textContent='▶ 播放'; });
+au.addEventListener('error',()=>{
+  const c = au.error ? au.error.code : 0;
+  document.getElementById('now').innerHTML = '⚠ 音频加载失败（错误码 ' + c + '），请检查网络后点下方按钮重试 <span id="buf"></span>';
+  showResume('重新加载并播放');
+});
 au.addEventListener('waiting',()=>{ const b=document.getElementById('buf'); if(b) b.textContent='正在加载…'; });
 au.addEventListener('canplay',()=>{ const b=document.getElementById('buf'); if(b) b.textContent=''; });
 au.addEventListener('playing',()=>{ const b=document.getElementById('buf'); if(b) b.textContent=''; hideResume(); });
@@ -763,7 +784,7 @@ au.addEventListener('ended',()=>{
 
 // 40 ms poll while playing: iOS fires timeupdate only ~4x/s, which is too coarse for cutting right after the 中文意思
 function seqTick(){
-  if(!useSprite || au.paused) return;
+  if(!useSprite || au.paused || seekTarget !== null) return;   // while a seek is pending the playhead is stale (≈0)
   const t = au.currentTime, i = spriteIndex(t);
   if(i < 0) return;
   if(i !== wordIdx){ wordIdx = i; wordMode = seqMode; }     // 完整/快速 is decided when a word starts (switching applies from the next word)
@@ -780,7 +801,8 @@ function seqTick(){
 }
 setInterval(seqTick, 40);
 au.addEventListener('timeupdate',()=>{
-  if(useSprite){
+  if(seekTarget !== null) applySeek();
+  if(useSprite && seekTarget === null){
     seqTick();
     const i=spriteIndex(au.currentTime);
     if(i!==curIdx && i>=0) highlight(i, !au.paused);
@@ -815,6 +837,7 @@ seek.addEventListener('change',()=>{
   dragging=false;
   stopSlow(false);
   const ratio=seek.value/1000;
+  seekTarget = null; pendingSeek = null;
   if(useSprite){
     if(!au.duration) return;
     const t=ratio*au.duration;
@@ -853,7 +876,16 @@ document.getElementById('rep').onclick=e=>{
   loopWord=!loopWord;
   e.target.textContent='单词循环：'+(loopWord?'开':'关');
 };
-document.getElementById('resumebtn').onclick=()=>{ hideResume(); playFromGesture(); };
+document.getElementById('resumebtn').onclick=()=>{
+  hideResume();
+  if(au.error){                                   // a failed load: start over from the current word
+    const i = curIdx >= 0 ? curIdx : 0;
+    au.removeAttribute('src'); au.dataset.src = '';
+    playSprite(items[i].a, stopIdx, mode || '整套连播', i);
+    return;
+  }
+  playFromGesture();
+};
 
 const q=document.getElementById('q');
 q.addEventListener('input',filt);
@@ -869,6 +901,13 @@ q.addEventListener('keydown',e=>{
 // expose for inline handlers
 window.playOne=playOne;
 window.playRoot=playRoot;
+// 连播本词根: delegated handler (the old inline onclick="playRoot("ject")" had nested double quotes → syntax error)
+document.getElementById('list').addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('.rootplay');
+  if(!b) return;
+  ev.preventDefault();
+  playRoot(b.dataset.rp);
+});
 
 items = DATA;
 document.getElementById('ttl').textContent = "词根地图·第一组（191 词＋补充＋附录，共 222 条）";
