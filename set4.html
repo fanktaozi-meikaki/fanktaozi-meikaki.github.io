@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>第四组 · 雅思960核心词 第1集（64 组 · 253 词）</title>
+<style>
+:root{--b:#1f6feb;--r:#d1242f;--g:#1a7f37;--o:#b35900;--ink:#222;--mut:#5b6b80}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f6f7f9}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);font-size:16px;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.back{flex:none;font-size:16px;color:var(--b);text-decoration:none;padding:6px 8px;border-radius:10px}
+.back:active{background:#eef4ff}
+h1{font-size:17px;margin:0;flex:1;line-height:1.3}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:110px;font-size:16px;padding:10px 12px;border:1px solid #bbb;border-radius:12px;-webkit-appearance:none}
+button{font-size:15px;border:1px solid #c8ced6;background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{opacity:.85}
+button.pri{background:var(--b);color:#fff;border-color:var(--b)}
+#seqMode{border-color:#b9c7e6;background:#f3f6fd;color:#2a4a8a;font-weight:600}
+#seqMode.fast{border-color:#f0c987;background:#fff6e3;color:#8a5200}
+#now{font-size:14px;color:var(--mut);margin-top:6px;min-height:20px}
+#now b{color:var(--r);font-size:16px}
+#seek{width:100%;margin:8px 0 0;height:28px}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+main{padding:8px 10px calc(40px + env(safe-area-inset-bottom))}
+.root{margin:14px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.root h2{font-size:16px;margin:0;color:var(--r)}
+.card{background:#fff;border:1px solid #e1e4e8;border-left:4px solid #c8ced6;border-radius:10px;padding:10px 10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.card.cur{border-left-color:var(--o);background:#fff7ec;box-shadow:0 0 0 2px #f3c58f}
+.pl{flex:none;width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;background:var(--b);color:#fff;border:none}
+.w{font-size:19px;font-weight:600;overflow-wrap:anywhere}.card>div:nth-child(2){min-width:0}
+.lab{color:var(--mut);font-size:13px;margin-right:4px}
+.star{color:#d4a017}
+.ipa{font-size:13px;color:#4a6a8a;font-family:"DejaVu Sans",-apple-system,sans-serif}
+.c{font-size:14px;margin-top:3px}
+.c i{font-style:normal;color:var(--g);font-size:12px;margin-right:4px}
+.x{font-size:13px;color:#444;margin-top:2px}
+.x i{font-style:normal;color:#8250df;font-size:12px;margin-right:4px}
+.h{font-size:12px;color:var(--o);margin-top:2px}
+.hide{display:none}
+.mode{font-size:12px;color:var(--mut)}
+#resume{display:none;position:sticky;bottom:0;z-index:6;margin:0 -12px -8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff3cd;border-top:1px solid #f0d78c;color:#664d03}
+#resume button{background:var(--o);color:#fff;border-color:var(--o);width:100%;font-size:16px;padding:12px}
+#buf{display:none;font-size:12px;color:var(--o)}
+/* 中文意思：默认隐藏，点一下显示（2026-12-09） */
+.zhbtn{display:inline-flex;align-items:center;min-height:36px;margin:-4px 0 -4px 8px;padding:4px 12px;border:1px dashed #9fb3c8;border-radius:18px;background:#f1f5f9;color:#3b5b7c;font-size:14px;line-height:1.45;vertical-align:middle;text-align:left;max-width:100%;cursor:pointer}
+.zhbtn .zt{color:#1a7f37;font-weight:500;display:none}
+.zhbtn.on{border-style:solid;border-color:#b7dfc3;background:#f1faf3}
+.zhbtn.on .zp{display:none}
+.zhbtn.on .zt{display:inline}
+#zhAll.on{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.hw{line-height:1.9}
+.gl{cursor:pointer}
+.gz{display:none}
+.gp{display:inline-block;min-width:1.6em;padding:0 4px;border-radius:6px;background:#e6ebf1;color:#7b8a9c;text-align:center;letter-spacing:1px}
+.zh-on .gz{display:inline}
+.zh-on .gp{display:none}
+/* 慢读按钮 + 词根下拉（2026-12-09） */
+.sl{flex:none;align-self:center;min-width:58px;min-height:44px;padding:4px 6px;border-radius:12px;border:1px solid #b9d8c4;background:#f1faf3;color:#1a7f37;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.sl .ic{font-size:18px;line-height:1}
+.sl.on{background:#1a7f37;border-color:#1a7f37;color:#fff}
+#slowCur{border-color:#b9d8c4;color:#1a7f37;background:#f1faf3}
+#slowCur.on{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.root{scroll-margin-top:calc(var(--hdrh, 230px) + 6px)}
+.card{scroll-margin-top:calc(var(--hdrh, 230px) + 6px)}
+/* 💬 例句（2026-12-09） */
+.side{flex:none;align-self:center;display:flex;flex-direction:column;gap:6px}
+.side .sl{align-self:auto}
+.exb{min-width:58px;min-height:44px;padding:4px 6px;border-radius:12px;border:1px solid #b6cdf0;background:#eef4fd;color:#1f5fbf;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.exb .ic{font-size:18px;line-height:1}
+.exb.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+#exCur{border-color:#b6cdf0;color:#1f5fbf;background:#eef4fd}
+@media (max-width:359px){#exCur{display:none}} /* very narrow phones: keep the top bar from growing; use the per-card 💬 button */
+.exm{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center}
+.exm.open{display:flex}
+.exbox{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+@media (min-width:600px){.exm{align-items:center}.exbox{border-radius:18px}}
+.exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.exw{font-size:22px;font-weight:700;color:var(--r)}
+.exsub{font-size:13px;color:var(--mut);margin-left:6px}
+#exClose{flex:none;width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;line-height:1}
+.exs{border:1px solid #e1e4e8;border-left:4px solid #c8ced6;border-radius:12px;padding:10px;margin:10px 0}
+.exs.on{border-left-color:#1f6feb;background:#f3f8ff}
+.exl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.exn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1f6feb;color:#fff;font-size:13px;font-weight:600}
+.exlab{font-size:13px;color:#8250df;background:#f5f0ff;border:1px solid #e0d4fb;border-radius:10px;padding:1px 8px}
+.exv{font-size:12px;color:var(--mut)}
+.exrow{display:flex;gap:10px;align-items:flex-start}
+.exrp{flex:none;width:44px;height:44px;border-radius:50%;padding:0;font-size:16px;background:var(--b);color:#fff;border:none}
+.exen{font-size:18px;line-height:1.5;color:var(--ink)}
+.exen mark{background:#fff1b8;color:#b3261e;font-weight:700;padding:0 2px;border-radius:4px}
+.exzh{display:inline-flex;align-items:center;min-height:36px;margin:8px 0 0 54px;padding:4px 12px;border:1px dashed #9fb3c8;border-radius:18px;background:#f1f5f9;color:#3b5b7c;font-size:14px;line-height:1.45;text-align:left;max-width:calc(100% - 54px);cursor:pointer}
+.exzh .zt{color:#1a7f37;font-weight:500;display:none}
+.exzh.on{border-style:solid;border-color:#b7dfc3;background:#f1faf3}
+.exzh.on .zp{display:none}
+.exzh.on .zt{display:inline}
+.exfoot{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.exfoot button{min-height:44px}
+select.rootsel{flex:none;max-width:46%;min-height:42px;font-size:16px;padding:8px 8px;border:1px solid #bbb;border-radius:12px;background:#fff;color:var(--ink)}
+
+/* ===== 电脑 / iPad 宽屏布局（2026-12-15）：每个词根下的单词卡片排成多列矩阵，一屏尽量看到整个词根。手机（<768px）完全不变 ===== */
+@media (min-width:768px){
+  header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  header>*{max-width:1760px;margin-left:auto;margin-right:auto}
+  input[type=search]{max-width:520px}
+  select.rootsel{max-width:260px}
+  main#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:stretch;
+    max-width:1800px;margin:0 auto;padding:10px 18px calc(48px + env(safe-area-inset-bottom))}
+  main#list>.root{grid-column:1 / -1;margin:16px 2px 0}
+  main#list>.card{margin:0;min-width:0;padding:9px 9px 9px 10px;gap:9px;align-items:center;border-radius:12px}
+  .card>div:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .pl{width:44px;height:44px;font-size:17px}
+  .w{font-size:18px}
+  .zhbtn{min-height:30px;margin:-2px 0 -2px 6px;padding:2px 10px;font-size:13.5px}
+  .side{flex-direction:column;gap:5px}
+  .sl,.exb{min-width:50px;min-height:38px;font-size:12.5px;border-radius:10px}
+  .sl .ic,.exb .ic{font-size:16px}
+}
+@media (min-width:1100px){main#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1600px){main#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 例句对话框：大屏上稍宽、居中 */
+@media (min-width:768px){.exbox{max-width:640px;padding:18px 22px 22px}}
+@media (min-width:1100px){.exbox{max-width:720px}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><a class="back" href="./">〈 目录</a><h1 id="ttl"></h1></div>
+<div class="row" style="margin-top:6px"><input type="search" id="q" placeholder="搜索单词/中文" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><select id="rootSel" class="rootsel" aria-label="选择分组，跳到该组的第一个单词"><option value="">分组 ▾</option><option value="词根 fac / fic / fect / -fy">词根 fac / fic / fect / -fy · 做、使成为</option><option value="词根 sta / stit / st">词根 sta / stit / st · 站</option><option value="词根 vert / vers">词根 vert / vers · 转</option><option value="词根 ced / ceed / cess">词根 ced / ceed / cess · 走、让开</option><option value="词根 fer">词根 fer · 带、承载</option><option value="词根 form">词根 form · 形状、模子</option><option value="词根 gen / gent">词根 gen / gent · 生、种</option><option value="词根 dic / dict">词根 dic / dict · 说、宣告</option><option value="词根 log / logy">词根 log / logy · 话语；学科</option><option value="词根 val / vail">词根 val / vail · 价值；强壮</option><option value="词根 leg / lig / lect">词根 leg / lig / lect · 选；读</option><option value="词根 tract / treat">词根 tract / treat · 拉、拖</option><option value="词根 tend / tens / ten">词根 tend / tens / ten · 伸展</option><option value="词根 ag / act">词根 ag / act · 做、驱动</option><option value="词根 lig / li / ly">词根 lig / li / ly · 捆绑</option><option value="词根 plic / ploy / ply">词根 plic / ploy / ply · 折叠</option><option value="词根 ple / plen / pli">词根 ple / plen / pli · 满</option><option value="词根 cred / fid / fed">词根 cred / fid / fed · 相信</option><option value="词根 spect / spic / scep">词根 spect / spic / scep · 看</option><option value="词根 mit / miss">词根 mit / miss · 送、放出</option><option value="词根 ven / vent">词根 ven / vent · 来</option><option value="词根 pend / pens">词根 pend / pens · 挂；称重</option><option value="词根 vid / vis">词根 vid / vis · 看</option><option value="词根 voc / vok / vouch">词根 voc / vok / vouch · 喊、召唤</option><option value="词根 mov / mot">词根 mov / mot · 动</option><option value="词根 it">词根 it · 走</option><option value="词根 ord">词根 ord · 顺序</option><option value="词根 luc / lumin / lustr">词根 luc / lumin / lustr · 光</option><option value="词根 sed / sid / sess">词根 sed / sid / sess · 坐</option><option value="词根 prob / prov">词根 prob / prov · 证明、好</option><option value="词根 via / voy">词根 via / voy · 路</option><option value="词根 duc / duct">词根 duc / duct · 引导</option><option value="词根 cap / cept / cep">词根 cap / cept / cep · 拿、抓</option><option value="词根 ten / tin / tain">词根 ten / tin / tain · 握住</option><option value="词根 pos">词根 pos · 放置</option><option value="词根 claim">词根 claim · 喊</option><option value="词根 sert">词根 sert · 放入、连接</option><option value="词根 ped (paed)">词根 ped (paed) · 儿童、教育</option><option value="词根 graph / gram">词根 graph / gram · 写、画</option><option value="词根 nerv / neur">词根 nerv / neur · 神经</option><option value="词根 arch">词根 arch · 统治、首领</option><option value="词根 nav / naus">词根 nav / naus · 船</option><option value="词根 fort">词根 fort · 强</option><option value="词根 firm">词根 firm · 坚固</option><option value="词根 flor / flour">词根 flor / flour · 花</option><option value="词根 fin">词根 fin · 结束、界限</option><option value="词根 cis / cid">词根 cis / cid · 切</option><option value="词根 prehend / prey">词根 prehend / prey · 抓</option><option value="词根 string / strain / stress">词根 string / strain / stress · 拉紧</option><option value="词根 mort / mori">词根 mort / mori · 死</option><option value="词根 rap / rapt">词根 rap / rapt · 抓、抢</option><option value="词根 press">词根 press · 压</option><option value="词根 tempt / tent">词根 tempt / tent · 试探</option><option value="词根 clud / clos">词根 clud / clos · 关闭</option><option value="词根 pel / puls">词根 pel / puls · 推、驱</option><option value="词根 ject / jac">词根 ject / jac · 扔；躺</option><option value="词根 cern / cret">词根 cern / cret · 分辨</option><option value="词根 vel / veil">词根 vel / veil · 面纱、遮盖</option><option value="词根 neg">词根 neg · 否定</option><option value="词根 fraud">词根 fraud · 欺骗</option><option value="词根 cresc / cruit / creas">词根 cresc / cruit / creas · 生长</option><option value="词根 apt / att">词根 apt / att · 合适</option><option value="词根 spond / spons">词根 spond / spons · 承诺、回应</option><option value="词根 aud / ed">词根 aud / ed · 听</option></select><button id="clr" type="button">清空</button></div>
+<div class="row" style="margin-top:6px">
+  <button class="pri" id="pp" type="button">▶ 播放</button>
+  <button id="prev" type="button">⏮ 上一词</button>
+  <button id="next" type="button">下一词 ⏭</button>
+  <button id="all" type="button">▶ 整套连播</button>
+  <button id="rep" type="button">单词循环：关</button>
+  <button id="seqMode" type="button" aria-pressed="false" title="切换播放模式：完整 / 快速">模式：📖 完整</button>
+  <button id="exCur" type="button">💬 例句</button>
+  <button id="zhAll" type="button" aria-pressed="false">👁 全部显示中文</button>
+  <button id="slowCur" type="button">🐢 慢读本词</button>
+</div>
+<input type="range" id="seek" min="0" max="1000" value="0" step="1">
+<div class="times"><span id="t1">0:00</span><span class="mode" id="mode"></span><span id="t2">0:00</span></div>
+<div id="now">读法：男声 ×2 → 女声 ×2 → 中文意思 → 固定搭配 → 搭配意思（慢读请点 🐢 慢读） <span id="buf">正在加载…</span></div>
+<div id="resume"><button type="button" id="resumebtn">轻点继续播放</button></div>
+</header>
+<main id="list"></main>
+<audio id="au" playsinline webkit-playsinline preload="none"></audio>
+<audio id="aus" playsinline webkit-playsinline preload="none"></audio>
+<audio id="aue" playsinline webkit-playsinline preload="none"></audio>
+<div id="exModal" class="exm" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+<div class="exbox">
+<div class="exhead"><div><span class="exw" id="exTitle"></span><span class="exsub">例句 · 日常口语</span></div><button id="exClose" type="button" aria-label="关闭">✕</button></div>
+<div id="exBody"></div>
+<div class="exfoot"><button id="exBoth" type="button">🔁 两句连播</button><button id="exZhAll" type="button">👁 显示全部中文</button></div>
+</div>
+</div>
+<script>
+const DATA = [{"i":"s4_001","l":"1","w":"affair","st":true,"r":"词根 fac / fic / fect / -fy","p":"/əˈfɛr/","c":"foreign affairs（外交事务）","x":"affairs n. 事务（常用复数） · love affair n. 恋情","h":"","a":0.0,"b":12.027,"d":12.027,"src":"","m":"n. 事务；事件；（男女）私情","sa":0.0,"sb":1.472,"ex":[["日常事务","Mind your own affairs, okay?","管好你自己的事，行吗？",14,21],["新闻/外交","She's studying foreign affairs at college.","她在大学学外交事务。",23,30]],"ea":0.0,"em":2.344,"eb":5.318,"fz":8.368},{"i":"s4_002","l":"2","w":"affection","st":true,"r":"词根 fac / fic / fect / -fy","p":"/əˈfɛkʃən/","c":"show affection for sb（对某人表示喜爱）","x":"affect v. 影响 · affectionate adj. 深情的 · affectionately adv. 深情地","h":"","a":12.027,"b":25.635,"d":13.608,"src":"","m":"n. 喜爱；感情；（疾病的）侵袭","sa":1.472,"sb":3.161,"ex":[["家人感情","My dog shows so much affection when I get home.","我一回家，我家狗就特别粘人。",21,30],["日常聊天","He's not great at showing affection in public.","他不太擅长在公开场合表达爱意。",26,35]],"ea":5.318,"em":8.35,"eb":11.578,"fz":20.968},{"i":"s4_003","l":"3","w":"sufficient","st":true,"r":"词根 fac / fic / fect / -fy","p":"/səˈfɪʃənt/","c":"sufficient evidence（充分的证据）","x":"suffice v. 足够 · sufficiency n. 充足 · sufficiently adv. 足够地","h":"","a":25.635,"b":37.558,"d":11.923,"src":"","m":"adj. 足够的；充分的","sa":3.161,"sb":4.905,"ex":[["生活足够","Do we have sufficient time to catch the train?","我们赶火车时间够吗？",11,21],["工作/证据","The police didn't have sufficient evidence to arrest him.","警方没有足够证据逮捕他。",23,33]],"ea":11.578,"em":14.127,"eb":17.762,"fz":33.404},{"i":"s4_004","l":"4","w":"insufficient","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˌɪnsəˈfɪʃənt/","c":"insufficient funds（资金不足）","x":"insufficiency n. 不足 · insufficiently adv. 不充分地","h":"","a":37.558,"b":49.459,"d":11.901,"src":"","m":"adj. 不足的；不够的","sa":4.905,"sb":6.706,"ex":[["银行/支付","My card was declined because of insufficient funds.","余额不足，我的卡被拒了。",32,44],["日常抱怨","We had insufficient sleep before the road trip.","自驾游前我们睡眠不够。",7,19]],"ea":17.762,"em":21.123,"eb":24.288,"fz":45.484},{"i":"s4_005","l":"5","w":"artificial","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˌɑrtəˈfɪʃəl/","c":"artificial intelligence（人工智能）","x":"artificially adv. 人为地 · artifice n. 诡计；巧妙办法","h":"","a":49.459,"b":61.966,"d":12.506,"src":"","m":"adj. 人工的；人造的；做作的","sa":6.706,"sb":8.379,"ex":[["adj. 人造的","These flowers are artificial, but they look real.","这些花是假的，可看起来很真。",18,28],["adj. 虚假的；做作的","Her smile seemed a bit artificial to me.","我觉得她的笑有点假。",23,33]],"ea":24.288,"em":27.45,"eb":30.404,"fz":57.828},{"i":"s4_006","l":"6","w":"feasible","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈfizəbəl/","c":"a feasible plan（可行的计划）","x":"feasibility n. 可行性 · feasibly adv. 可行地","h":"","a":61.966,"b":73.456,"d":11.49,"src":"","m":"adj. 可行的；行得通的","sa":8.379,"sb":9.919,"ex":[["工作讨论","Honestly, that plan doesn't sound feasible at all.","说实话，那个计划听起来根本不可行。",34,42],["时间安排","Is it feasible to finish this by Friday?","周五前做完这个可行吗？",6,14]],"ea":30.404,"em":33.573,"eb":36.435,"fz":69.388},{"i":"s4_007","l":"7","w":"manufacture","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˌmænjəˈfæktʃər/","c":"manufacture cars（制造汽车）","x":"manufacturer n. 制造商 · manufacturing n. 制造业","h":"","a":73.456,"b":90.423,"d":16.968,"src":"","m":"v. （大量）制造；生产；捏造；n.制造；制造业","sa":9.919,"sb":11.774,"ex":[["v. 制造","They manufacture cosmetics in Korea.","他们在韩国生产化妆品。",5,16],["n. 制造；生产","The manufacture of this bag takes about three days.","这个包的制作大约需要三天。",4,15]],"ea":36.435,"em":39.257,"eb":42.834,"fz":86.448},{"i":"s4_008","l":"8","w":"forfeit","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈfɔrfɪt/","c":"forfeit the right to（丧失…的权利）","x":"forfeiture n. 没收；丧失","h":"","a":90.423,"b":105.975,"d":15.552,"src":"","m":"v. （因违规）丧失；被没收；n. 罚金；没收物","sa":11.774,"sb":13.17,"ex":[["比赛/规则","They had to forfeit the match because two players got hurt.","两名队员受伤，他们只好弃权。",12,19],["押金/损失","If you cancel late, you forfeit your deposit.","取消太晚的话，押金就没收了。",24,31]],"ea":42.834,"em":46.173,"eb":49.415,"fz":101.669},{"i":"s4_009","l":"9","w":"simplify","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈsɪmpləˌfaɪ/","c":"simplify the process（简化流程）","x":"simple adj. 简单的 · simplification n. 简化 · simplified adj. 简化的","h":"","a":105.975,"b":117.8,"d":11.825,"src":"","m":"v. 简化；使简单","sa":13.17,"sb":14.963,"ex":[["工作流程","Can we simplify the signup process a bit?","我们能把注册流程简化一下吗？",7,15],["日常解释","Let me simplify this so everyone gets it.","我讲简单点，好让大家都能懂。",7,15]],"ea":49.415,"em":52.19,"eb":55.449,"fz":113.707},{"i":"s4_010","l":"10","w":"clarify","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈklɛrəˌfaɪ/","c":"clarify the question（澄清问题）","x":"clarification n. 澄清 · clarity n. 清晰","h":"","a":117.8,"b":129.267,"d":11.467,"src":"","m":"v. 澄清；阐明","sa":14.963,"sb":16.766,"ex":[["确认细节","Could you clarify what you meant by that email?","你能澄清一下那封邮件的意思吗？",10,17],["日常沟通","Just to clarify, are we meeting at seven or eight?","确认一下，我们是七点还是八点见？",8,15]],"ea":55.449,"em":57.998,"eb":61.795,"fz":125.247},{"i":"s4_011","l":"11","w":"verify","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈvɛrəˌfaɪ/","c":"verify the information（核实信息）","x":"verification n. 核实 · verifiable adj. 可证实的","h":"","a":129.267,"b":140.981,"d":11.714,"src":"","m":"v. 核实；证实","sa":16.766,"sb":18.5,"ex":[["账号安全","They sent a code to verify my phone number.","他们发了个验证码来核实我的手机号。",20,26],["核对事实","Let's verify the address before we order the taxi.","叫车前我们先核实一下地址。",6,12]],"ea":61.795,"em":64.542,"eb":68.294,"fz":136.767},{"i":"s4_012","l":"12","w":"justify","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈdʒʌstəˌfaɪ/","c":"justify a decision（为决定辩护）","x":"justification n. 正当理由 · justifiable adj. 有理由的","h":"","a":140.981,"b":154.812,"d":13.831,"src":"","m":"v. 证明…正当（或有理）；为…辩护","sa":18.5,"sb":20.266,"ex":[["花钱/消费","I can't justify spending two hundred dollars on a T-shirt.","我没法说服自己花两百美元买件T恤。",8,15],["辩解","Nothing can justify talking to her like that.","怎么说也不能那样跟她说话。",12,19]],"ea":68.294,"em":72.056,"eb":75.04,"fz":150.662},{"i":"s4_013","l":"13","w":"petrify","st":true,"r":"词根 fac / fic / fect / -fy","p":"/ˈpɛtrəˌfaɪ/","c":"be petrified of（对…怕得要命）","x":"petrified adj. 吓呆的 · petrification n. 石化","h":"","a":154.812,"b":167.636,"d":12.823,"src":"","m":"v. 使惊呆；使吓呆；使石化","sa":20.266,"sb":21.935,"ex":[["害怕","I'm petrified of spiders, so please get it out.","我怕蜘蛛怕得要命，快把它弄出去。",4,13],["吓呆","The loud thunder petrified the little puppy.","一声巨响的雷把小狗吓呆了。",17,26]],"ea":75.04,"em":78.366,"eb":81.539,"fz":163.42},{"i":"s4_014","l":"14","w":"constitute","st":true,"r":"词根 sta / stit / st","p":"/ˈkɑnstəˌtut/","c":"constitute a threat（构成威胁）","x":"constitution n. 宪法；体质 · constituent n. 成分；选民","h":"","a":167.636,"b":179.674,"d":12.038,"src":"","m":"v. 构成；组成；设立","sa":21.935,"sb":23.559,"ex":[["构成/组成","Twelve months constitute one full year.","十二个月构成一整年。",14,24],["算不算","Does being late twice constitute a warning?","迟到两次算不算一次警告？",22,32]],"ea":81.539,"em":84.046,"eb":86.958,"fz":175.711},{"i":"s4_015","l":"15","w":"substitute","st":true,"r":"词根 sta / stit / st","p":"/ˈsʌbstəˌtut/","c":"substitute A for B（用 A 代替 B）","x":"substitution n. 替代 · substitutable adj. 可替代的","h":"","a":179.674,"b":195.042,"d":15.369,"src":"","m":"v. 代替；替换；n. 替代品；替补","sa":23.559,"sb":25.207,"ex":[["n. 替补；代课老师","We had a substitute teacher today.","我们今天来了个代课老师。",9,19],["v. 代替","You can substitute honey for sugar in this recipe.","这道菜可以用蜂蜜代替糖。",8,18]],"ea":86.958,"em":89.284,"eb":92.648,"fz":190.729},{"i":"s4_016","l":"16","w":"statutory","st":true,"r":"词根 sta / stit / st","p":"/ˈstætʃəˌtɔri/","c":"statutory holiday（法定假日）","x":"statute n. 法令；法规 · statutorily adv. 依法","h":"","a":195.042,"b":207.787,"d":12.745,"src":"","m":"adj. 法定的；法律规定的","sa":25.207,"sb":27.149,"ex":[["假期","Monday is a statutory holiday, so the office is closed.","周一是法定假日，公司放假。",12,21],["法律规定","Companies must give workers their statutory sick pay.","公司必须给员工发法定病假工资。",34,43]],"ea":92.648,"em":96.79,"eb":100.672,"fz":203.745},{"i":"s4_017","l":"17","w":"estate","st":true,"r":"词根 sta / stit / st","p":"/ɪˈsteɪt/","c":"real estate（房地产）","x":"state n. 状态；国家 · status n. 地位","h":"","a":207.787,"b":220.117,"d":12.329,"src":"","m":"n. 地产；庄园；（全部）财产；遗产","sa":27.149,"sb":28.645,"ex":[["买房","Real estate prices in Tokyo are crazy right now.","东京现在的房价太夸张了。",5,11],["遗产","He left his whole estate to his two daughters.","他把全部遗产都留给了两个女儿。",18,24]],"ea":100.672,"em":104.269,"eb":107.438,"fz":216.854},{"i":"s4_018","l":"18","w":"superstition","st":true,"r":"词根 sta / stit / st","p":"/ˌsupərˈstɪʃən/","c":"an old superstition（古老的迷信）","x":"superstitious adj. 迷信的 · superstitiously adv. 迷信地","h":"","a":220.117,"b":232.874,"d":12.758,"src":"","m":"n. 迷信；迷信观念","sa":28.645,"sb":30.687,"ex":[["日常迷信","Breaking a mirror is just an old superstition.","打碎镜子招霉运只是个老迷信。",33,45],["生活习惯","My grandma has a superstition about never whistling indoors.","我奶奶迷信，说绝对不能在屋里吹口哨。",17,29]],"ea":107.438,"em":110.373,"eb":114.526,"fz":228.679},{"i":"s4_019","l":"19","w":"circumstance","st":true,"r":"词根 sta / stit / st","p":"/ˈsɜrkəmˌstæns/","c":"under no circumstances（绝不）","x":"circumstances n. 境况 · circumstantial adj. 视情况而定的；间接的","h":"","a":232.874,"b":246.991,"d":14.117,"src":"","m":"n. 情况；环境；（常用复数）境况","sa":30.687,"sb":32.752,"ex":[["绝不","Under no circumstances should you share your password.","无论什么情况都别把密码告诉别人。",9,22],["处境","Given the circumstances, you made the right call.","看当时那种情况，你决定得没错。",10,23]],"ea":114.526,"em":117.805,"eb":121.118,"fz":243.176},{"i":"s4_020","l":"20","w":"contrast","st":true,"r":"词根 sta / stit / st","p":"/ˈkɑnˌtræst/","c":"in contrast to（与…形成对比）","x":"contrasting adj. 对比鲜明的 · contrastive adj. 对比的","h":"","a":246.991,"b":263.039,"d":16.048,"src":"","m":"n. 对比；对照；差异；v. 对比；形成对照","sa":32.752,"sb":34.424,"ex":[["对比","His calm voice was in sharp contrast to her panic.","他平静的声音和她的惊慌形成鲜明对比。",28,36],["视觉/搭配","I love how the white walls contrast with the dark floor.","我喜欢白墙配深色地板的反差感。",27,35]],"ea":121.118,"em":124.589,"eb":128.295,"fz":258.759},{"i":"s4_021","l":"21","w":"ecstasy","st":true,"r":"词根 sta / stit / st","p":"/ˈɛkstəsi/","c":"in ecstasy（欣喜若狂）","x":"ecstatic adj. 狂喜的 · ecstatically adv. 狂喜地","h":"","a":263.039,"b":273.827,"d":10.787,"src":"","m":"n. 狂喜；入迷","sa":34.424,"sb":36.01,"ex":[["喜极","The fans were in pure ecstasy when they scored the winning goal.","进了制胜球，球迷们简直欣喜若狂。",22,29],["日常夸张","She was in ecstasy over getting accepted to her dream school.","被梦校录取后她高兴坏了。",11,18]],"ea":128.295,"em":132.04,"eb":136.066,"fz":270.229},{"i":"s4_022","l":"22","w":"version","st":true,"r":"词根 vert / vers","p":"/ˈvɜrʒən/","c":"the latest version（最新版本）","x":"versions n. 复数 · versatile adj. 多才多艺的（同根）","h":"","a":273.827,"b":284.989,"d":11.162,"src":"","m":"n. 版本；说法；改编本","sa":36.01,"sb":37.436,"ex":[["n. 版本","Please update the app to the latest version.","请把应用更新到最新版本。",36,43],["n. 说法","Everyone has a different version of what happened.","对发生了什么，每个人的说法都不一样。",25,32]],"ea":136.066,"em":138.714,"eb":141.939,"fz":281.337},{"i":"s4_023","l":"23","w":"diversity","st":true,"r":"词根 vert / vers","p":"/daɪˈvɜrsəti/","c":"cultural diversity（文化多样性）","x":"diverse adj. 多样的 · diversify v. 使多样化","h":"","a":284.989,"b":296.596,"d":11.607,"src":"","m":"n. 多样性；差异","sa":37.436,"sb":39.082,"ex":[["职场/文化","Our team has great cultural diversity.","我们团队的文化非常多元。",28,37],["自然/饮食","I love the diversity of street food in this neighborhood.","我喜欢这附近街边小吃的丰富多样。",11,20]],"ea":141.939,"em":144.664,"eb":147.944,"fz":292.545},{"i":"s4_024","l":"24","w":"subvert","st":true,"r":"词根 vert / vers","p":"/səbˈvɜrt/","c":"subvert the government（颠覆政府）","x":"subversion n. 颠覆 · subversive adj. 颠覆性的","h":"","a":296.596,"b":308.216,"d":11.62,"src":"","m":"v. 颠覆；推翻；破坏","sa":39.082,"sb":40.588,"ex":[["规则/秩序","He tried to subvert the rules just to win.","他为了赢居然想破坏规则。",12,19],["创意/电影","That movie really subverts the usual superhero formula.","那部电影彻底颠覆了常规的超级英雄套路。",18,26]],"ea":147.944,"em":150.657,"eb":154.773,"fz":304.337},{"i":"s4_025","l":"25","w":"perverse","st":true,"r":"词根 vert / vers","p":"/pərˈvɜrs/","c":"perverse pleasure（反常的快感）","x":"pervert v. 使堕落 · perversion n. 曲解；堕落","h":"","a":308.216,"b":320.738,"d":12.523,"src":"","m":"adj. 任性的；故意作对的；反常的","sa":40.588,"sb":42.155,"ex":[["反常快感","He seems to take a perverse pleasure in making people wait.","他好像特别喜欢故意让人等，真怪。",19,27],["拧巴/作对","Why are you being so perverse about a simple choice?","这么简单的选择你干嘛非要拧着来？",21,29]],"ea":154.773,"em":158.198,"eb":161.336,"fz":316.916},{"i":"s4_026","l":"26","w":"irreversible","st":true,"r":"词根 vert / vers","p":"/ˌɪrɪˈvɜrsəbəl/","c":"irreversible damage（不可逆转的损害）","x":"reverse v. 颠倒 · reversible adj. 可逆的 · irreversibly adv. 不可逆地","h":"","a":320.738,"b":333.905,"d":13.167,"src":"","m":"adj. 不可逆转的；不可撤销的","sa":42.155,"sb":43.999,"ex":[["adj. 不可逆的","Smoking can cause irreversible damage to your lungs.","吸烟会对肺造成不可逆的损伤。",18,30],["adj. 不可撤销的","Think carefully; this decision is irreversible.","想清楚，这个决定是不能撤回的。",34,46]],"ea":161.336,"em":164.704,"eb":168.464,"fz":329.454},{"i":"s4_027","l":"27","w":"controversy","st":true,"r":"词根 vert / vers","p":"/ˈkɑntrəˌvɜrsi/","c":"cause controversy（引起争议）","x":"controversial adj. 有争议的 · controversially adv. 有争议地","h":"","a":333.905,"b":345.855,"d":11.95,"src":"","m":"n. 争论；争议","sa":43.999,"sb":45.941,"ex":[["新闻/热搜","The new ad caused a huge controversy online.","那条新广告在网上引发了巨大争议。",25,36],["日常讨论","Let's avoid politics—I don't want any controversy at dinner.","别聊政治了，吃个饭我不想吵起来。",38,49]],"ea":168.464,"em":171.951,"eb":176.052,"fz":341.964},{"i":"s4_028","l":"28","w":"extrovert","st":true,"r":"词根 vert / vers","p":"/ˈɛkstrəˌvɜrt/","c":"a natural extrovert（天生外向的人）","x":"extroverted adj. 外向的 · introvert n. 内向的人","h":"","a":345.855,"b":360.347,"d":14.492,"src":"","m":"n. 性格外向的人；adj. 外向的","sa":45.941,"sb":47.576,"ex":[["性格","My sister is a total extrovert; she talks to everyone.","我姐是个彻头彻尾的社牛，见谁都能聊。",21,30],["聚会","As an extrovert, he gets his energy from being around people.","作为外向的人，他一跟人待在一起就来劲。",6,15]],"ea":176.052,"em":179.76,"eb":184.379,"fz":356.077},{"i":"s4_029","l":"29","w":"proceed","st":true,"r":"词根 ced / ceed / cess","p":"/prəˈsid/","c":"proceed with the plan（继续执行计划）","x":"procedure n. 程序 · process n. 过程 · proceeds n. 收益","h":"","a":360.347,"b":372.923,"d":12.576,"src":"","m":"v. 继续进行；开展；前往","sa":47.576,"sb":49.159,"ex":[["v. 前往；继续","Please proceed to gate 12 for boarding.","请前往 12 号登机口登机。",7,14],["v. 继续进行","Shall we proceed with the plan?","我们按计划继续进行吗？",9,16]],"ea":184.379,"em":186.868,"eb":189.091,"fz":368.633},{"i":"s4_030","l":"30","w":"recede","st":true,"r":"词根 ced / ceed / cess","p":"/rɪˈsid/","c":"the flood waters recede（洪水退去）","x":"recession n. 衰退 · receding adj. 后退的","h":"","a":372.923,"b":385.83,"d":12.907,"src":"","m":"v. 后退；减弱；（头发）脱落","sa":49.159,"sb":50.758,"ex":[["自然现象","We waited for the flood waters to recede before driving home.","我们等洪水退了才开车回家。",34,40],["外貌/头发","He joked that his hairline started to recede at thirty.","他开玩笑说自己三十岁发际线就开始后移了。",38,44]],"ea":189.091,"em":192.872,"eb":196.553,"fz":381.534},{"i":"s4_031","l":"31","w":"recession","st":true,"r":"词根 ced / ceed / cess","p":"/rɪˈsɛʃən/","c":"economic recession（经济衰退）","x":"recede v. 后退 · recessive adj. 隐性的","h":"","a":385.83,"b":397.951,"d":12.12,"src":"","m":"n. （经济）衰退；后退","sa":50.758,"sb":52.503,"ex":[["经济新闻","People are spending less because they're worried about a recession.","大家担心经济衰退，花钱都更省了。",57,66],["工作影响","My dad lost his job during the last recession.","上次经济衰退时我爸失业了。",36,45]],"ea":196.553,"em":199.903,"eb":203.43,"fz":393.95},{"i":"s4_032","l":"32","w":"access","st":true,"r":"词根 ced / ceed / cess","p":"/ˈækˌsɛs/","c":"have access to（有机会使用；可以进入）","x":"accessible adj. 可进入的 · accessibility n. 可达性","h":"","a":397.951,"b":415.235,"d":17.285,"src":"","m":"n. 通道；进入（使用）的机会或权利；v. 进入；访问；使用","sa":52.503,"sb":54.073,"ex":[["n. 使用权；进入","Do guests have access to the gym?","客人可以使用健身房吗？",15,21],["v. 访问（数据）","I can't access my email from this computer.","我用这台电脑登不上邮箱。",8,14]],"ea":203.43,"em":205.64,"eb":208.711,"fz":410.447},{"i":"s4_033","l":"33","w":"excess","st":true,"r":"词根 ced / ceed / cess","p":"/ɪkˈsɛs/","c":"in excess of（超过）","x":"exceed v. 超过 · excessive adj. 过度的 · excessively adv. 过度地","h":"","a":415.235,"b":429.524,"d":14.289,"src":"","m":"n. 过量；过度；adj. 过量的；额外的","sa":54.073,"sb":55.671,"ex":[["adj. 过量的；超额的","I had to pay for excess baggage.","我得付行李超重费。",17,23],["n. 过量","Drinking coffee is fine, just not to excess.","喝咖啡没问题，只是别过量。",37,43]],"ea":208.711,"em":211.062,"eb":214.627,"fz":426.211},{"i":"s4_034","l":"34","w":"antecedent","st":true,"r":"词根 ced / ceed / cess","p":"/ˌæntəˈsidənt/","c":"historical antecedents（历史先例）","x":"antecede v. 先于 · antecedence n. 在先","h":"","a":429.524,"b":447.052,"d":17.528,"src":"","m":"n. 先例；前事；祖先；（语法）先行词；adj. 先前的","sa":55.671,"sb":57.568,"ex":[["历史/背景","That law has antecedents going back a hundred years.","那条法律的历史先例可以追溯到一百年前。",13,24],["语法/写作","Make sure every pronoun has a clear antecedent.","确保每个代词都有明确的先行词。",36,46]],"ea":214.627,"em":217.835,"eb":221.484,"fz":442.755},{"i":"s4_035","l":"35","w":"incessant","st":true,"r":"词根 ced / ceed / cess","p":"/ɪnˈsɛsənt/","c":"incessant rain（连绵不断的雨）","x":"incessantly adv. 不停地 · cease v. 停止","h":"","a":447.052,"b":458.928,"d":11.875,"src":"","m":"adj. 不断的；不停的","sa":57.568,"sb":59.416,"ex":[["天气抱怨","The incessant rain ruined our weekend camping trip.","下个不停的雨把我们周末露营毁了。",4,13],["噪音","I couldn't sleep because of the incessant barking next door.","隔壁狗一直叫个不停，我根本睡不着。",32,41]],"ea":221.484,"em":224.959,"eb":228.606,"fz":454.873},{"i":"s4_036","l":"36","w":"infer","st":true,"r":"词根 fer","p":"/ɪnˈfɜr/","c":"infer from the data（从数据推断）","x":"inference n. 推论 · inferential adj. 推理的","h":"","a":458.928,"b":470.693,"d":11.765,"src":"","m":"v. 推断；推知；暗示","sa":59.416,"sb":60.956,"ex":[["聊天揣测","From her tone, I could infer that she wasn't happy.","从她语气里我能听出来她不高兴。",23,28],["数据/阅读","What can we infer from these survey results?","从这些调查结果里我们能推断出什么？",12,17]],"ea":228.606,"em":232.039,"eb":234.779,"fz":466.602},{"i":"s4_037","l":"37","w":"preferable","st":true,"r":"词根 fer","p":"/ˈprɛfərəbəl/","c":"be preferable to（比…更好）","x":"prefer v. 更喜欢 · preference n. 偏爱 · preferably adv. 最好","h":"","a":470.693,"b":482.081,"d":11.388,"src":"","m":"adj. 更可取的；更好的","sa":60.956,"sb":62.572,"ex":[["日常选择","Taking the train is definitely preferable to sitting in traffic.","坐火车肯定比堵在路上强多了。",31,41],["建议","A quiet hotel would be preferable for the kids.","带孩子的话，住安静点的酒店更好。",23,33]],"ea":234.779,"em":238.665,"eb":241.968,"fz":478.189},{"i":"s4_038","l":"38","w":"deference","st":true,"r":"词根 fer","p":"/ˈdɛfərəns/","c":"in deference to（出于对…的尊重）","x":"defer v. 听从；推迟 · deferential adj. 恭敬的","h":"","a":482.081,"b":493.565,"d":11.484,"src":"","m":"n. 尊重；顺从","sa":62.572,"sb":64.185,"ex":[["尊重长辈","He turned off the music in deference to his sleeping parents.","出于对熟睡父母的尊重，他把音乐关了。",27,36],["职场礼貌","Out of deference to the boss, nobody interrupted.","出于对老板的尊重，没人打断他。",7,16]],"ea":241.968,"em":245.6,"eb":249.215,"fz":489.303},{"i":"s4_039","l":"39","w":"fertile","st":true,"r":"词根 fer","p":"/ˈfɜrtəl/","c":"fertile soil（肥沃的土壤）","x":"fertility n. 肥沃；生育能力 · infertile adj. 贫瘠的","h":"","a":493.565,"b":505.88,"d":12.315,"src":"","m":"adj. 肥沃的；能生育的；（想象力）丰富的","sa":64.185,"sb":65.53,"ex":[["adj. 肥沃的","The soil here is very fertile, so vegetables grow fast.","这里土壤很肥沃，所以蔬菜长得快。",22,29],["adj. 丰富的（想象力等）","Kids have such fertile imaginations.","孩子们的想象力真丰富。",15,22]],"ea":249.215,"em":253.153,"eb":256.077,"fz":502.213},{"i":"s4_040","l":"40","w":"fertilize","st":true,"r":"词根 fer","p":"/ˈfɜrtəˌlaɪz/","c":"fertilize the soil（给土壤施肥）","x":"fertilizer n. 化肥 · fertilization n. 施肥；受精","h":"","a":505.88,"b":517.65,"d":11.77,"src":"","m":"v. 施肥；使受精","sa":65.53,"sb":67.198,"ex":[["园艺","Don't forget to fertilize the tomatoes once a month.","别忘了每月给西红柿施一次肥。",16,25],["自然/生物","Bees help fertilize flowers as they collect nectar.","蜜蜂采蜜时会帮花朵授粉。",10,19]],"ea":256.077,"em":259.221,"eb":262.87,"fz":513.657},{"i":"s4_041","l":"41","w":"proliferate","st":true,"r":"词根 fer","p":"/prəˈlɪfəˌreɪt/","c":"weapons proliferate（武器扩散）","x":"proliferation n. 激增；扩散 · prolific adj. 多产的","h":"","a":517.65,"b":529.914,"d":12.264,"src":"","m":"v. 激增；迅速繁殖；扩散","sa":67.198,"sb":68.792,"ex":[["生活现象","Coffee shops seem to proliferate on every corner these days.","现在咖啡馆好像满大街都在疯长。",21,32],["网络/新闻","Fake news can proliferate online in just minutes.","假新闻几分钟就能在网上到处扩散。",14,25]],"ea":262.87,"em":266.54,"eb":270.237,"fz":526.048},{"i":"s4_042","l":"42","w":"indifferent","st":true,"r":"词根 fer","p":"/ɪnˈdɪfrənt/","c":"be indifferent to（对…漠不关心）","x":"indifference n. 冷漠 · differ v. 不同","h":"","a":529.914,"b":542.521,"d":12.607,"src":"","m":"adj. 冷漠的；不感兴趣的；一般的","sa":68.792,"sb":70.478,"ex":[["态度冷漠","He seemed totally indifferent to whether we stayed or left.","我们留不留，他好像完全无所谓。",18,29],["评价一般","The food was pretty indifferent, nothing special.","菜很一般，没什么特别的。",20,31]],"ea":270.237,"em":273.615,"eb":277.096,"fz":538.526},{"i":"s4_043","l":"43","w":"form","st":true,"r":"词根 form","p":"/fɔrm/","c":"fill in a form（填表）","x":"formal adj. 正式的 · formation n. 形成 · format n. 格式","h":"","a":542.521,"b":556.419,"d":13.899,"src":"","m":"n. 形式；形状；表格；v. 形成；组成","sa":70.478,"sb":71.872,"ex":[["填表","Please fill in this form and sign at the bottom.","请填一下这张表，在最下面签字。",20,24],["形成","Dark clouds began to form right before the storm.","暴风雨前乌云开始聚集了。",21,25]],"ea":277.096,"em":279.893,"eb":283.51,"fz":553.127},{"i":"s4_044","l":"44","w":"reform","st":true,"r":"词根 form","p":"/rɪˈfɔrm/","c":"economic reform（经济改革）","x":"reformer n. 改革者 · reformation n. 改革","h":"","a":556.419,"b":570.731,"d":14.312,"src":"","m":"v. 改革；改造；n. 改革；改良","sa":71.872,"sb":73.557,"ex":[["n. 改革","The government promised tax reform.","政府承诺进行税制改革。",28,34],["v. 改过自新","He used to steal, but he's completely reformed now.","他以前偷东西，但现在已经彻底改过自新了。",38,46]],"ea":283.51,"em":285.85,"eb":289.801,"fz":566.851},{"i":"s4_045","l":"45","w":"formulate","st":true,"r":"词根 form","p":"/ˈfɔrmjəˌleɪt/","c":"formulate a policy（制定政策）","x":"formula n. 公式 · formulation n. 制定；表述","h":"","a":570.731,"b":583.163,"d":12.432,"src":"","m":"v. 制定；规划；（准确地）表述","sa":73.557,"sb":75.068,"ex":[["工作计划","We need to formulate a clear plan before the meeting.","开会前我们得制定个清晰的计划。",11,20],["措辞","Give me a second to formulate my answer.","给我一秒钟组织一下回答。",20,29]],"ea":289.801,"em":292.9,"eb":295.781,"fz":579.199},{"i":"s4_046","l":"46","w":"formulary","st":true,"r":"词根 form","p":"/ˈfɔrmjəˌlɛri/","c":"a hospital formulary（医院处方集）","x":"formula n. 公式；配方","h":"","a":583.163,"b":599.255,"d":16.092,"src":"","m":"n. 处方集；公式集；adj. 公式的；规定的","sa":75.068,"sb":76.792,"ex":[["医院/用药","That new drug isn't on the hospital formulary yet.","那种新药还没进医院的处方集。",36,45],["规定/公式","They followed a strict formulary for mixing the medicine.","他们严格按配方手册来配药。",23,32]],"ea":295.781,"em":299.046,"eb":302.93,"fz":594.839},{"i":"s4_047","l":"47","w":"conform","st":true,"r":"词根 form","p":"/kənˈfɔrm/","c":"conform to the rules（遵守规则）","x":"conformity n. 一致；遵从 · conformist n. 墨守成规者","h":"","a":599.255,"b":611.277,"d":12.022,"src":"","m":"v. 遵守；符合；顺从","sa":76.792,"sb":78.483,"ex":[["v. 遵守；顺从","Students have to conform to the school rules.","学生必须遵守校规。",17,24],["v. 随大流","She never tries to conform; she just does her own thing.","她从不随大流，只做自己的事。",19,26]],"ea":302.93,"em":305.851,"eb":309.933,"fz":607.224},{"i":"s4_048","l":"48","w":"inform","st":true,"r":"词根 form","p":"/ɪnˈfɔrm/","c":"inform sb of sth（通知某人某事）","x":"information n. 信息 · informative adj. 提供信息的 · informant n. 提供消息者","h":"","a":611.277,"b":623.998,"d":12.721,"src":"","m":"v. 通知；告知；影响","sa":78.483,"sb":80.136,"ex":[["v. 通知；告知","Please inform us if you can't come.","如果你来不了，请通知我们。",7,13],["v. 告发（inform on）","He informed on his own boss to the police.","他向警方告发了自己的老板。",3,11]],"ea":309.933,"em":312.151,"eb":315.214,"fz":619.077},{"i":"s4_049","l":"49","w":"information","st":true,"r":"词根 form","p":"/ˌɪnfərˈmeɪʃən/","c":"a piece of information（一条信息）","x":"inform v. 通知 · informational adj. 信息的","h":"","a":623.998,"b":635.635,"d":11.637,"src":"","m":"n. 信息；资料","sa":80.136,"sb":81.949,"ex":[["日常询问","Thanks for the information—that really helps.","谢谢提供的信息，帮大忙了。",15,26],["查资料","I need a bit more information before I decide.","做决定前我还想再多了解点情况。",18,29]],"ea":315.214,"em":318.211,"eb":321.327,"fz":631.701},{"i":"s4_050","l":"50","w":"genetic","st":true,"r":"词根 gen / gent","p":"/dʒəˈnɛtɪk/","c":"genetic engineering（基因工程）","x":"gene n. 基因 · genetics n. 遗传学 · genetically adv. 基因上","h":"","a":635.635,"b":646.806,"d":11.171,"src":"","m":"adj. 遗传的；基因的","sa":81.949,"sb":83.492,"ex":[["家族/健康","Doctors said his heart condition is partly genetic.","医生说他的心脏问题有一部分是遗传的。",43,50],["科技新闻","Genetic testing is much cheaper now than ten years ago.","现在的基因检测比十年前便宜多了。",0,7]],"ea":321.327,"em":324.689,"eb":328.606,"fz":642.818},{"i":"s4_051","l":"51","w":"generous","st":true,"r":"词根 gen / gent","p":"/ˈdʒɛnərəs/","c":"be generous with（在…上很大方）","x":"generosity n. 慷慨 · generously adv. 慷慨地","h":"","a":646.806,"b":659.355,"d":12.549,"src":"","m":"adj. 慷慨的；大方的；丰富的","sa":83.492,"sb":85.146,"ex":[["大方/请客","It was so generous of you to pay for dinner.","你请客吃晚饭真是太慷慨了。",10,18],["分量足","This café gives really generous portions of pasta.","这家咖啡馆的意面给的分量特别足。",23,31]],"ea":328.606,"em":331.214,"eb":335.027,"fz":655.162},{"i":"s4_052","l":"52","w":"indigenous","st":true,"r":"词根 gen / gent","p":"/ɪnˈdɪdʒənəs/","c":"indigenous people（原住民）","x":"indigenously adv. 本土地 · indigene n. 本地人","h":"","a":659.355,"b":672.653,"d":13.298,"src":"","m":"adj. 本土的；土生土长的；原住民的","sa":85.146,"sb":86.988,"ex":[["文化/旅行","We visited a museum about indigenous art and history.","我们参观了一座关于原住民艺术和历史的博物馆。",26,36],["植物","These pine trees are indigenous to this mountain area.","这些松树是这片山区的本土植物。",21,31]],"ea":335.027,"em":338.596,"eb":342.326,"fz":668.889},{"i":"s4_053","l":"53","w":"heterogeneous","st":true,"r":"词根 gen / gent","p":"/ˌhɛtərəˈdʒiniəs/","c":"a heterogeneous group（成分各异的群体）","x":"heterogeneity n. 异质性 · homogeneous adj. 同质的","h":"","a":672.653,"b":687.298,"d":14.645,"src":"","m":"adj. 由不同成分组成的；多种多样的","sa":86.988,"sb":89.113,"ex":[["群体构成","Our evening class is a heterogeneous mix of all ages.","我们晚间班里各个年龄段的人都有。",23,36],["饮食/风格","The city has a heterogeneous population from all over the world.","这座城市的人口来自世界各地，非常多元。",15,28]],"ea":342.326,"em":346.114,"eb":350.808,"fz":682.626},{"i":"s4_054","l":"54","w":"gentle","st":true,"r":"词根 gen / gent","p":"/ˈdʒɛntəl/","c":"a gentle breeze（和风）","x":"gently adv. 轻轻地 · gentleness n. 温和 · gentleman n. 绅士","h":"","a":687.298,"b":701.673,"d":14.376,"src":"","m":"adj. 温和的；温柔的；轻柔的；v.使温顺","sa":89.113,"sb":90.635,"ex":[["性格/动作","Be gentle with the baby—he just fell asleep.","轻点抱宝宝，他刚睡着。",3,9],["天气","A gentle breeze kept us cool on the beach.","一阵微风吹得我们在海滩上很凉快。",2,8]],"ea":350.808,"em":353.983,"eb":357.23,"fz":698.164},{"i":"s4_055","l":"55","w":"gentility","st":true,"r":"词根 gen / gent","p":"/dʒɛnˈtɪləti/","c":"an air of gentility（一副文雅的样子）","x":"genteel adj. 有教养的；假斯文的","h":"","a":701.673,"b":714.903,"d":13.23,"src":"","m":"n. 文雅；有教养；上流身份","sa":90.635,"sb":92.358,"ex":[["气质","The old hotel still has an air of quiet gentility.","那家老酒店至今还带着一种安静的优雅气质。",40,49],["举止","She spoke with the gentility of another era.","她说话带着旧时代那种文雅劲儿。",19,28]],"ea":357.23,"em":360.655,"eb":363.738,"fz":710.448},{"i":"s4_056","l":"56","w":"ingenuity","st":true,"r":"词根 gen / gent","p":"/ˌɪndʒəˈnuəti/","c":"human ingenuity（人类的聪明才智）","x":"ingenious adj. 巧妙的 · ingeniously adv. 巧妙地","h":"","a":714.903,"b":727.842,"d":12.939,"src":"","m":"n. 足智多谋；独创性；巧妙","sa":92.358,"sb":94.093,"ex":[["巧思","I'm amazed by the ingenuity of whoever designed this gadget.","设计这个小工具的人太有巧思了，我服了。",18,27],["解决问题","With a little ingenuity, we fixed the tent using duct tape.","动了点脑筋，我们用胶带把帐篷修好了。",14,23]],"ea":363.738,"em":367.339,"eb":371.404,"fz":723.571},{"i":"s4_057","l":"57","w":"verdict","st":true,"r":"词根 dic / dict","p":"/ˈvɜrdɪkt/","c":"reach a verdict（作出裁决）","x":"verdicts n. 复数 · verify v. 核实（同含 ver）","h":"","a":727.842,"b":740.355,"d":12.513,"src":"","m":"n. （陪审团的）裁决；判决；意见","sa":94.093,"sb":95.611,"ex":[["n. 判决","The jury reached a verdict of not guilty.","陪审团作出了无罪判决。",19,26],["n. 意见；结论","So what's your verdict on the new restaurant?","那你觉得那家新餐厅怎么样？",15,22]],"ea":371.404,"em":374.178,"eb":377.049,"fz":736.624},{"i":"s4_058","l":"58","w":"diction","st":true,"r":"词根 dic / dict","p":"/ˈdɪkʃən/","c":"poetic diction（诗歌的措辞）","x":"dictionary n. 词典 · dictate v. 口述；命令","h":"","a":740.355,"b":752.539,"d":12.184,"src":"","m":"n. 措辞；用词；发音（吐字）","sa":95.611,"sb":97.041,"ex":[["发音吐字","The drama teacher praised her clear diction on stage.","戏剧老师夸她在台上吐字很清晰。",36,43],["写作措辞","His diction in the essay was a bit too formal.","他那篇文章的用词有点太正式了。",4,11]],"ea":377.049,"em":380.452,"eb":383.749,"fz":748.581},{"i":"s4_059","l":"59","w":"dedicate","st":true,"r":"词根 dic / dict","p":"/ˈdɛdɪˌkeɪt/","c":"dedicate oneself to（致力于；献身于）","x":"dedication n. 奉献 · dedicated adj. 专注的","h":"","a":752.539,"b":765.795,"d":13.256,"src":"","m":"v. 奉献；献身；题献（书等）","sa":97.041,"sb":98.563,"ex":[["v. 奉献；致力于","She dedicated her life to helping children.","她把一生都献给了帮助孩子的事业。",4,13],["v. 献给（作品）","He dedicated the song to his mother.","他把这首歌献给了他的母亲。",3,12]],"ea":383.749,"em":386.461,"eb":389.121,"fz":760.902},{"i":"s4_060","l":"60","w":"indicate","st":true,"r":"词根 dic / dict","p":"/ˈɪndɪˌkeɪt/","c":"research indicates that（研究表明）","x":"indication n. 迹象 · indicator n. 指标","h":"","a":765.795,"b":777.399,"d":11.605,"src":"","m":"v. 表明；指出；示意","sa":98.563,"sb":100.078,"ex":[["v. 表明","The survey indicates that most people prefer working from home.","调查表明大多数人更喜欢在家办公。",11,20],["v. 打转向灯","Always indicate before you change lanes.","变道前一定要打转向灯。",7,15]],"ea":389.121,"em":393.162,"eb":396.156,"fz":773.37},{"i":"s4_061","l":"61","w":"predicament","st":true,"r":"词根 dic / dict","p":"/prɪˈdɪkəmənt/","c":"in a predicament（处境困难）","x":"predicate v. 断言；n. 谓语","h":"","a":777.399,"b":788.327,"d":10.927,"src":"","m":"n. 困境；窘境","sa":100.078,"sb":101.732,"ex":[["日常窘境","I'm in a bit of a predicament—I locked my keys inside the car.","我有点抓瞎，把车钥匙锁车里了。",18,29],["两难","That sudden flight cancellation put us in a real predicament.","航班突然取消把我们搞得进退两难。",49,60]],"ea":396.156,"em":400.006,"eb":404.126,"fz":784.698},{"i":"s4_062","l":"62","w":"condition","st":true,"r":"词根 dic / dict","p":"/kənˈdɪʃən/","c":"on condition that（条件是）","x":"conditional adj. 有条件的 · air- conditioner n. 空调","h":"","a":788.327,"b":803.952,"d":15.625,"src":"","m":"n. 状况；条件；（复数）环境；v.使适应；决定","sa":101.732,"sb":103.344,"ex":[["条件","I'll lend you my bike on condition that you bring it back tonight.","我可以借你自行车，条件是今晚必须还。",25,34],["状态","This used camera is still in mint condition.","这台二手相机成色还跟新的一样。",34,43]],"ea":404.126,"em":407.49,"eb":410.54,"fz":800.396},{"i":"s4_063","l":"63","w":"archaeology","st":true,"r":"词根 log / logy","p":"/ˌɑrkiˈɑlədʒi/","c":"marine archaeology（海洋考古学）","x":"archaeologist n. 考古学家 · archaeological adj. 考古学的","h":"","a":803.952,"b":815.679,"d":11.727,"src":"","m":"n. 考古学","sa":103.344,"sb":105.212,"ex":[["学习/兴趣","My niece wants to study archaeology and dig up ruins.","我侄女想学考古，去挖古迹。",24,35],["纪录片","We watched a cool show about marine archaeology last night.","昨晚我们看了个关于水下考古的节目，挺有意思。",36,47]],"ea":410.54,"em":414.025,"eb":417.788,"fz":811.473},{"i":"s4_064","l":"64","w":"zoology","st":true,"r":"词根 log / logy","p":"/zoʊˈɑlədʒi/","c":"study zoology（学习动物学）","x":"zoologist n. 动物学家 · zoological adj. 动物学的","h":"","a":815.679,"b":827.003,"d":11.324,"src":"","m":"n. 动物学","sa":105.212,"sb":106.989,"ex":[["专业","He majored in zoology because he's loved animals since childhood.","他从小就喜欢动物，所以大学选了动物学。",14,21],["日常科普","A basic knowledge of zoology helps if you work at a zoo.","在动物园工作，懂点基础动物学很有用。",21,28]],"ea":417.788,"em":421.789,"eb":425.677,"fz":822.942},{"i":"s4_065","l":"65","w":"anthropology","st":true,"r":"词根 log / logy","p":"/ˌænθrəˈpɑlədʒi/","c":"cultural anthropology（文化人类学）","x":"anthropologist n. 人类学家","h":"","a":827.003,"b":839.155,"d":12.152,"src":"","m":"n. 人类学","sa":106.989,"sb":108.965,"ex":[["大学课程","I took an anthropology class in college and loved it.","我大学选过一门人类学课，特别喜欢。",10,22],["文化观察","Watching how people queue here feels like everyday anthropology.","观察这儿的人怎么排队，简直像在搞日常人类学。",51,63]],"ea":425.677,"em":429.067,"eb":433.444,"fz":834.802},{"i":"s4_066","l":"66","w":"analogy","st":true,"r":"词根 log / logy","p":"/əˈnælədʒi/","c":"draw an analogy between（在…之间作类比）","x":"analogous adj. 类似的 · analogue n. 类似物","h":"","a":839.155,"b":851.674,"d":12.519,"src":"","m":"n. 类比；相似","sa":108.965,"sb":110.654,"ex":[["打比方","Let me use a simple analogy to explain how Wi-Fi works.","我打个简单的比方来解释Wi-Fi怎么工作。",20,27],["对比","There's an obvious analogy between running a team and coaching sports.","带团队和当体育教练之间有很明显的共通点。",19,26]],"ea":433.444,"em":437.191,"eb":441.937,"fz":846.575},{"i":"s4_067","l":"67","w":"analogue","st":true,"r":"词根 log / logy","p":"/ˈænəˌlɔg/","c":"an analogue of（…的类似物）","x":"analog adj. 模拟的 · analogy n. 类比","h":"","a":851.674,"b":866.806,"d":15.132,"src":"","m":"n. 类似物；对应物；adj. 模拟的（非数字的）","sa":110.654,"sb":112.153,"ex":[["电子设备","He still prefers an analogue watch over a smartwatch.","比起智能手表，他还是更喜欢机械指针表。",20,28],["类似物","There's no exact analogue for this snack in the US.","这种零食在美国没有完全对应的东西。",17,25]],"ea":441.937,"em":445.257,"eb":448.727,"fz":862.841},{"i":"s4_068","l":"68","w":"anthology","st":true,"r":"词根 log / logy","p":"/ænˈθɑlədʒi/","c":"a poetry anthology（诗歌选集）","x":"anthologies n. 复数 · anthologize v. 编入选集","h":"","a":866.806,"b":878.893,"d":12.087,"src":"","m":"n. 选集；文集","sa":112.153,"sb":113.915,"ex":[["阅读","She gave me a lovely anthology of short stories for my birthday.","我生日时她送了我一本很棒的短篇小说选集。",21,30],["音乐/诗歌","This poetry anthology is great for reading before bed.","这本诗选很适合睡前翻一翻。",12,21]],"ea":448.727,"em":452.832,"eb":457.07,"fz":874.498},{"i":"s4_069","l":"69","w":"invaluable","st":true,"r":"词根 val / vail","p":"/ɪnˈvæljəbəl/","c":"invaluable experience（宝贵的经验）","x":"value n. 价值 · valuable adj. 值钱的","h":"","a":878.893,"b":891.364,"d":12.471,"src":"","m":"adj. 无价的；极宝贵的","sa":113.915,"sb":115.716,"ex":[["感谢帮助","Your advice during my job search was invaluable.","我找工作时你给的建议真是太宝贵了。",37,47],["经验","Living abroad for a year gave me invaluable experience.","在国外住了一年给了我极其宝贵的经验。",33,43]],"ea":457.07,"em":460.25,"eb":464.221,"fz":887.014},{"i":"s4_070","l":"70","w":"evaluate","st":true,"r":"词根 val / vail","p":"/ɪˈvæljuˌeɪt/","c":"evaluate the results（评估结果）","x":"evaluation n. 评估 · evaluative adj. 评价性的","h":"","a":891.364,"b":903.666,"d":12.302,"src":"","m":"v. 评价；评估；估值","sa":115.716,"sb":117.366,"ex":[["工作评估","We'll evaluate the new app after a month of testing.","测试一个月后我们再评估这款新应用。",6,14],["自我检查","Take a step back and evaluate your options carefully.","退一步，好好评估一下你的几个选择。",21,29]],"ea":464.221,"em":467.416,"eb":471.086,"fz":899.588},{"i":"s4_071","l":"71","w":"available","st":true,"r":"词根 val / vail","p":"/əˈveɪləbəl/","c":"available to the public（向公众开放）","x":"availability n. 可得性 · avail v./n. 有用","h":"","a":903.666,"b":916.658,"d":12.992,"src":"","m":"adj. 可获得的；可用的；有空的","sa":117.366,"sb":119.083,"ex":[["有空吗","Are you available for a quick call this afternoon?","你今天下午有空打个简短的电话吗？",8,17],["有货吗","Sorry, that size is no longer available online.","抱歉，那个尺码网上已经没货了。",30,39]],"ea":471.086,"em":473.806,"eb":477.557,"fz":912.375},{"i":"s4_072","l":"72","w":"ambivalent","st":true,"r":"词根 val / vail","p":"/æmˈbɪvələnt/","c":"feel ambivalent about（对…感到矛盾）","x":"ambivalence n. 矛盾心理","h":"","a":916.658,"b":930.465,"d":13.808,"src":"","m":"adj. （态度、情感）矛盾的；举棋不定的","sa":119.083,"sb":120.82,"ex":[["纠结/矛盾","I feel ambivalent about moving to a bigger city.","对于搬到大城市，我心里挺矛盾的。",7,17],["评价复杂","People are pretty ambivalent about the new office policy.","大家对公司新政策的态度都挺纠结的。",18,28]],"ea":477.557,"em":480.645,"eb":484.273,"fz":925.99},{"i":"s4_073","l":"73","w":"valorous","st":true,"r":"词根 val / vail","p":"/ˈvælərəs/","c":"a valorous knight（英勇的骑士）","x":"valour n. 英勇 · valiant adj. 勇敢的","h":"","a":930.465,"b":942.241,"d":11.775,"src":"","m":"adj. 勇敢的；英勇的","sa":120.82,"sb":122.54,"ex":[["故事/电影","The movie tells the story of a valorous firefighter.","那部电影讲的是一位英勇消防员的故事。",31,39],["赞扬","It was a valorous effort, even though they lost the game.","虽然输了比赛，但他们拼得很英勇。",9,17]],"ea":484.273,"em":487.593,"eb":491.338,"fz":938.287},{"i":"s4_074","l":"74","w":"convalesce","st":true,"r":"词根 val / vail","p":"/ˌkɑnvəˈlɛs/","c":"convalesce at home（在家休养）","x":"convalescence n. 恢复期 · convalescent adj. 康复中的","h":"","a":942.241,"b":954.387,"d":12.146,"src":"","m":"v. （病后）康复；渐愈","sa":122.54,"sb":124.28,"ex":[["病后休养","After surgery, she went to her parents' house to convalesce.","手术后她回父母家休养了。",49,59],["恢复","He needs at least two weeks to convalesce properly.","他至少需要两周才能好好养过来。",31,41]],"ea":491.338,"em":495.038,"eb":498.507,"fz":950.543},{"i":"s4_075","l":"75","w":"legible","st":true,"r":"词根 leg / lig / lect","p":"/ˈlɛdʒəbəl/","c":"legible handwriting（清楚的字迹）","x":"legibility n. 易读性 · illegible adj. 难认的","h":"","a":954.387,"b":966.177,"d":11.79,"src":"","m":"adj. （字迹）清楚的；易读的","sa":124.28,"sb":125.864,"ex":[["字迹","Is my handwriting legible, or should I type it out?","我的字看得清吗，还是我打出来算了？",18,25],["招牌","The street sign was barely legible in the heavy fog.","大雾里路牌几乎看不清字。",27,34]],"ea":498.507,"em":501.535,"eb":505.1,"fz":962.203},{"i":"s4_076","l":"76","w":"negligible","st":true,"r":"词根 leg / lig / lect","p":"/ˈnɛglɪdʒəbəl/","c":"a negligible amount（微不足道的量）","x":"neglect v. 忽视 · negligence n. 疏忽 · negligent adj. 疏忽的","h":"","a":966.177,"b":978.698,"d":12.522,"src":"","m":"adj. 可忽略的；微不足道的","sa":125.864,"sb":127.685,"ex":[["微不足道","The price difference between the two flights is negligible.","这两趟航班的差价微乎其微。",48,58],["影响小","Thankfully, the storm caused only negligible damage.","幸好这场暴风雨只造成了微不足道的损失。",34,44]],"ea":505.1,"em":508.596,"eb":512.777,"fz":974.551},{"i":"s4_077","l":"77","w":"elegant","st":true,"r":"词根 leg / lig / lect","p":"/ˈɛləgənt/","c":"an elegant solution（巧妙的解决方法）","x":"elegance n. 优雅 · elegantly adv. 优雅地","h":"","a":978.698,"b":992.347,"d":13.649,"src":"","m":"adj. 优雅的；精致的；（方法）简洁巧妙的","sa":127.685,"sb":129.226,"ex":[["adj. 优雅的","She looked so elegant in that black dress.","她穿那条黑裙子显得特别优雅。",14,21],["adj. 简洁巧妙的","That's a really elegant solution to the problem.","这真是个简洁巧妙的解决办法。",16,23]],"ea":512.777,"em":515.452,"eb":518.754,"fz":987.677},{"i":"s4_078","l":"78","w":"lecture","st":true,"r":"词根 leg / lig / lect","p":"/ˈlɛktʃər/","c":"give a lecture on（做关于…的讲座）","x":"lecturer n. 讲师","h":"","a":992.347,"b":1007.403,"d":15.055,"src":"","m":"n. 讲座；讲课；训斥；v. 讲课；训斥","sa":129.226,"sb":130.644,"ex":[["n. 讲座","I'm going to a lecture on climate change tonight.","我今晚去听一个关于气候变化的讲座。",15,22],["v. 训斥；说教","Please don't lecture me about money again.","请别再跟我说教钱的事了。",13,20]],"ea":518.754,"em":521.794,"eb":524.486,"fz":1003.177},{"i":"s4_079","l":"79","w":"intelligent","st":true,"r":"词根 leg / lig / lect","p":"/ɪnˈtɛlɪdʒənt/","c":"an intelligent student（聪明的学生）","x":"intelligence n. 智力；情报 · intellect n. 智力","h":"","a":1007.403,"b":1019.725,"d":12.322,"src":"","m":"adj. 聪明的；智能的","sa":130.644,"sb":132.532,"ex":[["adj. 聪明的","She's an intelligent, hard-working student.","她是个聪明又勤奋的学生。",9,20],["adj. 智能的","This intelligent vacuum cleaner maps your whole house.","这款智能吸尘器能绘制整个房子的地图。",5,16]],"ea":524.486,"em":527.364,"eb":531.023,"fz":1015.51},{"i":"s4_080","l":"80","w":"legend","st":true,"r":"词根 leg / lig / lect","p":"/ˈlɛdʒənd/","c":"a living legend（活着的传奇）","x":"legendary adj. 传奇的","h":"","a":1019.725,"b":1032.402,"d":12.678,"src":"","m":"n. 传说；传奇人物；（地图）图例","sa":132.532,"sb":134.056,"ex":[["传奇人物","In the basketball world, he's a living legend.","在篮球界，他就是活着的传奇。",39,45],["民间传说","According to local legend, a treasure is buried under that hill.","据当地传说，那座山底下埋着宝藏。",19,25]],"ea":531.023,"em":534.102,"eb":538.88,"fz":1028.311},{"i":"s4_081","l":"81","w":"abstract","st":true,"r":"词根 tract / treat","p":"/ˈæbˌstrækt/","c":"abstract art（抽象艺术）","x":"abstraction n. 抽象 · abstractly adv. 抽象地","h":"","a":1032.402,"b":1049.124,"d":16.722,"src":"","m":"adj. 抽象的；n. 摘要；抽象画；v.提取；摘要","sa":134.056,"sb":135.703,"ex":[["adj. 抽象的","I don't really understand abstract art.","我不太懂抽象艺术。",26,34],["n. 摘要","Please send us a short abstract of your paper.","请发给我们一份论文的简短摘要。",23,31]],"ea":538.88,"em":541.421,"eb":544.49,"fz":1045.4},{"i":"s4_082","l":"82","w":"distract","st":true,"r":"词根 tract / treat","p":"/dɪˈstrækt/","c":"distract sb from（使某人从…分心）","x":"distraction n. 分心的事 · distracted adj. 心烦意乱的","h":"","a":1049.124,"b":1062.2,"d":13.076,"src":"","m":"v. 使分心；转移（注意力）","sa":135.703,"sb":137.329,"ex":[["v. 使分心","Don't distract me while I'm driving!","我开车的时候别让我分心！",6,14],["v. 转移（注意力）","I tried to distract my son with a toy so he'd stop crying.","我想用玩具转移儿子的注意力，让他别哭了。",11,19]],"ea":544.49,"em":546.628,"eb":550.594,"fz":1057.415},{"i":"s4_083","l":"83","w":"extract","st":true,"r":"词根 tract / treat","p":"/ɪkˈstrækt/","c":"extract information from（从…中提取信息）","x":"extraction n. 提取 · extractor n. 抽取器","h":"","a":1062.2,"b":1078.451,"d":16.251,"src":"","m":"v. 提取；拔出；摘录；n. 摘录；提取物","sa":137.329,"sb":138.917,"ex":[["v. 拔出","I had a tooth extracted yesterday.","我昨天拔了一颗牙。",14,23],["n. 提取物","This cream contains green tea extract.","这款面霜含有绿茶提取物。",30,37]],"ea":550.594,"em":552.994,"eb":556.107,"fz":1073.476},{"i":"s4_084","l":"84","w":"contract","st":true,"r":"词根 tract / treat","p":"/ˈkɑnˌtrækt/","c":"sign a contract（签合同）","x":"contraction n. 收缩 · contractor n. 承包商","h":"","a":1078.451,"b":1094.148,"d":15.697,"src":"","m":"n. 合同；契约；v. 收缩；签约；感染（疾病）","sa":138.917,"sb":140.541,"ex":[["n. 合同","Read the contract carefully before you sign it.","签合同之前要仔细看清楚。",9,17],["v. 收缩","Metal contracts when it gets cold.","金属遇冷会收缩。",6,15]],"ea":556.107,"em":558.99,"eb":561.651,"fz":1090.515},{"i":"s4_085","l":"85","w":"retreat","st":true,"r":"词根 tract / treat","p":"/rɪˈtrit/","c":"beat a retreat（匆匆撤退）","x":"retreats n. 静修处","h":"","a":1094.148,"b":1108.46,"d":14.312,"src":"","m":"n. 撤退；隐居处；v. 撤退；退缩","sa":140.541,"sb":142.075,"ex":[["退缩/离开","The dog barked so loudly that I beat a hasty retreat.","那狗叫得太凶，我赶紧撤了。",45,52],["休假静修","She spent the weekend at a yoga retreat in the mountains.","她周末去山里参加了个瑜伽静修营。",32,39]],"ea":561.651,"em":565.244,"eb":569.003,"fz":1104.783},{"i":"s4_086","l":"86","w":"extend","st":true,"r":"词根 tend / tens / ten","p":"/ɪkˈstɛnd/","c":"extend the deadline（延长截止日期）","x":"extension n. 延长；扩展 · extensive adj. 广泛的 · extent n. 程度","h":"","a":1108.46,"b":1121.541,"d":13.081,"src":"","m":"v. 延长；扩大；延伸；给予","sa":142.075,"sb":143.82,"ex":[["v. 延长","Can we extend the deadline by a week?","截止日期能延长一周吗？",7,13],["v. 给予（邀请、帮助）","I'd like to extend an invitation to all of you.","我想邀请在座各位。",12,18]],"ea":569.003,"em":571.41,"eb":574.593,"fz":1117.149},{"i":"s4_087","l":"87","w":"attend","st":true,"r":"词根 tend / tens / ten","p":"/əˈtɛnd/","c":"attend a meeting（出席会议）","x":"attendance n. 出席 · attention n. 注意 · attendant n. 服务员","h":"","a":1121.541,"b":1133.286,"d":11.745,"src":"","m":"v. 出席；参加；照料；注意","sa":143.82,"sb":145.377,"ex":[["v. 参加；出席","I can't attend the meeting tomorrow.","我明天参加不了会议。",8,14],["v. 处理（attend to）","Excuse me, I have to attend to a customer.","不好意思，我得去招呼一位顾客。",21,27]],"ea":574.593,"em":576.786,"eb":580.133,"fz":1129.652},{"i":"s4_088","l":"88","w":"attentive","st":true,"r":"词根 tend / tens / ten","p":"/əˈtɛntɪv/","c":"be attentive to（对…关心体贴）","x":"attention n. 注意 · attentively adv. 专心地","h":"","a":1133.286,"b":1145.616,"d":12.329,"src":"","m":"adj. 专心的；体贴的；殷勤的","sa":145.377,"sb":147.002,"ex":[["体贴","The waiter was super attentive without being annoying.","那位服务员特别周到，又不会让人觉得烦。",21,30],["专心","Try to stay attentive during the safety briefing.","讲安全须知的时候尽量专心听。",12,21]],"ea":580.133,"em":583.413,"eb":586.543,"fz":1141.449},{"i":"s4_089","l":"89","w":"tensile","st":true,"r":"词根 tend / tens / ten","p":"/ˈtɛnsəl/","c":"tensile strength（抗拉强度）","x":"tension n. 紧张；张力 · tense adj. 紧张的","h":"","a":1145.616,"b":1157.188,"d":11.572,"src":"","m":"adj. 拉力的；张力的；可拉伸的","sa":147.002,"sb":148.459,"ex":[["材料/科普","Spider silk has amazing tensile strength for its size.","按粗细来算，蜘蛛丝的抗拉强度惊人。",24,31],["工程","They ran a tensile test to see when the cable would snap.","他们做了拉伸测试，看绳索什么时候会断。",11,18]],"ea":586.543,"em":590.202,"eb":593.661,"fz":1153.543},{"i":"s4_090","l":"90","w":"tenuous","st":true,"r":"词根 tend / tens / ten","p":"/ˈtɛnjuəs/","c":"a tenuous link（牵强的联系）","x":"tenuously adv. 薄弱地 · attenuate v. 减弱","h":"","a":1157.188,"b":1172.127,"d":14.939,"src":"","m":"adj. （联系、论据）薄弱的；站不住脚的；纤细的；稀薄的","sa":148.459,"sb":150.095,"ex":[["关系/论据","His excuse for missing the deadline sounded pretty tenuous.","他错过截止日期的借口听起来很牵强。",51,58],["联系","We only have a tenuous connection through a college friend.","我们只是通过一个大学同学有点淡淡的联系。",15,22]],"ea":593.661,"em":597.276,"eb":601.071,"fz":1168.105},{"i":"s4_091","l":"91","w":"action","st":true,"r":"词根 ag / act","p":"/ˈækʃən/","c":"take action（采取行动）","x":"act v. 行动 · active adj. 积极的 · activity n. 活动","h":"","a":1172.127,"b":1183.802,"d":11.676,"src":"","m":"n. 行动；行为；作用；诉讼","sa":150.095,"sb":151.586,"ex":[["采取行动","We need to take action before the leak gets worse.","趁漏水还没更严重，我们得赶紧处理。",16,22],["电影类型","Do you want to watch a comedy or an action movie?","你想看喜剧还是动作片？",36,42]],"ea":601.071,"em":604.028,"eb":607.075,"fz":1180.277},{"i":"s4_092","l":"92","w":"enact","st":true,"r":"词根 ag / act","p":"/ɪˈnækt/","c":"enact a law（颁布法律）","x":"enactment n. 颁布；（法律）条款","h":"","a":1183.802,"b":1195.483,"d":11.681,"src":"","m":"v. 制定（法律）；颁布；上演","sa":151.586,"sb":153.052,"ex":[["立法","The city plans to enact a new ban on single-use plastic.","市政府打算颁布新规，禁止一次性塑料。",18,23],["上演","Kids love to enact scenes from their favorite cartoons.","孩子们喜欢模仿演自己最爱动画片里的桥段。",13,18]],"ea":607.075,"em":610.933,"eb":614.859,"fz":1191.943},{"i":"s4_093","l":"93","w":"transaction","st":true,"r":"词根 ag / act","p":"/trænˈzækʃən/","c":"online transactions（网上交易）","x":"transact v. 办理；交易","h":"","a":1195.483,"b":1208.131,"d":12.648,"src":"","m":"n. 交易；业务；处理","sa":153.052,"sb":154.96,"ex":[["n. 交易","Your card was charged twice for one transaction.","你的卡一笔交易被扣了两次钱。",36,47],["n. 办理；处理","The bank charges a fee for each transaction.","银行每办理一笔业务都收手续费。",32,43]],"ea":614.859,"em":617.99,"eb":621.227,"fz":1204.123},{"i":"s4_094","l":"94","w":"agitate","st":true,"r":"词根 ag / act","p":"/ˈædʒɪˌteɪt/","c":"agitate for reform（鼓动改革）","x":"agitation n. 焦虑；鼓动 · agitated adj. 激动不安的","h":"","a":1208.131,"b":1220.641,"d":12.51,"src":"","m":"v. 鼓动；煽动；搅动；使不安","sa":154.96,"sb":156.526,"ex":[["抗议/鼓动","Workers began to agitate for better safety conditions.","工人们开始呼吁改善安全条件。",17,24],["情绪不安","Don't agitate the dog—he's already scared of the fireworks.","别惹那只狗了，它已经被烟花吓坏了。",6,13]],"ea":621.227,"em":624.718,"eb":628.774,"fz":1216.689},{"i":"s4_095","l":"95","w":"ambiguous","st":true,"r":"词根 ag / act","p":"/æmˈbɪgjuəs/","c":"an ambiguous answer（含糊的回答）","x":"ambiguity n. 歧义 · unambiguous adj. 明确的","h":"","a":1220.641,"b":1233.648,"d":13.008,"src":"","m":"adj. 模棱两可的；不明确的","sa":156.526,"sb":158.44,"ex":[["回答含糊","His text was so ambiguous that I didn't know if he was coming.","他短信说得模棱两可，我都不知道他来不来。",16,25],["结局","The movie has an ambiguous ending that everyone argues about.","那部电影结局很开放，大家都在争论。",17,26]],"ea":628.774,"em":632.389,"eb":636.423,"fz":1229.486},{"i":"s4_096","l":"96","w":"liability","st":true,"r":"词根 lig / li / ly","p":"/ˌlaɪəˈbɪləti/","c":"liability for damage（赔偿责任）","x":"liable adj. 有责任的；易于…的 · liabilities n. 负债","h":"","a":1233.648,"b":1246.928,"d":13.279,"src":"","m":"n. （法律）责任；债务；累赘","sa":158.44,"sb":160.264,"ex":[["责任/保险","Check if your rental car insurance covers liability.","查一下你的租车保险包不包含第三方责任险。",42,51],["拖累","With his bad knee, he worried about being a liability on the hike.","膝盖不好，他担心徒步时拖大家后腿。",44,53]],"ea":636.423,"em":639.704,"eb":644.096,"fz":1242.751},{"i":"s4_097","l":"97","w":"oblige","st":true,"r":"词根 lig / li / ly","p":"/əˈblaɪdʒ/","c":"be obliged to（不得不；有义务）","x":"obligation n. 义务 · obligatory adj. 强制的","h":"","a":1246.928,"b":1259.419,"d":12.491,"src":"","m":"v. 迫使；使有义务；帮忙","sa":160.264,"sb":161.96,"ex":[["帮忙","Could you oblige me by turning down the TV a little?","麻烦你把电视声音调小一点好吗？",10,16],["不得不","Because of the snow, we were obliged to stay another night.","因为下雪，我们不得不又多住了一晚。",29,36]],"ea":644.096,"em":647.03,"eb":650.789,"fz":1255.146},{"i":"s4_098","l":"98","w":"obligation","st":true,"r":"词根 lig / li / ly","p":"/ˌɑblɪˈgeɪʃən/","c":"a moral obligation（道义上的责任）","x":"obligatory adj. 义务的 · oblige v. 迫使","h":"","a":1259.419,"b":1271.341,"d":11.922,"src":"","m":"n. 义务；责任","sa":161.96,"sb":163.828,"ex":[["义务","You have no obligation to buy anything—just look around.","你完全没义务买东西，随便逛逛就行。",12,22],["家庭责任","He feels a strong obligation to visit his parents every Sunday.","他觉得每个周日看望父母是自己的责任。",18,28]],"ea":650.789,"em":654.457,"eb":659.039,"fz":1267.128},{"i":"s4_099","l":"99","w":"league","st":true,"r":"词根 lig / li / ly","p":"/lig/","c":"the Premier League（英超联赛）","x":"leagues n. 复数 · in league with 与…勾结","h":"","a":1271.341,"b":1283.992,"d":12.651,"src":"","m":"n. 联盟；联合会；（体育）联赛；等级","sa":163.828,"sb":165.278,"ex":[["体育联赛","Which team is leading the Premier League this season?","这赛季英超哪支球队排第一？",34,40],["档次","Honestly, that restaurant is in a totally different league.","说实话，那家餐厅完全是另一个档次的。",52,58]],"ea":659.039,"em":661.917,"eb":666.119,"fz":1280.303},{"i":"s4_100","l":"100","w":"liaise","st":true,"r":"词根 lig / li / ly","p":"/liˈeɪz/","c":"liaise with（与…联络）","x":"liaison n. 联络（人）","h":"","a":1283.992,"b":1295.924,"d":11.932,"src":"","m":"v. 联络；联系；做联络人","sa":165.278,"sb":166.844,"ex":[["工作对接","I'll liaise with the venue to confirm the seating chart.","我会跟场地那边对接确认座位表。",5,11],["沟通","She's the one who liaises between the designers and the factory.","她是负责在设计师和工厂之间沟通协调的。",18,25]],"ea":666.119,"em":669.289,"eb":673.405,"fz":1292.312},{"i":"s4_101","l":"101","w":"implicit","st":true,"r":"词根 plic / ploy / ply","p":"/ɪmˈplɪsɪt/","c":"implicit criticism（含蓄的批评）","x":"implicitly adv. 含蓄地 · imply v. 暗示","h":"","a":1295.924,"b":1309.193,"d":13.27,"src":"","m":"adj. 含蓄的；暗示的；绝对的（信任）","sa":166.844,"sb":168.452,"ex":[["adj. 含蓄的；不言明的","There was an implicit agreement that we'd split the bill.","我们心照不宣地默认 AA。",13,21],["adj. 绝对的（implicit trust）","I have implicit trust in my doctor.","我完全信任我的医生。",7,15]],"ea":673.405,"em":676.492,"eb":679.043,"fz":1304.943},{"i":"s4_102","l":"102","w":"inexplicable","st":true,"r":"词根 plic / ploy / ply","p":"/ˌɪnɪkˈsplɪkəbəl/","c":"for some inexplicable reason（不知何故）","x":"inexplicably adv. 莫名其妙地 · explicable adj. 可解释的","h":"","a":1309.193,"b":1322.173,"d":12.979,"src":"","m":"adj. 无法解释的；费解的","sa":168.452,"sb":170.426,"ex":[["莫名其妙","For some inexplicable reason, my phone battery died at noon.","不知怎么回事，我手机中午就没电了。",9,21],["费解","Her sudden decision to quit seemed totally inexplicable.","她突然辞职的决定让人完全摸不着头脑。",43,55]],"ea":679.043,"em":682.777,"eb":687.016,"fz":1317.907},{"i":"s4_103","l":"103","w":"pliable","st":true,"r":"词根 plic / ploy / ply","p":"/ˈplaɪəbəl/","c":"pliable material（柔韧的材料）","x":"pliability n. 柔韧性 · pliant adj. 柔顺的","h":"","a":1322.173,"b":1334.848,"d":12.675,"src":"","m":"adj. 易弯的；柔韧的；（人）易受影响的","sa":170.426,"sb":171.948,"ex":[["材料柔韧","Warm the clay in your hands until it feels pliable.","把黏土放手里捂热，捏到变软为止。",43,50],["性格易影响","He's way too pliable—he agrees with whoever talked to him last.","他太没主见了，谁最后跟他说他就听谁的。",13,20]],"ea":687.016,"em":690.151,"eb":694.556,"fz":1330.912},{"i":"s4_104","l":"104","w":"deploy","st":true,"r":"词根 plic / ploy / ply","p":"/dɪˈplɔɪ/","c":"deploy troops（部署军队）","x":"deployment n. 部署","h":"","a":1334.848,"b":1346.277,"d":11.429,"src":"","m":"v. 部署；调度；有效利用","sa":171.948,"sb":173.395,"ex":[["职场/资源","We should deploy more staff at the front desk during rush hour.","高峰期我们应该在前台多安排点人手。",10,16],["科技/部署","The engineers will deploy the software update tonight.","工程师们今晚会上线这次软件更新。",19,25]],"ea":694.556,"em":698.25,"eb":701.648,"fz":1342.686},{"i":"s4_105","l":"105","w":"display","st":true,"r":"词根 plic / ploy / ply","p":"/dɪˈspleɪ/","c":"on display（在展出）","x":"displays n. 复数","h":"","a":1346.277,"b":1361.72,"d":15.443,"src":"","m":"v. 陈列；展示；显示；n. 陈列；显示（屏）","sa":173.395,"sb":174.998,"ex":[["n. 展出；陈列（on display）","Her paintings are on display at the library.","她的画正在图书馆展出。",21,28],["v. 显示","The price is displayed on the screen.","价格显示在屏幕上。",13,22]],"ea":701.648,"em":704.48,"eb":707.062,"fz":1358.286},{"i":"s4_106","l":"106","w":"complete","st":true,"r":"词根 ple / plen / pli","p":"/kəmˈplit/","c":"complete the form（填写表格）","x":"completion n. 完成 · completely adv. 完全地","h":"","a":1361.72,"b":1378.001,"d":16.281,"src":"","m":"adj. 完整的；完全的；完成的；v.完成；填写（表格）","sa":174.998,"sb":176.517,"ex":[["填表/完成","Just complete this short survey to get a free coffee.","填完这个简短问卷就能免费领杯咖啡。",5,13],["完全的","The surprise party was a complete success.","惊喜派对办得太成功了。",25,33]],"ea":707.062,"em":710.121,"eb":713.157,"fz":1374.141},{"i":"s4_107","l":"107","w":"accomplish","st":true,"r":"词根 ple / plen / pli","p":"/əˈkɑmplɪʃ/","c":"accomplish a task（完成任务）","x":"accomplishment n. 成就 · accomplished adj. 有造诣的","h":"","a":1378.001,"b":1390.352,"d":12.351,"src":"","m":"v. 完成；实现；达到","sa":176.517,"sb":178.338,"ex":[["成就感","I didn't accomplish half the things on my to-do list today.","今天待办清单上的事我一半都没做完。",9,19],["实现目标","You'd be surprised how much you can accomplish in twenty minutes.","二十分钟能干成的事多得超乎你想象。",36,46]],"ea":713.157,"em":716.458,"eb":720.391,"fz":1386.397},{"i":"s4_108","l":"108","w":"replenish","st":true,"r":"词根 ple / plen / pli","p":"/rɪˈplɛnɪʃ/","c":"replenish supplies（补充物资）","x":"replenishment n. 补充","h":"","a":1390.352,"b":1401.982,"d":11.63,"src":"","m":"v. 补充；再装满","sa":178.338,"sb":180.092,"ex":[["补货","We need to stop by the store to replenish our groceries.","我们得顺路去趟超市补点日用品。",32,41],["恢复体力","Drink some water to replenish your fluids after a run.","跑完步喝点水补充水分。",20,29]],"ea":720.391,"em":723.767,"eb":727.44,"fz":1398.039},{"i":"s4_109","l":"109","w":"comply","st":true,"r":"词根 ple / plen / pli","p":"/kəmˈplaɪ/","c":"comply with the rules（遵守规定）","x":"compliance n. 遵守 · compliant adj. 顺从的","h":"","a":1401.982,"b":1413.724,"d":11.741,"src":"","m":"v. 遵守；服从；照做","sa":180.092,"sb":181.642,"ex":[["遵守规定","All visitors must comply with the museum's photo rules.","所有游客都必须遵守博物馆的拍照规定。",18,24],["照办","They refused to comply with the noise warning.","他们拒绝配合降噪警告。",16,22]],"ea":727.44,"em":731.1,"eb":734.173,"fz":1409.707},{"i":"s4_110","l":"110","w":"compliment","st":true,"r":"词根 ple / plen / pli","p":"/ˈkɑmpləmənt/","c":"pay sb a compliment（称赞某人）","x":"complimentary adj. 赞美的；免费的","h":"","a":1413.724,"b":1428.965,"d":15.242,"src":"","m":"n. 赞美；称赞；（复数）问候；v.称赞","sa":181.642,"sb":183.313,"ex":[["夸奖","She paid me a nice compliment on my new haircut.","她夸我新剪的发型很好看。",19,29],["动词夸赞","Everyone complimented the chef on the soup.","大家都夸主厨的汤做得好。",9,21]],"ea":734.173,"em":737.023,"eb":739.903,"fz":1424.941},{"i":"s4_111","l":"111","w":"accredit","st":true,"r":"词根 cred / fid / fed","p":"/əˈkrɛdɪt/","c":"an accredited university（经认证的大学）","x":"accreditation n. 认证 · credit n. 信用","h":"","a":1428.965,"b":1442.005,"d":13.04,"src":"","m":"v. 认可；授权；委任；归功于","sa":183.313,"sb":184.837,"ex":[["认证机构","Make sure you pick an accredited language school.","一定要选一家经过正规认证的语言学校。",22,32],["归功","The discovery is usually accredited to a team in Japan.","这项发现通常归功于日本的一个团队。",25,35]],"ea":739.903,"em":742.554,"eb":746.442,"fz":1437.512},{"i":"s4_112","l":"112","w":"incredulity","st":true,"r":"词根 cred / fid / fed","p":"/ˌɪnkrəˈduləti/","c":"with incredulity（怀疑地）","x":"incredulous adj. 不相信的 · credulous adj. 轻信的","h":"","a":1442.005,"b":1453.224,"d":11.219,"src":"","m":"n. 怀疑；不相信","sa":184.837,"sb":186.696,"ex":[["难以置信","He stared at the huge bill with total incredulity.","他看着天价账单，一脸不敢相信。",38,49],["聊天反应","My announcement was met with silence and incredulity.","我一宣布，大家先是沉默，然后满脸不信。",41,52]],"ea":746.442,"em":749.731,"eb":753.602,"fz":1449.884},{"i":"s4_113","l":"113","w":"fidelity","st":true,"r":"词根 cred / fid / fed","p":"/fɪˈdɛləti/","c":"fidelity to（对…的忠诚）","x":"infidelity n. 不忠","h":"","a":1453.224,"b":1465.862,"d":12.638,"src":"","m":"n. 忠诚；忠实；（音响）保真度","sa":186.696,"sb":188.26,"ex":[["忠诚","Her fidelity to her friends is something I really admire.","她对朋友的忠实让我特别佩服。",4,12],["音质","These headphones offer incredible audio fidelity.","这款耳机的音频保真度高得惊人。",40,48]],"ea":753.602,"em":757.028,"eb":760.582,"fz":1461.927},{"i":"s4_114","l":"114","w":"confidential","st":true,"r":"词根 cred / fid / fed","p":"/ˌkɑnfɪˈdɛnʃəl/","c":"strictly confidential（绝密）","x":"confidentiality n. 机密性 · confide v. 吐露（秘密）","h":"","a":1465.862,"b":1478.727,"d":12.865,"src":"","m":"adj. 机密的；秘密的；表示信任的","sa":188.26,"sb":190.086,"ex":[["保密","Everything we discuss in this room is strictly confidential.","我们在这间屋里聊的一切都严格保密。",47,59],["文件","Don't leave confidential documents sitting on the printer.","别把机密文件留在打印机上不管。",12,24]],"ea":760.582,"em":764.259,"eb":767.734,"fz":1475.063},{"i":"s4_115","l":"115","w":"confederacy","st":true,"r":"词根 cred / fid / fed","p":"/kənˈfɛdərəsi/","c":"form a confederacy（结成联盟）","x":"confederate n. 同盟者 · federal adj. 联邦的","h":"","a":1478.727,"b":1491.166,"d":12.439,"src":"","m":"n. 联盟；邦联；同盟","sa":190.086,"sb":191.908,"ex":[["历史/联盟","Several small kingdoms formed a loose confederacy for trade.","几个小王国为了贸易结成了松散的联盟。",38,49],["合作","The local shops built a confederacy to promote the street.","当地商铺组成了联盟一起推广这条街。",24,35]],"ea":767.734,"em":771.553,"eb":775.565,"fz":1487.289},{"i":"s4_116","l":"116","w":"suspect","st":true,"r":"词根 spect / spic / scep","p":"/səˈspɛkt/","c":"suspect sb of（怀疑某人做了…）","x":"suspicion n. 怀疑 · suspicious adj. 可疑的","h":"","a":1491.166,"b":1507.957,"d":16.79,"src":"","m":"v. 怀疑；猜想；n. 嫌疑犯；adj. 可疑的","sa":191.908,"sb":193.613,"ex":[["v. 怀疑；猜想","I suspect he forgot about our meeting.","我猜他把我们的约会忘了。",2,9],["n. 嫌疑人","Police have arrested a suspect.","警方已经逮捕了一名嫌疑人。",23,30]],"ea":775.565,"em":778.072,"eb":780.69,"fz":1503.538},{"i":"s4_117","l":"117","w":"suspicious","st":true,"r":"词根 spect / spic / scep","p":"/səˈspɪʃəs/","c":"be suspicious of（对…起疑）","x":"suspicion n. 怀疑 · suspiciously adv. 可疑地","h":"","a":1507.957,"b":1520.297,"d":12.34,"src":"","m":"adj. 可疑的；怀疑的","sa":193.613,"sb":195.599,"ex":[["怀疑","The security guard looked suspicious of the unattended bag.","保安看着那个没人管的包，显得很起疑。",26,36],["警惕","I'm always suspicious of emails promising free money.","凡是说免费送钱的邮件我一向都怀疑。",11,21]],"ea":780.69,"em":784.232,"eb":787.96,"fz":1516.288},{"i":"s4_118","l":"118","w":"specialize","st":true,"r":"词根 spect / spic / scep","p":"/ˈspɛʃəˌlaɪz/","c":"specialize in（专攻；专门从事）","x":"specialist n. 专家 · specialization n. 专业化","h":"","a":1520.297,"b":1534.542,"d":14.246,"src":"","m":"v. 专攻；专门从事；专门研究","sa":195.599,"sb":197.563,"ex":[["专攻","This bakery specializes in sourdough bread and croissants.","这家面包店专做酸种面包和可颂。",12,23],["医生/职业","She decided to specialize in pediatric dentistry.","她决定专攻儿童牙科。",15,25]],"ea":787.96,"em":792.0,"eb":795.708,"fz":1530.02},{"i":"s4_119","l":"119","w":"skeptical","st":true,"r":"词根 spect / spic / scep","p":"/ˈskɛptɪkəl/","c":"be skeptical about（对…持怀疑态度）","x":"skeptic n. 怀疑论者 · skepticism n. 怀疑态度","h":"","a":1534.542,"b":1546.841,"d":12.299,"src":"","m":"adj. 怀疑的；不相信的","sa":197.563,"sb":199.367,"ex":[["持怀疑态度","I'm a bit skeptical about diets that promise instant results.","那种宣称立竿见影的减肥法我有点怀疑。",10,19],["日常反应","He was skeptical at first, but the app actually worked.","他一开始不信，但那款软件确实管用。",7,16]],"ea":795.708,"em":799.544,"eb":803.528,"fz":1542.469},{"i":"s4_120","l":"120","w":"missile","st":true,"r":"词根 mit / miss","p":"/ˈmɪsəl/","c":"launch a missile（发射导弹）","x":"mission n. 使命 · missionary n. 传教士","h":"","a":1546.841,"b":1557.197,"d":10.356,"src":"","m":"n. 导弹；投掷物","sa":199.367,"sb":200.804,"ex":[["新闻","The news showed a test launch of a long-range missile.","新闻播报了一枚远程导弹的试射。",46,53],["比喻/投掷","The toddler turned his spoon into a flying missile at dinner.","那小孩吃饭时把勺子当暗器到处扔。",43,50]],"ea":803.528,"em":806.695,"eb":810.452,"fz":1553.629},{"i":"s4_121","l":"121","w":"commit","st":true,"r":"词根 mit / miss","p":"/kəˈmɪt/","c":"commit a crime（犯罪）","x":"commitment n. 承诺 · committee n. 委员会","h":"","a":1557.197,"b":1569.156,"d":11.958,"src":"","m":"v. 犯（罪、错）；承诺；把…托付给","sa":200.804,"sb":202.155,"ex":[["v. 犯（错、罪）","He swears he didn't commit the crime.","他发誓自己没犯那个罪。",20,26],["v. 投入；承诺（be committed to）","She's really committed to her training.","她真的全身心投入训练。",13,22]],"ea":810.452,"em":812.823,"eb":815.639,"fz":1565.899},{"i":"s4_122","l":"122","w":"intermittent","st":true,"r":"词根 mit / miss","p":"/ˌɪntərˈmɪtənt/","c":"intermittent rain（断断续续的雨）","x":"intermittently adv. 间歇地","h":"","a":1569.156,"b":1581.393,"d":12.238,"src":"","m":"adj. 间歇的；断断续续的","sa":202.155,"sb":204.078,"ex":[["天气","We had intermittent showers all afternoon.","整个下午都在断断续续地下阵雨。",7,19],["网络故障","The Wi-Fi has been intermittent since the storm.","暴风雨之后Wi-Fi就一直断断续续的。",19,31]],"ea":815.639,"em":818.264,"eb":821.72,"fz":1577.336},{"i":"s4_123","l":"123","w":"permissive","st":true,"r":"词根 mit / miss","p":"/pərˈmɪsɪv/","c":"a permissive society（放纵的社会）","x":"permit v. 允许 · permission n. 许可","h":"","a":1581.393,"b":1593.801,"d":12.408,"src":"","m":"adj. 放任的；纵容的；许可的","sa":204.078,"sb":205.697,"ex":[["育儿","Some people think permissive parenting spoils kids.","有人觉得太纵容的教育方式会惯坏孩子。",18,28],["宽松规则","The new boss is much more permissive about flexible hours.","新老板对弹性上班时间宽松多了。",26,36]],"ea":821.72,"em":824.973,"eb":828.86,"fz":1589.674},{"i":"s4_124","l":"124","w":"convention","st":true,"r":"词根 ven / vent","p":"/kənˈvɛnʃən/","c":"by convention（按照惯例）","x":"conventional adj. 传统的；常规的","h":"","a":1593.801,"b":1605.298,"d":11.497,"src":"","m":"n. 大会；惯例；公约","sa":205.697,"sb":207.4,"ex":[["惯例","By convention, the bride stands on the left.","按照惯例，新娘站在左边。",3,13],["展会/大会","He flew to Chicago for a comic book convention.","他飞去芝加哥参加一个漫展。",36,46]],"ea":828.86,"em":831.831,"eb":835.419,"fz":1601.782},{"i":"s4_125","l":"125","w":"convene","st":true,"r":"词根 ven / vent","p":"/kənˈvin/","c":"convene a meeting（召开会议）","x":"convention n. 大会 · convener n. 召集人","h":"","a":1605.298,"b":1616.726,"d":11.428,"src":"","m":"v. 召集；召开；集合","sa":207.4,"sb":208.968,"ex":[["v. 召集（会议）","The principal convened a meeting with all the parents.","校长召集全体家长开会。",14,22],["v. 聚集；开会","The committee will convene again next month.","委员会下个月会再次开会。",19,26]],"ea":835.419,"em":838.593,"eb":841.407,"fz":1613.009},{"i":"s4_126","l":"126","w":"invent","st":true,"r":"词根 ven / vent","p":"/ɪnˈvɛnt/","c":"invent a machine（发明机器）","x":"invention n. 发明 · inventor n. 发明者 · inventive adj. 有创造力的","h":"","a":1616.726,"b":1627.958,"d":11.232,"src":"","m":"v. 发明；创造；编造","sa":208.968,"sb":210.507,"ex":[["v. 发明","Do you know who invented the telephone?","你知道电话是谁发明的吗？",16,24],["v. 编造","He invented an excuse for being late.","他编了个迟到的借口。",3,11]],"ea":841.407,"em":843.619,"eb":846.371,"fz":1624.183},{"i":"s4_127","l":"127","w":"revenue","st":true,"r":"词根 ven / vent","p":"/ˈrɛvəˌnu/","c":"tax revenue（税收）","x":"revenues n. 收入 · income n. 个人收入","h":"","a":1627.958,"b":1640.503,"d":12.544,"src":"","m":"n. （政府的）税收；（公司的）收入；营收","sa":210.507,"sb":212.057,"ex":[["n. 收入","The shop's revenue doubled this year.","这家店今年的收入翻了一番。",11,18],["n. 税收","Tourism brings in a lot of revenue for the city.","旅游业给这座城市带来了大量税收。",27,34]],"ea":846.371,"em":848.639,"eb":852.101,"fz":1637.18},{"i":"s4_128","l":"128","w":"depend","st":true,"r":"词根 pend / pens","p":"/dɪˈpɛnd/","c":"depend on（依靠；取决于）","x":"dependent adj. 依赖的 · dependence n. 依赖","h":"","a":1640.503,"b":1652.233,"d":11.73,"src":"","m":"v. 依靠；依赖；取决于","sa":212.057,"sb":213.61,"ex":[["v. 取决于","\"Are you coming?\" \"It depends on the weather.\"","\"你来吗？\"\"看天气吧。\"",22,29],["v. 依靠；信赖","You can always depend on me.","你随时都可以依靠我。",15,21]],"ea":852.101,"em":854.884,"eb":857.097,"fz":1648.233},{"i":"s4_129","l":"129","w":"independent","st":true,"r":"词根 pend / pens","p":"/ˌɪndɪˈpɛndənt/","c":"be independent of（不依赖…）","x":"independence n. 独立 · independently adv. 独立地","h":"","a":1652.233,"b":1666.851,"d":14.618,"src":"","m":"adj. 独立的；自主的；n. 无党派人士","sa":213.61,"sb":215.438,"ex":[["adj. 独立的","My daughter wants to be more independent.","我女儿想更独立一些。",29,40],["adj. 独立经营的；非连锁的","I like shopping at small independent bookstores.","我喜欢在小型独立书店买书。",25,36]],"ea":857.097,"em":859.552,"eb":862.792,"fz":1663.482},{"i":"s4_130","l":"130","w":"pension","st":true,"r":"词根 pend / pens","p":"/ˈpɛnʃən/","c":"a state pension（国家养老金）","x":"pensioner n. 领养老金的人","h":"","a":1666.851,"b":1678.789,"d":11.937,"src":"","m":"n. 养老金；退休金；抚恤金","sa":215.438,"sb":216.981,"ex":[["n. 养老金","My grandmother lives on a small pension.","我奶奶靠一点养老金生活。",32,39],["n. 膳宿公寓（欧洲）","We stayed in a cozy little pension in Italy.","我们在意大利住了一家温馨的小家庭旅馆。",27,34]],"ea":862.792,"em":865.244,"eb":868.307,"fz":1674.909},{"i":"s4_131","l":"131","w":"indispensable","st":true,"r":"词根 pend / pens","p":"/ˌɪndɪˈspɛnsəbəl/","c":"be indispensable to（对…必不可少）","x":"dispense v. 分发 · dispensable adj. 可有可无的","h":"","a":1678.789,"b":1691.029,"d":12.24,"src":"","m":"adj. 必不可少的","sa":216.981,"sb":218.994,"ex":[["生活必备","A good coffee maker is indispensable in our kitchen.","一台好咖啡机在我们厨房里必不可少。",23,36],["职场","She's become indispensable to the marketing team.","她在市场团队里已经成了不可或缺的人。",13,26]],"ea":868.307,"em":871.53,"eb":874.789,"fz":1686.575},{"i":"s4_132","l":"132","w":"provided","st":true,"r":"词根 vid / vis","p":"/prəˈvaɪdɪd/","c":"provided that（只要；倘若）","x":"provide v. 提供 · providing conj. 只要","h":"","a":1691.029,"b":1705.223,"d":14.194,"src":"","m":"conj. 倘若；只要；v. provide 的过去式","sa":218.994,"sb":220.526,"ex":[["条件/只要","You can borrow my car, provided you fill up the tank.","只要你把油加满，我的车你可以借走。",23,31],["提供","The hotel provided free breakfast every morning.","酒店每天早上都提供免费早餐。",10,18]],"ea":874.789,"em":878.361,"eb":881.801,"fz":1701.392},{"i":"s4_133","l":"133","w":"improvident","st":true,"r":"词根 vid / vis","p":"/ɪmˈprɑvɪdənt/","c":"improvident spending（挥霍无度）","x":"provident adj. 有远见的 · improvidence n. 无远见","h":"","a":1705.223,"b":1718.368,"d":13.145,"src":"","m":"adj. 不顾将来的；挥霍的；浪费的","sa":220.526,"sb":222.394,"ex":[["挥霍","His improvident spending left him broke before payday.","他花钱大手大脚，还没发工资就身无分文了。",4,15],["未雨绸缪","It would be improvident to skip buying travel insurance.","不买旅行保险可太不顾后果了。",12,23]],"ea":881.801,"em":885.102,"eb":888.552,"fz":1714.458},{"i":"s4_134","l":"134","w":"improvise","st":true,"r":"词根 vid / vis","p":"/ˈɪmprəˌvaɪz/","c":"improvise a speech（即兴演讲）","x":"improvisation n. 即兴表演","h":"","a":1718.368,"b":1730.83,"d":12.462,"src":"","m":"v. 即兴创作；临时凑合","sa":222.394,"sb":224.256,"ex":[["即兴发挥","My notes blew away, so I had to improvise the whole speech.","我的讲稿被风吹跑了，整场演讲只好即兴发挥。",32,41],["做饭凑合","We ran out of milk, so I improvised with yogurt.","牛奶用完了，我就用酸奶临时凑合了一下。",25,35]],"ea":888.552,"em":892.248,"eb":895.827,"fz":1726.909},{"i":"s4_135","l":"135","w":"interview","st":true,"r":"词根 vid / vis","p":"/ˈɪntərˌvju/","c":"a job interview（求职面试）","x":"interviewer n. 面试官 · interviewee n. 被面试者","h":"","a":1730.83,"b":1745.136,"d":14.306,"src":"","m":"n. 面试；采访；v. 面试；采访","sa":224.256,"sb":225.849,"ex":[["n. 面试","I have a job interview tomorrow morning.","我明天上午有个求职面试。",13,22],["v. 采访","A reporter interviewed people on the street.","一个记者在街头采访路人。",11,22]],"ea":895.827,"em":898.22,"eb":901.376,"fz":1741.357},{"i":"s4_136","l":"136","w":"evoke","st":true,"r":"词根 voc / vok / vouch","p":"/ɪˈvoʊk/","c":"evoke memories（唤起回忆）","x":"evocative adj. 唤起回忆的 · evocation n. 唤起","h":"","a":1745.136,"b":1757.122,"d":11.986,"src":"","m":"v. 唤起（记忆、感情）；引起","sa":225.849,"sb":227.333,"ex":[["v. 唤起（回忆）","This song evokes memories of my childhood.","这首歌让我想起了童年。",10,16],["v. 引起（感情、反应）","The movie evoked strong reactions from viewers.","这部电影引起了观众的强烈反响。",10,16]],"ea":901.376,"em":904.179,"eb":907.452,"fz":1753.353},{"i":"s4_137","l":"137","w":"invoke","st":true,"r":"词根 voc / vok / vouch","p":"/ɪnˈvoʊk/","c":"invoke the law（援引法律）","x":"invocation n. 祈祷；调用","h":"","a":1757.122,"b":1769.241,"d":12.12,"src":"","m":"v. 援引（法律等）；祈求；调用","sa":227.333,"sb":228.86,"ex":[["v. 行使（权利）","He invoked his right to stay silent.","他行使了保持沉默的权利。",3,10],["v. 援引（说法、名言）","She invoked the old saying \"better late than never.\"","她搬出了那句老话：\"迟做总比不做好。\"",4,11]],"ea":907.452,"em":909.875,"eb":913.31,"fz":1765.639},{"i":"s4_138","l":"138","w":"advocate","st":true,"r":"词根 voc / vok / vouch","p":"/ˈædvəˌkeɪt/","c":"advocate for（提倡；为…辩护）","x":"advocacy n. 倡导","h":"","a":1769.241,"b":1785.482,"d":16.241,"src":"","m":"v. 提倡；拥护；n. 提倡者；拥护者；辩护律师","sa":228.86,"sb":230.335,"ex":[["v. 提倡","Doctors advocate walking at least thirty minutes a day.","医生提倡每天至少走三十分钟。",8,16],["n. 拥护者；倡导者","She's a strong advocate of equal pay.","她是同工同酬的坚定倡导者。",15,23]],"ea":913.31,"em":916.59,"eb":919.635,"fz":1780.892},{"i":"s4_139","l":"139","w":"vouch","st":true,"r":"词根 voc / vok / vouch","p":"/vaʊtʃ/","c":"vouch for（为…担保）","x":"voucher n. 代金券；凭证","h":"","a":1785.482,"b":1796.894,"d":11.411,"src":"","m":"v. 担保；证明；保证","sa":230.335,"sb":232.087,"ex":[["担保人品","I've worked with Sam for years—I can vouch for him.","我和山姆共事好几年了，我能为他担保。",37,42],["推荐餐厅","I can vouch for the ramen here; it's the best in town.","这家的拉面我拍胸脯保证，全城最好吃。",6,11]],"ea":919.635,"em":922.788,"eb":926.486,"fz":1793.281},{"i":"s4_140","l":"140","w":"emotion","st":true,"r":"词根 mov / mot","p":"/ɪˈmoʊʃən/","c":"show emotion（流露感情）","x":"emotional adj. 情绪的 · emotionally adv. 情感上","h":"","a":1796.894,"b":1808.665,"d":11.772,"src":"","m":"n. 情感；情绪；激动","sa":232.087,"sb":233.783,"ex":[["n. 情感","He doesn't show his emotions very often.","他不常流露情感。",20,28],["n. 激动","Her voice was full of emotion when she said goodbye.","她说再见时声音里满是激动。",22,29]],"ea":926.486,"em":929.213,"eb":932.61,"fz":1804.915},{"i":"s4_141","l":"141","w":"movement","st":true,"r":"词根 mov / mot","p":"/ˈmuvmənt/","c":"the women's movement（妇女运动）","x":"move v. 移动 · motion n. 运动","h":"","a":1808.665,"b":1821.239,"d":12.574,"src":"","m":"n. 运动；活动；移动；（社会）运动","sa":233.783,"sb":235.3,"ex":[["n. 动作","Don't make any sudden movements near the bees.","在蜜蜂旁边别做突然的动作。",22,31],["n. （社会）运动","She's active in the women's rights movement.","她积极参加女权运动。",35,43]],"ea":932.61,"em":935.377,"eb":938.346,"fz":1817.42},{"i":"s4_142","l":"142","w":"motif","st":true,"r":"词根 mov / mot","p":"/moʊˈtif/","c":"a recurring motif（反复出现的主题）","x":"motive n. 动机","h":"","a":1821.239,"b":1835.32,"d":14.08,"src":"","m":"n. （艺术、文学的）主题；主旨；图案","sa":235.3,"sb":236.949,"ex":[["设计图案","The curtains have a cute little leaf motif.","窗帘上有很可爱的小树叶图案。",37,42],["文学/音乐","Freedom is a recurring motif throughout the novel.","自由是贯穿整部小说反复出现的主题。",23,28]],"ea":938.346,"em":941.161,"eb":944.565,"fz":1830.742},{"i":"s4_143","l":"143","w":"mutinous","st":true,"r":"词根 mov / mot","p":"/ˈmjutənəs/","c":"mutinous soldiers（叛变的士兵）","x":"mutiny n. 兵变","h":"","a":1835.32,"b":1846.983,"d":11.664,"src":"","m":"adj. 叛变的；反叛的","sa":236.949,"sb":238.655,"ex":[["历史/故事","The captain struggled to control the mutinous crew.","船长费力地控制着准备哗变的船员。",37,45],["日常调侃","The kids looked mutinous when I turned off the TV.","我一关电视，孩子们一个个一脸要造反的表情。",16,24]],"ea":944.565,"em":947.54,"eb":950.845,"fz":1842.963},{"i":"s4_144","l":"144","w":"transition","st":true,"r":"词根 it","p":"/trænˈzɪʃən/","c":"a smooth transition（平稳过渡）","x":"transitional adj. 过渡的","h":"","a":1846.983,"b":1859.34,"d":12.356,"src":"","m":"n. 过渡；转变；变迁","sa":238.655,"sb":240.432,"ex":[["n. 过渡；转变","The transition from school to work can be hard.","从学校到职场的过渡可能很难。",4,14],["v. 过渡；转变","She's transitioning from teaching to writing full-time.","她正从教书转为全职写作。",6,19]],"ea":950.845,"em":953.922,"eb":957.527,"fz":1855.222},{"i":"s4_145","l":"145","w":"transitory","st":true,"r":"词根 it","p":"/ˈtrænsəˌtɔri/","c":"transitory pleasure（短暂的快乐）","x":"transient adj. 短暂的 · transit n. 运输","h":"","a":1859.34,"b":1871.64,"d":12.3,"src":"","m":"adj. 短暂的；暂时的","sa":240.432,"sb":242.318,"ex":[["人生感悟","Fame on social media is often very transitory.","社交媒体上的名气往往转瞬即逝。",35,45],["天气/情绪","Luckily, the bad mood was just transitory.","幸好坏情绪只是一时的。",31,41]],"ea":957.527,"em":961.051,"eb":964.812,"fz":1867.553},{"i":"s4_146","l":"146","w":"initial","st":true,"r":"词根 it","p":"/ɪˈnɪʃəl/","c":"initial stage（初始阶段）","x":"initially adv. 最初 · initiate v. 发起","h":"","a":1871.64,"b":1885.327,"d":13.687,"src":"","m":"adj. 最初的；开始的；n. 首字母","sa":242.318,"sb":243.811,"ex":[["最初","My initial reaction was shock, then I started laughing.","我第一反应是震惊，接着就笑出来了。",3,10],["首字母","Please write your initials next to each change.","请在每处修改旁边签上你的姓名首字母。",18,26]],"ea":964.812,"em":968.261,"eb":971.379,"fz":1881.684},{"i":"s4_147","l":"147","w":"initiative","st":true,"r":"词根 it","p":"/ɪˈnɪʃətɪv/","c":"take the initiative（采取主动）","x":"initiate v. 发起","h":"","a":1885.327,"b":1897.272,"d":11.945,"src":"","m":"n. 主动性；倡议；新方案","sa":243.811,"sb":245.419,"ex":[["主动性","She took the initiative and organized the whole cleanup.","她主动站出来组织了整个大扫除。",13,23],["新倡议","The school launched a new recycling initiative this fall.","学校今年秋天发起了一项新的回收倡议。",36,46]],"ea":971.379,"em":974.836,"eb":978.555,"fz":1893.563},{"i":"s4_148","l":"148","w":"ordinary","st":true,"r":"词根 ord","p":"/ˈɔrdəˌnɛri/","c":"ordinary people（普通人）","x":"ordinarily adv. 通常 · extraordinary adj. 非凡的","h":"","a":1897.272,"b":1908.214,"d":10.942,"src":"","m":"adj. 普通的；平常的","sa":245.419,"sb":246.959,"ex":[["普通生活","It looked like an ordinary Tuesday until the power went out.","在停电前，那天看起来就是个再普通不过的周二。",18,26],["日常","She's just an ordinary person trying to do her best.","她只是个尽力做好自己的普通人。",14,22]],"ea":978.555,"em":981.986,"eb":985.813,"fz":1904.617},{"i":"s4_149","l":"149","w":"coordinate","st":true,"r":"词根 ord","p":"/koʊˈɔrdəˌneɪt/","c":"coordinate efforts（协调各方努力）","x":"coordination n. 协调 · coordinator n. 协调员","h":"","a":1908.214,"b":1924.579,"d":16.365,"src":"","m":"v. 协调；配合；n. 坐标；adj. 同等的","sa":246.959,"sb":248.505,"ex":[["协调安排","Let's coordinate our schedules so we can grab lunch together.","我们协调一下时间，一起吃个午饭吧。",6,16],["服装搭配","Her shoes always coordinate nicely with her bag.","她的鞋和包总是搭得特别协调。",17,27]],"ea":985.813,"em":989.411,"eb":993.054,"fz":1920.303},{"i":"s4_150","l":"150","w":"disorder","st":true,"r":"词根 ord","p":"/dɪsˈɔrdər/","c":"mental disorder（精神疾病）","x":"disorderly adj. 混乱的","h":"","a":1924.579,"b":1940.11,"d":15.531,"src":"","m":"n. 混乱；骚乱；（身心）失调、疾病；v. 扰乱","sa":248.505,"sb":250.053,"ex":[["健康/心理","Sleep disorder is way more common than people think.","睡眠障碍比大家想的要常见得多。",6,14],["凌乱","The kids left the living room in total disorder.","孩子们把客厅弄得乱七八糟。",39,47]],"ea":993.054,"em":996.431,"eb":999.648,"fz":1936.427},{"i":"s4_151","l":"151","w":"inordinate","st":true,"r":"词根 ord","p":"/ɪnˈɔrdənət/","c":"an inordinate amount of（过多的）","x":"inordinately adv. 过度地","h":"","a":1940.11,"b":1951.522,"d":11.412,"src":"","m":"adj. 过度的；过分的","sa":250.053,"sb":251.663,"ex":[["过度耗时","I spent an inordinate amount of time picking a movie.","我光挑电影就花了多得离谱的时间。",11,21],["日常","He has an inordinate fondness for spicy noodles.","他对辣面条的喜爱简直到了过分的程度。",10,20]],"ea":999.648,"em":1002.729,"eb":1006.246,"fz":1947.507},{"i":"s4_152","l":"152","w":"luminous","st":true,"r":"词根 luc / lumin / lustr","p":"/ˈlumənəs/","c":"a luminous watch（夜光表）","x":"luminosity n. 亮度","h":"","a":1951.522,"b":1964.469,"d":12.947,"src":"","m":"adj. 发光的；明亮的；（颜色）鲜亮的","sa":251.663,"sb":253.347,"ex":[["夜光","My watch has a luminous dial so I can read it in the dark.","我的手表有夜光表盘，黑天也能看时间。",15,23],["明亮动人","The sky had a luminous pink glow right after sunset.","日落后天空泛着明亮的粉红色微光。",14,22]],"ea":1006.246,"em":1009.677,"eb":1013.357,"fz":1960.724},{"i":"s4_153","l":"153","w":"luster","st":true,"r":"词根 luc / lumin / lustr","p":"/ˈlʌstər/","c":"lose its luster（失去光彩）","x":"lustrous adj. 有光泽的","h":"","a":1964.469,"b":1975.824,"d":11.355,"src":"","m":"n. 光泽；光彩；荣耀","sa":253.347,"sb":254.897,"ex":[["光泽","That old silver ring has lost its luster.","那枚老银戒指已经失去光泽了。",34,40],["失去魅力","The job lost its luster once the overtime started.","一开始加班，这份工作就失去光彩了。",17,23]],"ea":1013.357,"em":1016.196,"eb":1019.731,"fz":1972.056},{"i":"s4_154","l":"154","w":"illustrate","st":true,"r":"词根 luc / lumin / lustr","p":"/ˈɪləˌstreɪt/","c":"illustrate the point（说明观点）","x":"illustration n. 插图；例证","h":"","a":1975.824,"b":1988.657,"d":12.833,"src":"","m":"v. 举例说明；阐明；给…加插图","sa":254.897,"sb":256.496,"ex":[["举例说明","Let me give an example to illustrate my point.","我举个例子来说明我的观点。",26,36],["画插图","She was hired to illustrate a children's picture book.","她受聘给一本儿童绘本画插图。",17,27]],"ea":1019.731,"em":1022.473,"eb":1025.962,"fz":1984.789},{"i":"s4_155","l":"155","w":"elucidate","st":true,"r":"词根 luc / lumin / lustr","p":"/ɪˈlusɪˌdeɪt/","c":"elucidate the meaning（阐明含义）","x":"elucidation n. 阐明 · lucid adj. 清楚的","h":"","a":1988.657,"b":1999.862,"d":11.205,"src":"","m":"v. 阐明；解释","sa":256.496,"sb":258.139,"ex":[["解释清楚","Could you elucidate how the new bonus system works?","你能解释清楚新的奖金制度怎么算吗？",10,19],["教学","The teacher drew a diagram to elucidate the grammar rule.","老师画了张图来把这条语法规则讲明白。",30,39]],"ea":1025.962,"em":1028.982,"eb":1032.872,"fz":1995.961},{"i":"s4_156","l":"156","w":"insidious","st":true,"r":"词根 sed / sid / sess","p":"/ɪnˈsɪdiəs/","c":"an insidious disease（潜伏的疾病）","x":"insidiously adv. 暗中地","h":"","a":1999.862,"b":2013.703,"d":13.841,"src":"","m":"adj. 暗中为害的；潜伏的；阴险的","sa":258.139,"sb":260.093,"ex":[["健康/潜伏","High blood pressure is an insidious condition with few symptoms.","高血压是种潜伏的病，平时没什么明显症状。",26,35],["悄悄影响","Constant phone notifications have an insidious effect on focus.","不停的手机通知会悄无声息地毁掉专注力。",37,46]],"ea":1032.872,"em":1036.73,"eb":1041.141,"fz":2009.426},{"i":"s4_157","l":"157","w":"sedate","st":true,"r":"词根 sed / sid / sess","p":"/sɪˈdeɪt/","c":"at a sedate pace（步伐稳重）","x":"sedative n. 镇静剂 · sedation n. 镇静作用","h":"","a":2013.703,"b":2029.147,"d":15.444,"src":"","m":"adj. 镇定的；稳重的；缓慢的；v.给…服镇静剂","sa":260.093,"sb":261.604,"ex":[["悠闲稳重","We walked along the river at a nice, sedate pace.","我们沿着河边悠闲稳重地散步。",37,43],["医学镇静","The vet had to sedate the cat before checking its tooth.","兽医检查猫牙齿前得先给它打镇静剂。",15,21]],"ea":1041.141,"em":1044.356,"eb":1047.783,"fz":2025.399},{"i":"s4_158","l":"158","w":"possess","st":true,"r":"词根 sed / sid / sess","p":"/pəˈzɛs/","c":"possess great talent（很有天赋）","x":"possession n. 拥有物 · possessive adj. 占有欲强的","h":"","a":2029.147,"b":2041.427,"d":12.28,"src":"","m":"v. 拥有；具有；（感情）控制","sa":261.604,"sb":263.072,"ex":[["拥有天赋","She possesses a rare gift for making everyone feel welcome.","她有种难得的天赋，能让每个人都觉得自在。",4,13],["日常/控制","What possessed you to dye your hair neon green?","你哪根筋搭错了，把头发染成荧光绿？",5,14]],"ea":1047.783,"em":1051.29,"eb":1054.05,"fz":2037.465},{"i":"s4_159","l":"159","w":"obsess","st":true,"r":"词根 sed / sid / sess","p":"/əbˈsɛs/","c":"be obsessed with（对…着迷）","x":"obsession n. 痴迷 · obsessive adj. 着迷的","h":"","a":2041.427,"b":2052.87,"d":11.443,"src":"","m":"v. 使着迷；使困扰","sa":263.072,"sb":264.645,"ex":[["着迷","My son is totally obsessed with dinosaurs right now.","我儿子现在对恐龙着迷得不行。",18,26],["纠结","Stop obsessing over one tiny typo in the email.","别老纠结邮件里那一个小错别字了。",5,14]],"ea":1054.05,"em":1057.474,"eb":1061.194,"fz":2049.071},{"i":"s4_160","l":"160","w":"approve","st":true,"r":"词根 prob / prov","p":"/əˈpruv/","c":"approve of（赞成）","x":"approval n. 批准 · approved adj. 经认可的","h":"","a":2052.87,"b":2063.532,"d":10.662,"src":"","m":"v. 批准；赞成","sa":264.645,"sb":266.402,"ex":[["赞成","My parents didn't approve of my plan to quit and travel.","我父母不赞成我辞职去旅行的计划。",18,25],["审批","The manager approved my vacation request this morning.","经理今天早上批了我的休假申请。",12,20]],"ea":1061.194,"em":1064.697,"eb":1068.419,"fz":2060.282},{"i":"s4_161","l":"161","w":"disapprove","st":true,"r":"词根 prob / prov","p":"/ˌdɪsəˈpruv/","c":"disapprove of（不赞成）","x":"disapproval n. 不赞成","h":"","a":2063.532,"b":2075.086,"d":11.553,"src":"","m":"v. 不赞成；不同意","sa":266.402,"sb":268.259,"ex":[["不赞成","She strongly disapproves of eating snacks in bed.","她坚决反对在床上吃零食。",13,24],["眼神/态度","You could tell he disapproved just by the look on his face.","光看他脸色就知道他不同意。",18,29]],"ea":1068.419,"em":1071.728,"eb":1075.187,"fz":2071.586},{"i":"s4_162","l":"162","w":"reprove","st":true,"r":"词根 prob / prov","p":"/rɪˈpruv/","c":"reprove sb for（因…责备某人）","x":"reproof n. 责备 · reproach v. 责备","h":"","a":2075.086,"b":2087.162,"d":12.077,"src":"","m":"v. 责备；指责","sa":268.259,"sb":270.047,"ex":[["责备","The coach gently reproved him for showing up late.","教练温和地责备了他迟到。",17,25],["日常","She reproved herself for forgetting her mom's birthday.","她责怪自己忘了妈妈的生日。",4,12]],"ea":1075.187,"em":1078.258,"eb":1081.914,"fz":2082.557},{"i":"s4_163","l":"163","w":"probability","st":true,"r":"词根 prob / prov","p":"/ˌprɑbəˈbɪləti/","c":"in all probability（十有八九）","x":"probable adj. 很可能的 · probably adv. 可能","h":"","a":2087.162,"b":2099.001,"d":11.838,"src":"","m":"n. 可能性；概率","sa":270.047,"sb":271.828,"ex":[["可能性","There's a high probability of rain later tonight.","今晚晚些时候下雨的概率很高。",15,26],["十有八九","In all probability, we'll miss the first ten minutes.","十有八九我们会错过前十分钟。",7,18]],"ea":1081.914,"em":1084.98,"eb":1089.179,"fz":2095.014},{"i":"s4_164","l":"164","w":"deviate","st":true,"r":"词根 via / voy","p":"/ˈdiviˌeɪt/","c":"deviate from（偏离）","x":"deviation n. 偏差 · deviant adj. 越轨的","h":"","a":2099.001,"b":2108.95,"d":9.949,"src":"","m":"v. 偏离；背离","sa":271.828,"sb":273.192,"ex":[["偏离计划","Let's not deviate from the recipe on our first try.","第一次做，咱们还是别偏离食谱了。",10,17],["走题","He tends to deviate from the main topic during meetings.","他开会时老容易跑题。",12,19]],"ea":1089.179,"em":1092.338,"eb":1095.778,"fz":2105.798},{"i":"s4_165","l":"165","w":"trivial","st":true,"r":"词根 via / voy","p":"/ˈtrɪviəl/","c":"a trivial matter（琐事）","x":"trivia n. 琐事 · trivialize v. 使琐碎化","h":"","a":2108.95,"b":2119.618,"d":10.668,"src":"","m":"adj. 琐碎的；不重要的","sa":273.192,"sb":274.649,"ex":[["琐事","Don't waste your energy arguing over such a trivial matter.","别为这种鸡毛蒜皮的小事浪费精力争论。",44,51],["日常","It seemed trivial at the time, but it actually mattered.","当时觉得是小事，其实挺重要的。",10,17]],"ea":1095.778,"em":1099.28,"eb":1103.095,"fz":2116.15},{"i":"s4_166","l":"166","w":"impervious","st":true,"r":"词根 via / voy","p":"/ɪmˈpɜrviəs/","c":"impervious to criticism（对批评无动于衷）","x":"pervious adj. 能透过的","h":"","a":2119.618,"b":2134.425,"d":14.807,"src":"","m":"adj. 不透水的；不可渗透的；不受影响的","sa":274.649,"sb":276.531,"ex":[["无动于衷","He's completely impervious to criticism.","他对批评完全无动于衷。",16,26],["防水材料","This jacket is made of fabric impervious to wind and rain.","这件外套的面料防风又防水。",30,40]],"ea":1103.095,"em":1105.82,"eb":1110.219,"fz":2129.576},{"i":"s4_167","l":"167","w":"invoice","st":true,"r":"词根 via / voy","p":"/ˈɪnˌvɔɪs/","c":"issue an invoice（开发票）","x":"invoices n. 复数","h":"","a":2134.425,"b":2148.139,"d":13.714,"src":"","m":"n. 发票；发货单；v. 开发票","sa":276.531,"sb":278.135,"ex":[["开发票","Please send us the invoice by the end of the week.","请在这周末前把发票发给我们。",19,26],["动词开票","We'll invoice you once the delivery is complete.","送货完成后我们会给您开票。",6,13]],"ea":1110.219,"em":1113.048,"eb":1116.082,"fz":2144.634},{"i":"s4_168","l":"168","w":"deduce","st":true,"r":"词根 duc / duct","p":"/dɪˈdus/","c":"deduce from（从…推断）","x":"deduction n. 推论 · deductive adj. 演绎的","h":"","a":2148.139,"b":2159.054,"d":10.915,"src":"","m":"v. 推断；演绎","sa":278.135,"sb":279.737,"ex":[["推断","From the wet umbrella, I deduced it was raining outside.","看伞是湿的，我推断外面在下雨。",25,32],["推理","It's hard to deduce what happened from just one photo.","光凭一张照片很难推断发生了什么。",13,19]],"ea":1116.082,"em":1119.703,"eb":1123.13,"fz":2155.319},{"i":"s4_169","l":"169","w":"deduct","st":true,"r":"词根 duc / duct","p":"/dɪˈdʌkt/","c":"deduct tax from salary（从工资中扣税）","x":"deduction n. 扣除 · deductible adj. 可扣除的","h":"","a":2159.054,"b":2170.698,"d":11.644,"src":"","m":"v. 扣除；减去","sa":279.737,"sb":281.195,"ex":[["扣钱/税","They automatically deduct taxes from your monthly paycheck.","他们每个月会自动从工资里扣税。",19,25],["扣分","The teacher will deduct points for late homework.","作业晚交老师会扣分。",17,23]],"ea":1123.13,"em":1126.648,"eb":1129.803,"fz":2165.925},{"i":"s4_170","l":"170","w":"reproduction","st":true,"r":"词根 duc / duct","p":"/ˌriprəˈdʌkʃən/","c":"sexual reproduction（有性生殖）","x":"reproduce v. 复制；繁殖 · reproductive adj. 生殖的","h":"","a":2170.698,"b":2184.359,"d":13.661,"src":"","m":"n. 复制品；复制；生殖；繁殖","sa":281.195,"sb":283.097,"ex":[["艺术复制品","That painting on the wall is just a cheap reproduction.","墙上那幅画只是个便宜的复制品。",42,54],["生物","We learned about plant reproduction in biology class.","生物课上我们学了植物的繁殖。",23,35]],"ea":1129.803,"em":1132.942,"eb":1136.562,"fz":2180.285},{"i":"s4_171","l":"171","w":"captive","st":true,"r":"词根 cap / cept / cep","p":"/ˈkæptɪv/","c":"take sb captive（俘虏某人）","x":"captivity n. 囚禁 · capture v. 捕获","h":"","a":2184.359,"b":2198.531,"d":14.171,"src":"","m":"adj. 被俘的；被关起来的；n. 俘虏","sa":283.097,"sb":284.595,"ex":[["动物园/圈养","Animals raised in captivity often can't survive in the wild.","圈养长大的动物往往没法在野外生存。",18,27],["迷住/俘虏","The storyteller held the kids captive for a full hour.","讲故事的人把孩子们迷住了整整一小时。",30,37]],"ea":1136.562,"em":1140.687,"eb":1144.406,"fz":2194.633},{"i":"s4_172","l":"172","w":"deceptive","st":true,"r":"词根 cap / cept / cep","p":"/dɪˈsɛptɪv/","c":"appearances can be deceptive（人不可貌相）","x":"deceive v. 欺骗 · deception n. 欺骗","h":"","a":2198.531,"b":2212.202,"d":13.671,"src":"","m":"adj. 骗人的；虚假的；容易让人误解的","sa":284.595,"sb":286.257,"ex":[["表象骗人","Appearances can be deceptive—that tiny shop has amazing food.","人不可貌相，那家小店的菜好吃极了。",19,28],["广告","The ad was deceptive about the hidden service fees.","那条广告隐瞒了额外服务费，太骗人了。",11,20]],"ea":1144.406,"em":1148.604,"eb":1151.912,"fz":2207.589},{"i":"s4_173","l":"173","w":"exceptional","st":true,"r":"词根 cap / cept / cep","p":"/ɪkˈsɛpʃənəl/","c":"exceptional talent（非凡的才能）","x":"exception n. 例外 · exceptionally adv. 格外","h":"","a":2212.202,"b":2225.051,"d":12.849,"src":"","m":"adj. 杰出的；异常的；例外的","sa":286.257,"sb":288.018,"ex":[["杰出","She's an exceptional pianist for someone so young.","她年纪这么小钢琴就弹得这么好，太出众了。",9,20],["特殊情况","We only allow refunds under exceptional circumstances.","只有在特殊情况下我们才允许退款。",28,39]],"ea":1151.912,"em":1155.078,"eb":1158.981,"fz":2220.971},{"i":"s4_174","l":"174","w":"detain","st":true,"r":"词根 ten / tin / tain","p":"/dɪˈteɪn/","c":"be detained by police（被警方拘留）","x":"detention n. 拘留 · detainee n. 被拘留者","h":"","a":2225.051,"b":2236.909,"d":11.858,"src":"","m":"v. 拘留；扣押；耽搁","sa":288.018,"sb":289.561,"ex":[["v. 拘留","He was detained by police for questioning.","他被警方拘留问话。",7,15],["v. 耽搁","Sorry I'm late; I was detained at the office.","抱歉迟到了，我在办公室被耽搁了。",22,30]],"ea":1158.981,"em":1161.566,"eb":1165.303,"fz":2232.579},{"i":"s4_175","l":"175","w":"continuity","st":true,"r":"词根 ten / tin / tain","p":"/ˌkɑntəˈnuəti/","c":"ensure continuity（确保连续性）","x":"continue v. 继续 · continuous adj. 连续的","h":"","a":2236.909,"b":2248.907,"d":11.998,"src":"","m":"n. 连续性；连贯性","sa":289.561,"sb":291.35,"ex":[["工作交接","Having the same teacher helps maintain continuity for the kids.","一直由同一位老师带能帮孩子保持学习连贯性。",39,49],["影视","A sharp viewer spotted a continuity error in the movie.","眼尖的观众在电影里发现了一处穿帮镜头。",25,35]],"ea":1165.303,"em":1169.244,"eb":1173.035,"fz":2244.789},{"i":"s4_176","l":"176","w":"pertinent","st":true,"r":"词根 ten / tin / tain","p":"/ˈpɜrtənənt/","c":"pertinent to（与…相关）","x":"pertain v. 关于 · impertinent adj. 无礼的","h":"","a":2248.907,"b":2259.646,"d":10.739,"src":"","m":"adj. 相关的；切题的","sa":291.35,"sb":292.875,"ex":[["切题","Please keep your questions pertinent to today's budget.","请大家提问时紧扣今天的预算主题。",27,36],["相关","She shared a few pertinent tips before my interview.","我面试前她分享了几条很实用的相关建议。",17,26]],"ea":1173.035,"em":1176.1,"eb":1179.613,"fz":2256.109},{"i":"s4_177","l":"177","w":"propose","st":true,"r":"词根 pos","p":"/prəˈpoʊz/","c":"propose a plan（提出计划）","x":"proposal n. 提议 · proposition n. 主张","h":"","a":2259.646,"b":2271.862,"d":12.216,"src":"","m":"v. 提议；建议；求婚；打算","sa":292.875,"sb":294.375,"ex":[["v. 提议","I propose that we meet again next week.","我提议我们下周再碰一次。",2,9],["v. 求婚","He proposed to her on the beach.","他在海边向她求婚了。",3,11]],"ea":1179.613,"em":1182.152,"eb":1184.499,"fz":2268.154},{"i":"s4_178","l":"178","w":"oppose","st":true,"r":"词根 pos","p":"/əˈpoʊz/","c":"be opposed to（反对）","x":"opposition n. 反对 · opposite adj. 相反的","h":"","a":2271.862,"b":2282.136,"d":10.274,"src":"","m":"v. 反对；对抗","sa":294.375,"sb":295.896,"ex":[["v. 反对","Many parents oppose the new school rules.","很多家长反对新校规。",13,19],["v. 与…对抗（as opposed to）","I prefer walking, as opposed to taking the bus.","比起坐公交，我更喜欢走路。",21,28]],"ea":1184.499,"em":1187.289,"eb":1190.705,"fz":2278.935},{"i":"s4_179","l":"179","w":"composite","st":true,"r":"词根 pos","p":"/kəmˈpɑzət/","c":"composite materials（复合材料）","x":"compose v. 组成 · composition n. 构成","h":"","a":2282.136,"b":2297.916,"d":15.779,"src":"","m":"adj. 合成的；混合的；n. 合成物；复合材料","sa":295.896,"sb":297.498,"ex":[["材料","Modern tennis rackets are made of light composite materials.","现代网球拍是用轻质复合材料做的。",40,49],["合成","The police sketched a composite image of the suspect.","警方画了张嫌疑人的合成画像。",22,31]],"ea":1190.705,"em":1194.587,"eb":1198.184,"fz":2293.897},{"i":"s4_180","l":"180","w":"exclaim","st":true,"r":"词根 claim","p":"/ɪkˈskleɪm/","c":"exclaim in surprise（惊讶地叫出来）","x":"exclamation n. 感叹","h":"","a":2297.916,"b":2310.481,"d":12.565,"src":"","m":"v. 惊叫；呼喊；大声说","sa":297.498,"sb":299.28,"ex":[["惊叫","“Wait, is that really you?” she exclaimed in surprise.","“等等，真的是你吗？”她惊讶地叫了出来。",32,41],["赞叹","Everyone exclaimed at how bright the fireworks were.","大家看到烟花那么亮都忍不住惊叹。",9,18]],"ea":1198.184,"em":1201.969,"eb":1205.667,"fz":2306.184},{"i":"s4_181","l":"181","w":"declaim","st":true,"r":"词根 claim","p":"/dɪˈkleɪm/","c":"declaim a poem（朗诵诗歌）","x":"declamation n. 慷慨陈词","h":"","a":2310.481,"b":2321.675,"d":11.195,"src":"","m":"v. 慷慨陈词；朗诵","sa":299.28,"sb":300.884,"ex":[["朗诵","He loved to declaim Shakespeare lines in the living room.","他喜欢在客厅里声情并茂地朗诵莎士比亚台词。",12,19],["慷慨陈词","The speaker began to declaim against rising food prices.","演讲者开始慷慨激昂地抨击食品涨价。",21,28]],"ea":1205.667,"em":1208.998,"eb":1212.921,"fz":2317.947},{"i":"s4_182","l":"182","w":"disclaim","st":true,"r":"词根 claim","p":"/dɪsˈkleɪm/","c":"disclaim responsibility（否认责任）","x":"disclaimer n. 免责声明","h":"","a":2321.675,"b":2334.814,"d":13.138,"src":"","m":"v. 否认；不承认；放弃（权利）","sa":300.884,"sb":302.618,"ex":[["免责声明","The hotel disclaims any responsibility for lost valuables.","酒店声明对遗失的贵重物品概不负责。",10,19],["否认","He quickly disclaimed any link to the rumor.","他赶紧否认自己跟那个谣言有任何关系。",11,21]],"ea":1212.921,"em":1217.02,"eb":1220.356,"fz":2330.561},{"i":"s4_183","l":"183","w":"insert","st":true,"r":"词根 sert","p":"/ɪnˈsɜrt/","c":"insert a coin（投入硬币）","x":"insertion n. 插入","h":"","a":2334.814,"b":2347.821,"d":13.008,"src":"","m":"v. 插入；嵌入；n. 插入物","sa":302.618,"sb":304.038,"ex":[["日常操作","Insert the card with the chip facing up.","插卡时把芯片朝上。",0,6],["编辑","I need to insert one more chart into the presentation.","我得往演示文稿里再插一张图表。",10,16]],"ea":1220.356,"em":1222.937,"eb":1226.424,"fz":2344.239},{"i":"s4_184","l":"184","w":"assert","st":true,"r":"词根 sert","p":"/əˈsɜrt/","c":"assert one's rights（维护自己的权利）","x":"assertion n. 断言 · assertive adj. 坚定自信的","h":"","a":2347.821,"b":2360.696,"d":12.874,"src":"","m":"v. 断言；坚持主张；维护（权利）","sa":304.038,"sb":305.442,"ex":[["维护权利","Don't be afraid to assert your rights as a customer.","别不敢维护你作为消费者的权利。",19,25],["断言","She asserted that the delay wasn't her team's fault.","她坚定地表示延误不是她团队的错。",4,12]],"ea":1226.424,"em":1229.454,"eb":1232.842,"fz":2356.391},{"i":"s4_185","l":"185","w":"dissertation","st":true,"r":"词根 sert","p":"/ˌdɪsərˈteɪʃən/","c":"a doctoral dissertation（博士论文）","x":"thesis n. 论文","h":"","a":2360.696,"b":2373.322,"d":12.627,"src":"","m":"n. 学位论文；专题论文","sa":305.442,"sb":307.28,"ex":[["学位论文","He spent two years researching his doctoral dissertation.","他花了两年时间做博士论文的研究。",44,56],["吐槽","She wrote a whole dissertation in the group chat about coffee.","她在群里关于咖啡写了一篇长篇大论。",18,30]],"ea":1232.842,"em":1236.398,"eb":1240.117,"fz":2369.198},{"i":"s4_186","l":"186","w":"encyclopedia","st":true,"r":"词根 ped (paed)","p":"/ɪnˌsaɪkləˈpidiə/","c":"an online encyclopedia（网络百科全书）","x":"encyclopedic adj. 百科全书式的","h":"","a":2373.322,"b":2386.632,"d":13.31,"src":"","m":"n. 百科全书","sa":307.28,"sb":309.407,"ex":[["百科全书","We used to keep a huge encyclopedia on the bookshelf.","我们以前书架上摆着一大套百科全书。",23,35],["比喻","My dad is a walking encyclopedia of baseball stats.","我爸简直是棒球数据的活百科全书。",20,32]],"ea":1240.117,"em":1243.782,"eb":1248.051,"fz":2381.855},{"i":"s4_187","l":"187","w":"pediatrician","st":true,"r":"词根 ped (paed)","p":"/ˌpidiəˈtrɪʃən/","c":"take the baby to a pediatrician（带宝宝去看儿科医生）","x":"pediatrics n. 儿科","h":"","a":2386.632,"b":2399.426,"d":12.794,"src":"","m":"n. 儿科医生","sa":309.407,"sb":311.285,"ex":[["带娃看病","We're taking the baby to the pediatrician for his checkup.","我们要带宝宝去看儿科医生做体检。",29,41],["推荐","Can you recommend a good English-speaking pediatrician nearby?","能推荐个附近会说英语的好儿科医生吗？",42,54]],"ea":1248.051,"em":1251.341,"eb":1255.221,"fz":2394.248},{"i":"s4_188","l":"188","w":"pedagogy","st":true,"r":"词根 ped (paed)","p":"/ˈpɛdəˌgoʊdʒi/","c":"modern pedagogy（现代教学法）","x":"pedagogical adj. 教学的","h":"","a":2399.426,"b":2411.527,"d":12.101,"src":"","m":"n. 教育学；教学法","sa":311.285,"sb":313.072,"ex":[["教学法","Her pedagogy focuses on learning through real-life projects.","她的教学法侧重于通过真实项目来学习。",4,12],["教育讨论","Modern pedagogy encourages students to ask more questions.","现代教育学鼓励学生多提问。",7,15]],"ea":1255.221,"em":1259.134,"eb":1263.465,"fz":2407.377},{"i":"s4_189","l":"189","w":"graphic","st":true,"r":"词根 graph / gram","p":"/ˈgræfɪk/","c":"graphic design（平面设计）","x":"graphics n. 图形 · graph n. 图表","h":"","a":2411.527,"b":2427.666,"d":16.139,"src":"","m":"adj. 图形的；图解的；（描写）生动的；n. 图形；图表","sa":313.072,"sb":314.637,"ex":[["设计","He works in graphic design for a small studio.","他在一家小工作室做平面设计。",12,19],["描写生动","The news report gave a graphic account of the earthquake.","新闻报道生动详细地描述了地震情况。",23,30]],"ea":1263.465,"em":1266.633,"eb":1270.271,"fz":2423.901},{"i":"s4_190","l":"190","w":"photography","st":true,"r":"词根 graph / gram","p":"/fəˈtɑgrəfi/","c":"digital photography（数码摄影）","x":"photograph n. 照片 · photographer n. 摄影师","h":"","a":2427.666,"b":2439.658,"d":11.992,"src":"","m":"n. 摄影；摄影术","sa":314.637,"sb":316.475,"ex":[["爱好","I got into street photography during my trip to Kyoto.","去京都旅行时我迷上了街头摄影。",18,29],["专业","Digital photography makes it so easy to practice every day.","数码摄影让每天练习变得特别方便。",8,19]],"ea":1270.271,"em":1273.659,"eb":1277.869,"fz":2435.692},{"i":"s4_191","l":"191","w":"diagram","st":true,"r":"词根 graph / gram","p":"/ˈdaɪəˌgræm/","c":"draw a diagram（画示意图）","x":"diagrammatic adj. 图解的","h":"","a":2439.658,"b":2454.831,"d":15.173,"src":"","m":"n. 图表；图解；示意图；v. 用图解表示","sa":316.475,"sb":318.217,"ex":[["n. 示意图","The diagram shows how to put the shelf together.","示意图说明了怎么组装这个架子。",4,11],["n. 图解","Can you draw me a diagram? I'm a visual learner.","你能给我画个图吗？我是看图才懂的人。",18,25]],"ea":1277.869,"em":1280.928,"eb":1284.627,"fz":2450.997},{"i":"s4_192","l":"192","w":"nerve","st":true,"r":"词根 nerv / neur","p":"/nɜrv/","c":"get on one's nerves（使人心烦）","x":"nervous adj. 紧张的","h":"","a":2454.831,"b":2466.929,"d":12.099,"src":"","m":"n. 神经；勇气；（复数）紧张","sa":318.217,"sb":319.648,"ex":[["心烦","That constant tapping noise is getting on my nerves.","那种不停敲击的声音听得我心烦死了。",45,51],["勇气","It took a lot of nerve to ask for a raise.","开口要求加薪需要很大勇气。",17,22]],"ea":1284.627,"em":1287.722,"eb":1290.65,"fz":2462.923},{"i":"s4_193","l":"193","w":"nervous","st":true,"r":"词根 nerv / neur","p":"/ˈnɜrvəs/","c":"feel nervous about（对…感到紧张）","x":"nervously adv. 紧张地 · nervousness n. 紧张","h":"","a":2466.929,"b":2479.441,"d":12.512,"src":"","m":"adj. 紧张的；不安的；神经的","sa":319.648,"sb":321.289,"ex":[["紧张","I always get nervous right before a job interview.","每次面试前我都会紧张。",13,20],["日常安慰","Don't be nervous—you've practiced this a hundred times.","别紧张，你都练过一百遍了。",9,16]],"ea":1290.65,"em":1293.896,"eb":1297.678,"fz":2475.227},{"i":"s4_194","l":"194","w":"neurologist","st":true,"r":"词根 nerv / neur","p":"/nʊˈrɑlədʒɪst/","c":"see a neurologist（看神经科）","x":"neurology n. 神经学 · neural adj. 神经的","h":"","a":2479.441,"b":2492.573,"d":13.132,"src":"","m":"n. 神经科医生；神经学家","sa":321.289,"sb":323.221,"ex":[["看病","Her doctor referred her to a neurologist for her migraines.","医生把她转诊去神经科看偏头痛。",29,40],["职业","He's been practicing as a neurologist for fifteen years.","他当神经科医生已经十五年了。",26,37]],"ea":1297.678,"em":1301.321,"eb":1305.392,"fz":2488.513},{"i":"s4_195","l":"195","w":"monarch","st":true,"r":"词根 arch","p":"/ˈmɑnərk/","c":"an absolute monarch（专制君主）","x":"monarchy n. 君主制","h":"","a":2492.573,"b":2503.718,"d":11.145,"src":"","m":"n. 君主；帝王","sa":323.221,"sb":324.808,"ex":[["历史/王室","The country changed from an absolute monarch to a parliament.","这个国家从君主专制变成了议会制。",37,44],["自然","We saw dozens of monarch butterflies in the park.","我们在公园里看到了几十只帝王蝶。",17,24]],"ea":1305.392,"em":1309.016,"eb":1312.497,"fz":2499.63},{"i":"s4_196","l":"196","w":"anarchy","st":true,"r":"词根 arch","p":"/ˈænərki/","c":"descend into anarchy（陷入混乱）","x":"anarchist n. 无政府主义者","h":"","a":2503.718,"b":2516.574,"d":12.856,"src":"","m":"n. 无政府状态；政治混乱；混乱","sa":324.808,"sb":326.408,"ex":[["混乱","Without a moderator, the online forum descended into anarchy.","没有版主，那个网上论坛陷入了一片混乱。",53,60],["日常夸张","Five minutes after the teacher stepped out, it was total anarchy.","老师刚出去五分钟，教室里就乱成一锅粥了。",57,64]],"ea":1312.497,"em":1316.634,"eb":1321.216,"fz":2512.452},{"i":"s4_197","l":"197","w":"patriarchic","st":true,"r":"词根 arch","p":"/ˌpeɪtriˈɑrkɪk/","c":"a patriarchic society（父权社会）","x":"patriarch n. 家长 · patriarchy n. 父权制","h":"","a":2516.574,"b":2529.65,"d":13.075,"src":"","m":"adj. 父权制的；家长制的","sa":326.408,"sb":328.363,"ex":[["社会讨论","The novel criticizes a strictly patriarchic family system.","那部小说批判了严格的父权家庭制度。",32,43],["历史","Many ancient societies were strongly patriarchic.","许多古代社会都是典型的父权制。",37,48]],"ea":1321.216,"em":1325.314,"eb":1329.015,"fz":2525.257},{"i":"s4_198","l":"198","w":"navigate","st":true,"r":"词根 nav / naus","p":"/ˈnævəˌgeɪt/","c":"navigate the website（浏览网站）","x":"navigation n. 导航 · navigator n. 领航员","h":"","a":2529.65,"b":2541.626,"d":11.976,"src":"","m":"v. 导航；航行；找到方向","sa":328.363,"sb":329.951,"ex":[["找路","Can you help me navigate while I focus on driving?","我专心开车，你能帮我看导航吗？",16,24],["浏览网站","This banking website is so hard to navigate.","这家银行的网站太难找入口了。",35,43]],"ea":1329.015,"em":1332.002,"eb":1335.556,"fz":2537.759},{"i":"s4_199","l":"199","w":"naval","st":true,"r":"词根 nav / naus","p":"/ˈneɪvəl/","c":"a naval base（海军基地）","x":"navy n. 海军","h":"","a":2541.626,"b":2552.269,"d":10.643,"src":"","m":"adj. 海军的；军舰的","sa":329.951,"sb":331.395,"ex":[["海军","My uncle was stationed at a naval base in Yokosuka.","我叔叔以前驻扎在横须贺的海军基地。",28,33],["历史","The museum has models of old naval ships.","博物馆里有古代海军军舰的模型。",29,34]],"ea":1335.556,"em":1339.041,"eb":1342.472,"fz":2548.606},{"i":"s4_200","l":"200","w":"nausea","st":true,"r":"词根 nav / naus","p":"/ˈnɔziə/","c":"feel nausea（感到恶心）","x":"nauseous adj. 恶心的","h":"","a":2552.269,"b":2563.268,"d":10.999,"src":"","m":"n. 恶心；反胃；晕船","sa":331.395,"sb":332.801,"ex":[["晕船","I felt a wave of nausea as soon as the ferry started rocking.","渡轮一晃，我就一阵反胃恶心。",17,23],["生病","The medicine helped relieve her morning nausea.","那种药帮她缓解了早上的恶心感。",40,46]],"ea":1342.472,"em":1346.253,"eb":1349.442,"fz":2559.853},{"i":"s4_201","l":"201","w":"fort","st":true,"r":"词根 fort","p":"/fɔrt/","c":"hold the fort（代为照管）","x":"fortify v. 加固","h":"","a":2563.268,"b":2572.984,"d":9.716,"src":"","m":"n. 堡垒；要塞","sa":332.801,"sb":334.03,"ex":[["代为照管","I'm stepping out for coffee—can you hold the fort?","我出去买杯咖啡，你能帮我照看一下吗？",45,49],["孩子玩耍","The kids built a giant pillow fort in the living room.","孩子们在客厅里搭了个大枕头堡垒。",30,34]],"ea":1349.442,"em":1352.281,"eb":1355.951,"fz":2569.46},{"i":"s4_202","l":"202","w":"fortress","st":true,"r":"词根 fort","p":"/ˈfɔrtrəs/","c":"an impregnable fortress（坚不可摧的堡垒）","x":"fort n. 要塞","h":"","a":2572.984,"b":2585.699,"d":12.715,"src":"","m":"n. 堡垒；要塞；城堡","sa":334.03,"sb":335.662,"ex":[["古迹","We hiked up the hill to see the old stone fortress.","我们爬上山去看那座古老的石砌城堡。",42,50],["比喻","With three locks on the door, his apartment is like a fortress.","门上装了三把锁，他公寓简直像座堡垒。",54,62]],"ea":1355.951,"em":1359.164,"eb":1363.873,"fz":2580.942},{"i":"s4_203","l":"203","w":"effort","st":true,"r":"词根 fort","p":"/ˈɛfərt/","c":"make an effort（努力）","x":"effortless adj. 不费力的","h":"","a":2585.699,"b":2595.96,"d":10.261,"src":"","m":"n. 努力；尝试；费力","sa":335.662,"sb":337.005,"ex":[["努力","Thanks for making the effort to come all this way.","谢谢你大老远专门跑一趟。",22,28],["费力","It took a lot of effort to carry that sofa upstairs.","把那张沙发搬上楼费了老鼻子劲了。",17,23]],"ea":1363.873,"em":1366.658,"eb":1370.353,"fz":2592.857},{"i":"s4_204","l":"204","w":"affirm","st":true,"r":"词根 firm","p":"/əˈfɜrm/","c":"affirm one's commitment（重申承诺）","x":"affirmation n. 肯定 · affirmative adj. 肯定的","h":"","a":2595.96,"b":2608.039,"d":12.078,"src":"","m":"v. 断言；肯定；证实","sa":337.005,"sb":338.624,"ex":[["肯定/重申","Both sides affirmed their commitment to the agreement.","双方都重申了对协议的承诺。",11,19],["确认","She nodded to affirm that she'd heard the instructions.","她点点头确认自己听清了指示。",14,20]],"ea":1370.353,"em":1373.371,"eb":1376.996,"fz":2603.848},{"i":"s4_205","l":"205","w":"firm","st":true,"r":"词根 firm","p":"/fɜrm/","c":"a law firm（律师事务所）","x":"firmly adv. 坚定地","h":"","a":2608.039,"b":2624.142,"d":16.103,"src":"","m":"n. 公司；adj. 结实的；坚定的；v.（使）变得坚实","sa":338.624,"sb":340.018,"ex":[["公司","He joined an accounting firm right after graduation.","他一毕业就进了一家会计师事务所。",24,28],["坚定/结实","You have to be firm with kids about bedtime.","到了睡觉时间，对孩子得态度坚定点。",15,19]],"ea":1376.996,"em":1380.226,"eb":1383.032,"fz":2620.379},{"i":"s4_206","l":"206","w":"infirmity","st":true,"r":"词根 firm","p":"/ɪnˈfɜrməti/","c":"the infirmity of old age（年老体衰）","x":"infirm adj. 体弱的","h":"","a":2624.142,"b":2636.698,"d":12.556,"src":"","m":"n. 衰弱；疾病；虚弱","sa":340.018,"sb":341.732,"ex":[["年老体衰","Despite the infirmity of old age, Grandpa still gardens daily.","尽管年老体衰，爷爷每天还是会打理花园。",12,21],["体弱","She didn't let her physical infirmity stop her from traveling.","她没有让身体虚弱阻止自己去旅行。",28,37]],"ea":1383.032,"em":1387.328,"eb":1391.191,"fz":2632.37},{"i":"s4_207","l":"207","w":"floral","st":true,"r":"词根 flor / flour","p":"/ˈflɔrəl/","c":"a floral pattern（花卉图案）","x":"flora n. 植物群 · florist n. 花店老板","h":"","a":2636.698,"b":2647.526,"d":10.828,"src":"","m":"adj. 花的；以花装饰的","sa":341.732,"sb":343.148,"ex":[["花纹","She wore a light floral dress to the picnic.","她穿了条轻盈的碎花裙去野餐。",17,23],["味道","This jasmine tea has a lovely floral aroma.","这款茉莉花茶有股很宜人的花香。",30,36]],"ea":1391.191,"em":1393.922,"eb":1397.703,"fz":2643.72},{"i":"s4_208","l":"208","w":"flourish","st":true,"r":"词根 flor / flour","p":"/ˈflɜrɪʃ/","c":"business flourished（生意兴隆）","x":"flourishing adj. 繁荣的","h":"","a":2647.526,"b":2660.63,"d":13.104,"src":"","m":"v. 繁荣；兴旺；（植物）茂盛；挥舞","sa":343.148,"sb":344.709,"ex":[["生意兴隆","His little noodle shop really flourished after the food blog post.","美食博主推荐之后，他的小面馆生意红火极了。",30,40],["植物茂盛","These herbs flourish on a sunny windowsill.","这些香草在向阳的窗台上长得特别旺。",12,20]],"ea":1397.703,"em":1401.629,"eb":1404.905,"fz":2656.689},{"i":"s4_209","l":"209","w":"flowering","st":true,"r":"词根 flor / flour","p":"/ˈflaʊərɪŋ/","c":"the flowering of culture（文化繁荣期）","x":"flower v. 开花；繁荣","h":"","a":2660.63,"b":2672.965,"d":12.336,"src":"","m":"n. 繁荣时期；开花；鼎盛","sa":344.709,"sb":346.255,"ex":[["文化鼎盛","The Edo period saw a great flowering of popular art.","江户时代见证了大众艺术的繁荣时期。",27,36],["开花","The cherry trees are in full flowering this week.","这周樱花树开得正盛。",29,38]],"ea":1404.905,"em":1408.637,"eb":1411.884,"fz":2668.625},{"i":"s4_210","l":"210","w":"finitude","st":true,"r":"词根 fin","p":"/ˈfɪnəˌtud/","c":"human finitude（人的有限性）","x":"finite adj. 有限的 · infinite adj. 无限的","h":"","a":2672.965,"b":2684.308,"d":11.342,"src":"","m":"n. 有限；有限性","sa":346.255,"sb":347.935,"ex":[["人生哲学","Turning fifty made him think more about human finitude.","到了五十岁，他开始更多思考人生的有限。",46,54],["资源","We have to respect the finitude of natural resources.","我们必须正视自然资源的有限性。",23,31]],"ea":1411.884,"em":1415.166,"eb":1418.803,"fz":2680.474},{"i":"s4_211","l":"211","w":"finale","st":true,"r":"词根 fin","p":"/fəˈnæli/","c":"a grand finale（压轴大戏）","x":"final adj. 最后的","h":"","a":2684.308,"b":2695.932,"d":11.624,"src":"","m":"n. 终场；结局；终曲","sa":347.935,"sb":349.472,"ex":[["压轴","The fireworks were the grand finale of the summer festival.","烟花表演是夏日祭的压轴大戏。",29,35],["剧集大结局","Don't spoil the season finale—I haven't watched it yet!","别剧透季终大结局，我还没看呢！",23,29]],"ea":1418.803,"em":1422.345,"eb":1426.04,"fz":2692.062},{"i":"s4_212","l":"212","w":"definite","st":true,"r":"词根 fin","p":"/ˈdɛfənət/","c":"a definite answer（明确的答复）","x":"definitely adv. 肯定 · define v. 定义","h":"","a":2695.932,"b":2707.696,"d":11.764,"src":"","m":"adj. 明确的；肯定的；确定的","sa":349.472,"sb":350.943,"ex":[["明确答复","Can you give me a definite answer by tomorrow noon?","明天中午前你能给我个明确答复吗？",18,26],["明显","There's a definite chill in the air tonight.","今晚空气里明显带着凉意。",10,18]],"ea":1426.04,"em":1428.803,"eb":1431.313,"fz":2703.782},{"i":"s4_213","l":"213","w":"excise","st":true,"r":"词根 cis / cid","p":"/ɪkˈsaɪz/","c":"excise a tumor（切除肿瘤）","x":"excision n. 切除","h":"","a":2707.696,"b":2722.469,"d":14.773,"src":"","m":"v. 切除；删去；n. 消费税；货物税","sa":350.943,"sb":352.574,"ex":[["删去/切除","The editor decided to excise two boring chapters from the book.","编辑决定把书里两章无聊的内容删掉。",22,28],["税种","The government raised the excise tax on cigarettes.","政府提高了香烟的消费税。",26,32]],"ea":1431.313,"em":1435.317,"eb":1439.042,"fz":2718.713},{"i":"s4_214","l":"214","w":"decisive","st":true,"r":"词根 cis / cid","p":"/dɪˈsaɪsɪv/","c":"a decisive moment（决定性的时刻）","x":"decide v. 决定 · decision n. 决定","h":"","a":2722.469,"b":2735.797,"d":13.328,"src":"","m":"adj. 关键的；决定性的；果断的","sa":352.574,"sb":354.37,"ex":[["adj. 果断的","We need a decisive leader right now.","我们现在需要一位果断的领导。",10,18],["adj. 决定性的","That was the decisive moment of the game.","那是比赛的决定性时刻。",13,21]],"ea":1439.042,"em":1441.561,"eb":1444.44,"fz":2731.547},{"i":"s4_215","l":"215","w":"indecision","st":true,"r":"词根 cis / cid","p":"/ˌɪndɪˈsɪʒən/","c":"after a moment's indecision（犹豫片刻之后）","x":"indecisive adj. 犹豫不决的","h":"","a":2735.797,"b":2748.761,"d":12.964,"src":"","m":"n. 优柔寡断；犹豫不决","sa":354.37,"sb":356.115,"ex":[["犹豫不决","After a moment's indecision, I ordered the spicy curry.","犹豫了一小会儿后，我还是点了辣咖喱。",17,27],["错过机会","His indecision cost us the last cheap flight.","他犹豫不决，害我们错过了最后一班便宜机票。",4,14]],"ea":1444.44,"em":1448.266,"eb":1451.649,"fz":2744.025},{"i":"s4_216","l":"216","w":"comprehend","st":true,"r":"词根 prehend / prey","p":"/ˌkɑmprɪˈhɛnd/","c":"fail to comprehend（无法理解）","x":"comprehension n. 理解 · comprehensive adj. 全面的","h":"","a":2748.761,"b":2760.288,"d":11.527,"src":"","m":"v. 理解；领会","sa":356.115,"sb":357.929,"ex":[["理解","I still can't comprehend how he finished that marathon.","我至今没法理解他是怎么跑完那场马拉松的。",14,24],["听懂","She spoke so fast I could barely comprehend a word.","她说得太快，我几乎一个字都没听懂。",33,43]],"ea":1451.649,"em":1454.949,"eb":1458.875,"fz":2756.312},{"i":"s4_217","l":"217","w":"apprehend","st":true,"r":"词根 prehend / prey","p":"/ˌæprɪˈhɛnd/","c":"apprehend a suspect（逮捕嫌疑人）","x":"apprehension n. 忧虑；逮捕 · apprehensive adj. 担心的","h":"","a":2760.288,"b":2773.069,"d":12.781,"src":"","m":"v. 逮捕；理解；领会；忧虑","sa":357.929,"sb":359.653,"ex":[["逮捕","Police managed to apprehend the thief near the station.","警方在车站附近抓住了小偷。",18,27],["领会","It took me a while to apprehend the full meaning of his note.","我好一会儿才领会他纸条里的全部意思。",22,31]],"ea":1458.875,"em":1462.11,"eb":1465.989,"fz":2768.953},{"i":"s4_218","l":"218","w":"prey","st":true,"r":"词根 prehend / prey","p":"/preɪ/","c":"prey on（捕食；折磨）","x":"predator n. 捕食者 · predatory adj. 掠夺的","h":"","a":2773.069,"b":2786.899,"d":13.83,"src":"","m":"n. 猎物；受害者；v. 捕食；折磨","sa":359.653,"sb":361.004,"ex":[["捕食","Owls usually prey on mice and small birds at night.","猫头鹰通常在夜间捕食老鼠和小鸟。",13,17],["骗子/受害者","Scammers often prey on elderly people over the phone.","骗子经常在电话里专挑老人下手。",15,19]],"ea":1465.989,"em":1469.325,"eb":1473.414,"fz":2783.135},{"i":"s4_219","l":"219","w":"stringent","st":true,"r":"词根 string / strain / stress","p":"/ˈstrɪndʒənt/","c":"stringent rules（严格的规定）","x":"strict adj. 严格的","h":"","a":2786.899,"b":2799.848,"d":12.949,"src":"","m":"adj. 严格的；紧缩的；（财政）紧的","sa":361.004,"sb":362.676,"ex":[["严格规定","The airport has stringent rules about carrying liquids.","机场对携带液体有非常严格的规定。",16,25],["预算紧张","We're working under a stringent budget this quarter.","这个季度我们的预算卡得很紧。",22,31]],"ea":1473.414,"em":1476.876,"eb":1479.986,"fz":2795.921},{"i":"s4_220","l":"220","w":"strain","st":true,"r":"词根 string / strain / stress","p":"/streɪn/","c":"put a strain on（给…造成压力）","x":"strained adj. 紧张的","h":"","a":2799.848,"b":2815.844,"d":15.996,"src":"","m":"n. 拉伤；压力；紧张；v. 拉伤；使紧张；过滤","sa":362.676,"sb":364.244,"ex":[["压力","Working two jobs put a huge strain on his health.","打两份工给他的健康造成了巨大压力。",28,34],["拉伤","I pulled a muscle and got a bad back strain.","我拉伤了肌肉，腰伤得不轻。",37,43]],"ea":1479.986,"em":1483.327,"eb":1486.697,"fz":2811.684},{"i":"s4_221","l":"221","w":"stress","st":true,"r":"词根 string / strain / stress","p":"/strɛs/","c":"under stress（处于压力之下）","x":"stressful adj. 压力大的","h":"","a":2815.844,"b":2830.923,"d":15.079,"src":"","m":"n. 压力；强调；重音；v. 强调；使紧张","sa":364.244,"sb":365.717,"ex":[["压力","She's been under a lot of stress before the big exam.","大考前她压力一直很大。",26,32],["强调","I want to stress how important it is to back up your files.","我想强调备份文件有多重要。",10,16]],"ea":1486.697,"em":1490.002,"eb":1493.68,"fz":2827.133},{"i":"s4_222","l":"222","w":"immortal","st":true,"r":"词根 mort / mori","p":"/ɪˈmɔrtəl/","c":"immortal fame（不朽的名声）","x":"mortal adj. 凡人的 · immortality n. 永生","h":"","a":2830.923,"b":2844.905,"d":13.983,"src":"","m":"adj. 不朽的；永生的；n. 不朽人物","sa":365.717,"sb":367.224,"ex":[["经典不朽","That song has become an immortal classic.","那首歌已经成了不朽的经典。",24,32],["神话","In the legend, the hero drank a potion to become immortal.","传说里英雄喝了药水获得了永生。",49,57]],"ea":1493.68,"em":1496.281,"eb":1500.737,"fz":2841.094},{"i":"s4_223","l":"223","w":"moribund","st":true,"r":"词根 mort / mori","p":"/ˈmɔrəˌbʌnd/","c":"a moribund industry（衰退的行业）","x":"mortality n. 死亡率","h":"","a":2844.905,"b":2857.373,"d":12.467,"src":"","m":"adj. 垂死的；停滞不前的","sa":367.224,"sb":369.062,"ex":[["衰退行业","Streaming revived what looked like a moribund music industry.","流媒体救活了原本看似垂死的音乐产业。",37,45],["冷清","The old shopping mall felt completely moribund.","那家老商场冷清得毫无生气。",38,46]],"ea":1500.737,"em":1504.333,"eb":1507.708,"fz":2853.101},{"i":"s4_224","l":"224","w":"murder","st":true,"r":"词根 mort / mori","p":"/ˈmɜrdər/","c":"commit murder（犯谋杀罪）","x":"murderer n. 凶手","h":"","a":2857.373,"b":2870.239,"d":12.866,"src":"","m":"n. 谋杀；凶杀；v. 谋杀","sa":369.062,"sb":370.423,"ex":[["新闻/推理","We're binge-watching a British murder mystery on Netflix.","我们正在网飞上狂追一部英国谋杀悬疑剧。",31,37],["日常夸张","Driving in downtown traffic at five is pure murder.","五点钟在市中心开车堵得简直要命。",44,50]],"ea":1507.708,"em":1511.17,"eb":1515.182,"fz":2866.667},{"i":"s4_225","l":"225","w":"rapture","st":true,"r":"词根 rap / rapt","p":"/ˈræptʃər/","c":"in raptures（欣喜若狂）","x":"rapturous adj. 狂喜的","h":"","a":2870.239,"b":2884.181,"d":13.942,"src":"","m":"n. 狂喜；欣喜若狂；v. 使狂喜","sa":370.423,"sb":371.943,"ex":[["欣喜若狂","The kids were in raptures when it started to snow.","一下雪，孩子们高兴得欣喜若狂。",17,25],["陶醉","She listened to the violin solo in quiet rapture.","她安静而陶醉地听着小提琴独奏。",41,48]],"ea":1515.182,"em":1518.162,"eb":1521.902,"fz":2880.539},{"i":"s4_226","l":"226","w":"rapacious","st":true,"r":"词根 rap / rapt","p":"/rəˈpeɪʃəs/","c":"rapacious landlords（贪婪的房东）","x":"rapacity n. 贪婪","h":"","a":2884.181,"b":2896.531,"d":12.35,"src":"","m":"adj. 贪婪的；掠夺的","sa":371.943,"sb":373.826,"ex":[["贪婪","Renters complained about rapacious landlords raising prices.","租客们抱怨贪婪的房东乱涨房租。",25,34],["掠夺性","Rapacious logging destroyed half the forest.","掠夺性的砍伐毁了一半的森林。",0,9]],"ea":1521.902,"em":1525.954,"eb":1529.445,"fz":2892.289},{"i":"s4_227","l":"227","w":"enrapture","st":true,"r":"词根 rap / rapt","p":"/ɪnˈræptʃər/","c":"be enraptured by（被…迷住）","x":"rapture n. 狂喜","h":"","a":2896.531,"b":2908.434,"d":11.903,"src":"","m":"v. 使狂喜；使着迷","sa":373.826,"sb":375.519,"ex":[["迷住","The audience was completely enraptured by her singing.","观众完全被她的歌声迷住了。",28,38],["沉醉","He stood enraptured by the view from Mount Fuji.","他站在那里，被富士山的景色深深吸引。",9,19]],"ea":1529.445,"em":1532.837,"eb":1536.128,"fz":2904.422},{"i":"s4_228","l":"228","w":"oppress","st":true,"r":"词根 press","p":"/əˈprɛs/","c":"oppress the poor（压迫穷人）","x":"oppression n. 压迫 · oppressive adj. 压抑的","h":"","a":2908.434,"b":2920.367,"d":11.933,"src":"","m":"v. 压迫；使压抑；使烦恼","sa":375.519,"sb":377.061,"ex":[["压迫","The novel is about workers fighting bosses who oppress them.","这部小说讲的是工人反抗压迫他们的老板。",47,54],["闷热压抑","The heavy summer heat began to oppress everyone on the bus.","闷热的暑气让公交车上每个人都觉得压抑难受。",31,38]],"ea":1536.128,"em":1539.709,"eb":1543.606,"fz":2916.653},{"i":"s4_229","l":"229","w":"irrepressible","st":true,"r":"词根 press","p":"/ˌɪrɪˈprɛsəbəl/","c":"irrepressible laughter（忍不住的笑）","x":"repress v. 压抑","h":"","a":2920.367,"b":2933.115,"d":12.749,"src":"","m":"adj. 难以压制的；控制不住的","sa":377.061,"sb":378.967,"ex":[["忍不住","She has an irrepressible smile that lights up the room.","她那灿烂得藏不住的笑容能点亮整个屋子。",11,24],["笑场","An irrepressible burst of laughter broke the silence.","一阵忍不住的笑声打破了沉默。",3,16]],"ea":1543.606,"em":1546.856,"eb":1550.706,"fz":2929.06},{"i":"s4_230","l":"230","w":"tempt","st":true,"r":"词根 tempt / tent","p":"/tɛmpt/","c":"be tempted to do（忍不住想做）","x":"temptation n. 诱惑 · tempting adj. 诱人的","h":"","a":2933.115,"b":2943.792,"d":10.677,"src":"","m":"v. 诱惑；引诱；吸引","sa":378.967,"sb":380.198,"ex":[["诱惑","Don't tempt me with chocolate cake—I'm trying to eat healthy.","别拿巧克力蛋糕诱惑我，我在努力吃健康点。",6,11],["忍不住","I was tempted to skip the gym and stay on the couch.","我差点忍不住翘掉健身房窝沙发上了。",6,13]],"ea":1550.706,"em":1554.228,"eb":1557.768,"fz":2940.057},{"i":"s4_231","l":"231","w":"tentative","st":true,"r":"词根 tempt / tent","p":"/ˈtɛntətɪv/","c":"a tentative plan（暂定计划）","x":"tentatively adv. 试探性地","h":"","a":2943.792,"b":2955.827,"d":12.035,"src":"","m":"adj. 暂定的；试探性的；犹豫的","sa":380.198,"sb":381.727,"ex":[["暂定","We have a tentative plan to meet next Saturday.","我们暂定下周六见面。",10,19],["试探性","The shy puppy took a few tentative steps toward me.","害羞的小狗试探着朝我走了几步。",25,34]],"ea":1557.768,"em":1560.646,"eb":1564.302,"fz":2952.024},{"i":"s4_232","l":"232","w":"exclude","st":true,"r":"词根 clud / clos","p":"/ɪkˈsklud/","c":"exclude the possibility（排除可能性）","x":"exclusion n. 排除 · exclusive adj. 独家的","h":"","a":2955.827,"b":2969.109,"d":13.282,"src":"","m":"v. 排除；不包括；把…排斥在外","sa":381.727,"sb":383.342,"ex":[["v. 不包括","The price on the tag excludes sales tax.","标签上的价格不含消费税。",21,29],["v. 把…排斥在外","The other kids excluded him from their game.","其他孩子不让他一起玩。",15,23]],"ea":1564.302,"em":1567.225,"eb":1570.409,"fz":2964.745},{"i":"s4_233","l":"233","w":"disclose","st":true,"r":"词根 clud / clos","p":"/dɪsˈkloʊz/","c":"disclose information（透露信息）","x":"disclosure n. 披露","h":"","a":2969.109,"b":2981.439,"d":12.33,"src":"","m":"v. 揭露；透露；公开","sa":383.342,"sb":385.078,"ex":[["v. 透露；披露","The company didn't disclose how much it paid.","公司没有透露付了多少钱。",19,27],["v. 公开（个人信息）","You don't have to disclose your age on the form.","你不必在表格上填写年龄。",18,26]],"ea":1570.409,"em":1573.155,"eb":1575.947,"fz":2977.406},{"i":"s4_234","l":"234","w":"dispel","st":true,"r":"词根 pel / puls","p":"/dɪˈspɛl/","c":"dispel rumors（消除谣言）","x":"expel v. 驱逐","h":"","a":2981.439,"b":2993.083,"d":11.644,"src":"","m":"v. 驱散；消除（疑虑等）","sa":385.078,"sb":386.618,"ex":[["v. 消除（谣言）","The company quickly dispelled the rumors.","公司很快就辟了谣。",20,29],["v. 驱散（疑虑、恐惧）","Her calm voice dispelled my fears.","她平静的声音驱散了我的恐惧。",15,24]],"ea":1575.947,"em":1578.591,"eb":1581.381,"fz":2989.217},{"i":"s4_235","l":"235","w":"repulsive","st":true,"r":"词根 pel / puls","p":"/rɪˈpʌlsɪv/","c":"a repulsive smell（令人作呕的气味）","x":"repel v. 击退 · repulsion n. 反感","h":"","a":2993.083,"b":3005.488,"d":12.405,"src":"","m":"adj. 令人厌恶的；排斥的","sa":386.618,"sb":388.321,"ex":[["令人作呕","There's a repulsive smell coming from the fridge.","冰箱里飘出一股让人作呕的味道。",10,19],["厌恶","I find that kind of rude behavior completely repulsive.","我觉得那种粗鲁行为实在令人厌恶。",45,54]],"ea":1581.381,"em":1584.167,"eb":1588.004,"fz":3001.082},{"i":"s4_236","l":"236","w":"objection","st":true,"r":"词根 ject / jac","p":"/əbˈdʒɛkʃən/","c":"raise an objection（提出异议）","x":"object v. 反对 · objective adj. 客观的","h":"","a":3005.488,"b":3017.687,"d":12.199,"src":"","m":"n. 反对；异议；反对理由","sa":388.321,"sb":390.086,"ex":[["提出异议","Does anyone have any objection to starting ten minutes early?","提前十分钟开始，大家有异议吗？",21,30],["反对理由","My only objection is that the venue is too far away.","我唯一的反对理由是场地太远了。",8,17]],"ea":1588.004,"em":1591.267,"eb":1595.394,"fz":3013.987},{"i":"s4_237","l":"237","w":"adjacent","st":true,"r":"词根 ject / jac","p":"/əˈdʒeɪsənt/","c":"adjacent to（与…相邻）","x":"neighboring adj. 邻近的","h":"","a":3017.687,"b":3029.368,"d":11.681,"src":"","m":"adj. 毗连的；邻近的","sa":390.086,"sb":391.902,"ex":[["相邻","Our hotel room is right adjacent to the swimming pool.","我们酒店房间紧挨着游泳池。",24,32],["地理","They bought the empty lot adjacent to their house.","他们买下了紧邻自家房子的那块空地。",26,34]],"ea":1595.394,"em":1598.702,"eb":1601.85,"fz":3025.529},{"i":"s4_238","l":"238","w":"discern","st":true,"r":"词根 cern / cret","p":"/dɪˈsɜrn/","c":"discern a pattern（看出规律）","x":"discernible adj. 可辨别的","h":"","a":3029.368,"b":3041.007,"d":11.639,"src":"","m":"v. 识别；辨认出；洞悉","sa":391.902,"sb":393.485,"ex":[["辨认","I could barely discern the road signs in the pouring rain.","倾盆大雨里我几乎辨认不出路牌。",15,22],["洞察","It's easy to discern a clear pattern in these numbers.","从这些数字里很容易看出明显的规律。",13,20]],"ea":1601.85,"em":1605.231,"eb":1608.62,"fz":3037.32},{"i":"s4_239","l":"239","w":"discreet","st":true,"r":"词根 cern / cret","p":"/dɪˈskrit/","c":"be discreet about（对…守口如瓶）","x":"discretion n. 谨慎；决定权","h":"","a":3041.007,"b":3053.506,"d":12.499,"src":"","m":"adj. 谨慎的；慎重的；不显眼的","sa":393.485,"sb":395.028,"ex":[["谨慎保密","Please be discreet about her surprise birthday party.","关于她的惊喜生日派对，请一定守口如瓶。",10,18],["低调","He made a discreet exit before the speeches started.","演讲开始前他悄悄低调地溜走了。",10,18]],"ea":1608.62,"em":1611.853,"eb":1615.271,"fz":3049.356},{"i":"s4_240","l":"240","w":"veil","st":true,"r":"词根 vel / veil","p":"/veɪl/","c":"a veil of mist（一层薄雾）","x":"unveil v. 揭开","h":"","a":3053.506,"b":3067.74,"d":14.234,"src":"","m":"n. 面纱；遮盖物；v. 蒙着面纱；掩饰","sa":395.028,"sb":396.361,"ex":[["薄雾/面纱","A thin veil of mist covered the lake at dawn.","黎明时湖面上笼罩着一层薄雾。",7,11],["掩饰","She couldn't veil her disappointment when she heard the news.","听到消息时她掩饰不住自己的失望。",13,17]],"ea":1615.271,"em":1618.128,"eb":1621.68,"fz":3063.81},{"i":"s4_241","l":"241","w":"reveal","st":true,"r":"词根 vel / veil","p":"/rɪˈvil/","c":"reveal the truth（揭露真相）","x":"revelation n. 揭露","h":"","a":3067.74,"b":3079.18,"d":11.44,"src":"","m":"v. 揭示；透露；显示","sa":396.361,"sb":397.795,"ex":[["揭露/透露","They'll reveal the winner at the end of the show.","节目最后会揭晓获胜者。",8,14],["显露","A quick scan revealed a tiny crack in the pipe.","快速检查后发现管子上有道小裂缝。",13,21]],"ea":1621.68,"em":1624.146,"eb":1627.688,"fz":3075.258},{"i":"s4_242","l":"242","w":"negate","st":true,"r":"词根 neg","p":"/nɪˈgeɪt/","c":"negate the effect（抵消效果）","x":"negative adj. 否定的 · negation n. 否定","h":"","a":3079.18,"b":3090.687,"d":11.506,"src":"","m":"v. 否定；取消；使无效","sa":397.795,"sb":399.278,"ex":[["抵消","Eating a huge burger kind of negates your morning run.","吃个大汉堡差不多把你早上的跑步白费了。",29,36],["否定","One mistake doesn't negate all your hard work.","一次失误不会抹杀你所有的努力。",20,26]],"ea":1627.688,"em":1630.929,"eb":1634.219,"fz":3086.886},{"i":"s4_243","l":"243","w":"denial","st":true,"r":"词根 neg","p":"/dɪˈnaɪəl/","c":"be in denial（拒不承认）","x":"deny v. 否认","h":"","a":3090.687,"b":3101.813,"d":11.127,"src":"","m":"n. 否认；拒绝；否定","sa":399.278,"sb":400.847,"ex":[["拒不承认","He's still in denial about needing reading glasses.","他至今不肯承认自己需要戴老花镜了。",14,20],["拒绝","The airline issued a quick denial of the rumor.","航空公司迅速否认了那个谣言。",27,33]],"ea":1634.219,"em":1637.464,"eb":1640.622,"fz":3098.372},{"i":"s4_244","l":"244","w":"fraudulent","st":true,"r":"词根 fraud","p":"/ˈfrɔdʒələnt/","c":"fraudulent claims（欺诈性索赔）","x":"fraud n. 欺诈","h":"","a":3101.813,"b":3113.717,"d":11.904,"src":"","m":"adj. 欺诈的；欺骗性的","sa":400.847,"sb":402.477,"ex":[["欺诈","The bank blocked a fraudulent charge on my credit card.","银行拦截了我信用卡上一笔欺诈消费。",19,29],["造假","They were caught submitting fraudulent insurance claims.","他们因提交虚假保险索赔被抓了。",28,38]],"ea":1640.622,"em":1643.84,"eb":1647.454,"fz":3109.488},{"i":"s4_245","l":"245","w":"defraud","st":true,"r":"词根 fraud","p":"/dɪˈfrɔd/","c":"defraud sb of sth（骗取某人某物）","x":"fraudster n. 骗子","h":"","a":3113.717,"b":3125.821,"d":12.104,"src":"","m":"v. 欺诈；诈骗","sa":402.477,"sb":404.099,"ex":[["诈骗","The scammer tried to defraud seniors out of their savings.","那个骗子企图骗走老人们的积蓄。",21,28],["新闻","He was charged with defrauding investors of millions.","他被指控诈骗投资者数百万美元。",20,30]],"ea":1647.454,"em":1651.075,"eb":1654.926,"fz":3120.949},{"i":"s4_246","l":"246","w":"decrease","st":true,"r":"词根 cresc / cruit / creas","p":"/dɪˈkris/","c":"decrease by 10%（下降了 10%）","x":"increase v. 增加","h":"","a":3125.821,"b":3140.597,"d":14.776,"src":"","m":"v. 减少；降低；n. 减少","sa":404.099,"sb":405.744,"ex":[["v. 减少；下降","The number of students is decreasing every year.","学生人数每年都在减少。",26,36],["n. 减少","There's been a big decrease in crime this year.","今年犯罪率大幅下降。",19,27]],"ea":1654.926,"em":1657.899,"eb":1660.915,"fz":3135.801},{"i":"s4_247","l":"247","w":"recruit","st":true,"r":"词根 cresc / cruit / creas","p":"/rɪˈkrut/","c":"recruit staff（招聘员工）","x":"recruitment n. 招聘","h":"","a":3140.597,"b":3154.734,"d":14.137,"src":"","m":"v. 招募；招收；n. 新成员；新兵","sa":405.744,"sb":407.297,"ex":[["招聘","Our company is trying to recruit two more software engineers.","我们公司正打算再招两名软件工程师。",25,32],["新成员","The new recruit picked up the workflow really fast.","那位新员工上手工作流程特别快。",8,15]],"ea":1660.915,"em":1664.681,"eb":1668.279,"fz":3151.094},{"i":"s4_248","l":"248","w":"adapt","st":true,"r":"词根 apt / att","p":"/əˈdæpt/","c":"adapt to（适应）","x":"adaptation n. 适应；改编 · adaptable adj. 适应力强的","h":"","a":3154.734,"b":3165.394,"d":10.66,"src":"","m":"v. （使）适应；改编","sa":407.297,"sb":408.83,"ex":[["适应","It took me a few months to adapt to living in Tokyo.","我花了好几个月才适应东京的生活。",27,32],["改编","They're adapting her bestselling novel into a TV series.","他们正在把她的畅销小说改编成电视剧。",8,16]],"ea":1668.279,"em":1671.607,"eb":1675.571,"fz":3162.101},{"i":"s4_249","l":"249","w":"attitude","st":true,"r":"词根 apt / att","p":"/ˈætəˌtud/","c":"attitude towards（对…的态度）","x":"aptitude n. 天资","h":"","a":3165.394,"b":3177.18,"d":11.786,"src":"","m":"n. 态度；看法；姿势","sa":408.83,"sb":410.383,"ex":[["态度","A positive attitude makes tough days so much easier.","积极的态度能让难熬的日子轻松很多。",11,19],["看法","What's your attitude towards working from home?","你对居家办公是什么态度？",12,20]],"ea":1675.571,"em":1679.25,"eb":1682.148,"fz":3173.088},{"i":"s4_250","l":"250","w":"sponsor","st":true,"r":"词根 spond / spons","p":"/ˈspɑnsər/","c":"sponsor an event（赞助活动）","x":"sponsorship n. 赞助","h":"","a":3177.18,"b":3191.818,"d":14.638,"src":"","m":"n. 赞助人；担保人；v. 赞助；主办","sa":410.383,"sb":412.054,"ex":[["赞助","A local coffee brand is sponsoring the neighborhood marathon.","一家本地咖啡品牌赞助了社区马拉松。",24,34],["担保","His company agreed to sponsor his work visa.","他的公司同意为他担保工作签证。",22,29]],"ea":1682.148,"em":1685.994,"eb":1689.111,"fz":3188.159},{"i":"s4_251","l":"251","w":"responsible","st":true,"r":"词根 spond / spons","p":"/rɪˈspɑnsəbəl/","c":"be responsible for（对…负责）","x":"responsibility n. 责任 · respond v. 回应","h":"","a":3191.818,"b":3205.219,"d":13.401,"src":"","m":"adj. 负责的；有责任的；可靠的","sa":412.054,"sb":414.006,"ex":[["负责","Who's responsible for booking the meeting room today?","今天谁负责订会议室？",6,17],["靠谱","She's super responsible—you can always count on her.","她特别靠谱，随时都能放心交给她。",12,23]],"ea":1689.111,"em":1692.008,"eb":1695.722,"fz":3201.083},{"i":"s4_252","l":"252","w":"audible","st":true,"r":"词根 aud / ed","p":"/ˈɔdəbəl/","c":"barely audible（勉强听得见）","x":"audience n. 观众 · audio adj. 音频的","h":"","a":3205.219,"b":3215.251,"d":10.032,"src":"","m":"adj. 听得见的","sa":414.006,"sb":415.487,"ex":[["adj. 听得见的","Her voice was barely audible over the music.","音乐声中几乎听不见她的声音。",21,28],["adj. 清晰可闻的","There was an audible sigh from the back of the room.","屋子后面传来一声清晰的叹息。",13,20]],"ea":1695.722,"em":1698.655,"eb":1701.802,"fz":3211.45},{"i":"s4_253","l":"253","w":"obedience","st":true,"r":"词根 aud / ed","p":"/oʊˈbidiəns/","c":"blind obedience（盲从）","x":"obey v. 服从 · obedient adj. 顺从的","h":"","a":3215.251,"b":3226.955,"d":11.704,"src":"","m":"n. 顺从；服从","sa":415.487,"sb":417.336,"ex":[["服从","We signed our puppy up for a basic obedience class.","我们给小狗报了个基础服从训练班。",35,44],["盲从","Blind obedience to outdated rules helps nobody.","盲从过时的规矩对谁都没好处。",6,15]],"ea":1701.802,"em":1705.29,"eb":1709.084,"fz":3223.363}];
+const SET_SRC = "audio/set4_seq.mp3";
+const SPRITE_ONLY = true;
+const SLOW_SRC = "audio/set4_slow.mp3";
+const EX_SRC = "audio/set4_ex.mp3";
+const au = document.getElementById('au');
+const aus = document.getElementById('aus');
+const resumeBar = document.getElementById('resume');
+const seek = document.getElementById('seek');
+const bufEl = document.getElementById('buf');
+
+let items = [];
+let mode = '';
+let curIdx = -1;
+let loopWord = false;
+let dragging = false;
+let queue = [];      // item indices for word-file playback, or null if using set sprite
+let qPos = 0;
+let useSprite = false;
+let stopAt = null;   // (legacy, unused in sprite mode)
+let stopIdx = null;  // sprite mode: stop after this word has finished (null = play on through the set)
+let wordIdx = -2;    // word the playhead is currently in
+let wordMode = 'full'; // play mode (完整/快速) snapshot taken when that word started
+// ---- 播放模式（2026-12-14）：完整 = 男×2 女×2 中文意思 搭配 搭配意思；快速 = 男×2 女×2 中文意思，然后直接下一词
+const SEQ_KEY = 'rootPlayerSeqMode';
+let seqMode = 'full';
+try{ const v = localStorage.getItem(SEQ_KEY); if(v === 'fast' || v === 'full') seqMode = v; }catch(e){}
+function idleHint(){
+  return seqMode === 'fast'
+    ? '读法（快速）：男声 ×2 → 女声 ×2 → 中文意思 → 下一词（慢读请点 🐢 慢读）'
+    : '读法：男声 ×2 → 女声 ×2 → 中文意思 → 固定搭配 → 搭配意思（慢读请点 🐢 慢读）';
+}
+let unlocked = false;
+let pendingSeek = null;
+let blocked = false;
+
+function fmt(t){t=Math.max(0,t|0);const h=(t/3600)|0,m=((t%3600)/60)|0,s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// ---- 中文意思：默认隐藏（每次打开页面都是隐藏），点「点击显示中文」或灰色「···」显示，再点隐藏 ----
+let allZh = false;
+const CJK_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
+function hideZh(text){
+  const s = String(text || '');
+  let out = '', buf = '', depth = 0, i = 0;
+  const PH = '<span class="gp" aria-hidden="true">···</span>';
+  while(i < s.length){
+    const ch = s[i];
+    if(ch === '（' || ch === '('){
+      if(depth === 0){ out += esc(buf); buf = ''; }
+      depth++; buf += ch; i++; continue;
+    }
+    if((ch === '）' || ch === ')') && depth > 0){
+      depth--; buf += ch; i++;
+      if(depth === 0){
+        if(CJK_RE.test(buf)) out += '<span class="gl" data-gl="1">' + esc(buf[0]) + PH + '<span class="gz">' + esc(buf.slice(1, -1)) + '</span>' + esc(buf[buf.length - 1]) + '</span>';
+        else out += esc(buf);
+        buf = '';
+      }
+      continue;
+    }
+    if(depth === 0 && CJK_RE.test(ch)){
+      out += esc(buf); buf = '';
+      let j = i;
+      const isRun = ch => CJK_RE.test(ch) || '；;，,、…'.includes(ch);
+      while(j < s.length){
+        if(isRun(s[j])){ j++; continue; }
+        if(s[j] === '（' || s[j] === '('){
+          // absorb a parenthetical that contains Chinese, e.g. 入场（费）
+          let d = 0, k = j;
+          for(; k < s.length; k++){
+            if(s[k] === '（' || s[k] === '(') d++;
+            else if(s[k] === '）' || s[k] === ')'){ d--; if(d === 0) break; }
+          }
+          if(k < s.length && CJK_RE.test(s.slice(j, k + 1))){ j = k + 1; continue; }
+        }
+        break;
+      }
+      out += '<span class="gl" data-gl="1">' + PH + '<span class="gz">' + esc(s.slice(i, j)) + '</span></span>';
+      i = j; continue;
+    }
+    buf += ch; i++;
+  }
+  out += esc(buf);
+  return out;
+}
+function setCardZh(card, on){
+  if(!card) return;
+  card.classList.toggle('zh-on', on);
+  card.querySelectorAll('.zhbtn').forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+}
+function refreshAllBtn(){
+  const cards = [...document.querySelectorAll('.card')];
+  const allOn = cards.length > 0 && cards.every(c => c.classList.contains('zh-on'));
+  allZh = allOn;
+  const b = document.getElementById('zhAll');
+  b.textContent = allOn ? '🙈 全部隐藏中文' : '👁 全部显示中文';
+  b.classList.toggle('on', allOn);
+  b.setAttribute('aria-pressed', allOn ? 'true' : 'false');
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest && ev.target.closest('.zhbtn, .gl, #zhAll');
+  if(!t) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  if(t.id === 'zhAll'){
+    const cards = [...document.querySelectorAll('.card')];
+    const turnOn = !cards.every(c => c.classList.contains('zh-on'));
+    cards.forEach(c => setCardZh(c, turnOn));
+  } else {
+    const card = t.closest('.card');
+    setCardZh(card, !card.classList.contains('zh-on'));
+  }
+  refreshAllBtn();
+}, true);
+
+function setSrc(src, preload){
+  if(au.dataset.src !== src){
+    au.src = src;
+    au.dataset.src = src;
+    if(preload !== false) au.load();
+    return true;
+  }
+  return false;
+}
+
+function tryPlay(){
+  const p = au.play();
+  if(p && p.then){
+    p.then(()=>{ unlocked = true; hideResume(); }).catch(err=>{
+      if(err && err.name === 'AbortError') return;       // interrupted by a newer load()/seek, not a real failure
+      blocked = true;
+      showResume(au.error ? '重新加载并播放' : '轻点继续播放' + (err && err.name && err.name !== 'NotAllowedError' ? '（' + err.name + '）' : ''));
+    });
+  } else {
+    unlocked = true;
+    hideResume();
+  }
+}
+function hideResume(){ blocked=false; resumeBar.style.display='none'; document.getElementById('resumebtn').textContent='轻点继续播放'; }
+
+// Must be called from a user-gesture stack (click/touch).
+function playFromGesture(){
+  // Calling play() synchronously keeps iOS Safari in the user-activation window.
+  tryPlay();
+}
+
+// ---- robust seek for the sprite file (iOS/iPadOS Safari may ignore a currentTime set before the data is ready) ----
+// seekTarget stays set until a 'seeked' lands near it; it is re-applied on every media event that follows a (re)load.
+let seekTarget = null, seekTries = 0;
+function applySeek(){
+  if(seekTarget === null || au.readyState < 1) return;
+  if(Math.abs((au.currentTime||0) - seekTarget) <= 0.25){ seekTarget = null; pendingSeek = null; return; }
+  if(++seekTries > 8){ seekTarget = null; pendingSeek = null; return; }   // never leave the player stuck waiting
+  try{ au.currentTime = seekTarget; }catch(e){}
+}
+function queueSeek(t){
+  seekTarget = t;
+  seekTries = 0;
+  pendingSeek = t;
+  applySeek();                // no-op until metadata is there; the events below re-apply it
+}
+['loadedmetadata', 'loadeddata', 'canplay', 'playing', 'durationchange'].forEach(ev => au.addEventListener(ev, applySeek));
+au.addEventListener('seeked', () => {
+  if(seekTarget !== null && Math.abs((au.currentTime||0) - seekTarget) < 1){ seekTarget = null; pendingSeek = null; }
+});
+function setBuf(txt){ const b = document.getElementById('buf'); if(b) b.textContent = txt; }
+function showResume(msg){
+  resumeBar.style.display = 'block';
+  document.getElementById('resumebtn').textContent = msg || '轻点继续播放';
+}
+
+function afterMeta(fn){
+  if(au.readyState >= 1){ fn(); return; }
+  au.addEventListener('loadedmetadata', fn, {once:true});
+}
+
+function highlight(i, scroll){
+  if(curIdx>=0 && curIdx!==i){
+    const o=document.getElementById('c'+curIdx);
+    if(o) o.classList.remove('cur');
+  }
+  curIdx=i;
+  if(i>=0){
+    const c=document.getElementById('c'+i);
+    if(c){
+      c.classList.add('cur');
+      if(scroll && !c.classList.contains('hide')) c.scrollIntoView({block:'center',behavior:'smooth'});
+    }
+    document.getElementById('now').innerHTML='正在播放：<b>'+esc(items[i].w)+'</b>　'+esc(mode)+' <span id="buf"></span>';
+  }
+}
+
+function playOne(i){
+  if(slowActive) stopSlow(false);
+  if(SPRITE_ONLY){ playSprite(items[i].a, i, '单词：'+items[i].w, i); return; }
+  useSprite = false;
+  stopAt = null;
+  queue = [i];
+  qPos = 0;
+  mode = '单词：'+items[i].w;
+  pendingSeek = 0;
+  setSrc(items[i].src);
+  afterMeta(()=>{ au.currentTime = 0; });
+  playFromGesture();
+  highlight(i, true);
+  preloadNext();
+}
+
+function playQueue(indices, label, startAt){
+  if(!indices.length) return;
+  useSprite = false;
+  stopAt = null;
+  queue = indices;
+  qPos = startAt || 0;
+  mode = label;
+  const i = queue[qPos];
+  pendingSeek = 0;
+  setSrc(items[i].src);
+  afterMeta(()=>{ au.currentTime = 0; });
+  playFromGesture();
+  highlight(i, true);
+  preloadNext();
+}
+
+function playSprite(start, endIdx, label, fromIdx){
+  if(slowActive) stopSlow(false);
+  useSprite = true;
+  queue = [];
+  qPos = 0;
+  mode = label;
+  stopIdx = (endIdx==null) ? null : endIdx;
+  wordIdx = -2;           // take a fresh 完整/快速 snapshot when the first word starts
+  setSrc(SET_SRC);
+  queueSeek(start);
+  playFromGesture();
+  if(fromIdx>=0) highlight(fromIdx, true);
+  if(au.readyState < 3) setBuf('正在加载…');
+}
+
+function playRoot(r){
+  const s = items.map((e,i)=>({e,i})).filter(x=>x.e.r===r);
+  if(!s.length) return;
+  playSprite(s[0].e.a, s[s.length-1].i, '词根连播：'+r, s[0].i);
+}
+
+function preloadNext(){
+  if(useSprite) return;
+  if(qPos+1 < queue.length){
+    const n = new Audio();
+    n.preload = 'auto';
+    n.src = items[queue[qPos+1]].src;
+    preloadNext._n = n;
+  }
+}
+
+function vis(){
+  const out=[];
+  items.forEach((e,i)=>{
+    const el=document.getElementById('c'+i);
+    if(el && !el.classList.contains('hide')) out.push(i);
+  });
+  return out;
+}
+
+function jump(i){
+  if(i<0||i>=items.length) return;
+  if(useSprite){
+    const keepEnd = stopIdx;
+    const keepMode = mode;
+    // stay in sprite session (play-all / play-root)
+    queueSeek(items[i].a);
+    playFromGesture();
+    highlight(i, true);
+    stopIdx = keepEnd;
+    mode = keepMode;
+  } else if(mode.startsWith('单词') && queue.length<=1){
+    playOne(i);
+  } else if(queue.length){
+    // jump within / onto a queue
+    const at = queue.indexOf(i);
+    if(at>=0){ qPos=at; }
+    else { queue=[i]; qPos=0; mode='单词：'+items[i].w; }
+    pendingSeek = 0;
+    setSrc(items[i].src);
+    afterMeta(()=>{ au.currentTime=0; });
+    playFromGesture();
+    highlight(i, true);
+    preloadNext();
+  } else {
+    playOne(i);
+  }
+}
+
+function render(){
+  const L=document.getElementById('list');
+  let h='', r=null;
+  items.forEach((e,i)=>{
+    if(e.r!==r){
+      r=e.r;
+      h+=`<div class="root" data-root="${esc(r)}"><h2>${esc(r)}</h2><button type="button" class="rootplay" data-rp="${esc(r)}">▶ 连播本词根</button></div>`;
+    }
+    h+=`<div class="card${allZh?' zh-on':''}" id="c${i}" data-i="${i}"><button type="button" class="pl" onclick="playOne(${i})">▶</button><div><div><span class="lab">${esc(e.l)}</span>${e.st?'<span class="star">★</span>':''}<span class="w">${esc(e.w)}</span>${e.m?`<button type="button" class="zhbtn${allZh?' on':''}" data-zh="${i}" aria-expanded="${allZh?'true':'false'}"><span class="zp">点击显示中文</span><span class="zt">${esc(e.m)}</span></button>`:''}</div><div class="ipa">${esc(e.p)}</div>${e.c?`<div class="c"><i>搭配</i>${hideZh(e.c)}</div>`:''}${e.x?`<div class="x"><i>拓展</i>${hideZh(e.x)}</div>`:''}${e.h?`<div class="h">${esc(e.h)}</div>`:''}</div><div class="side"><button type="button" class="sl" data-slow="${i}" aria-label="慢读 ${esc(e.w)}"><span class="ic">🐢</span><span>慢读</span></button><button type="button" class="exb" data-ex="${i}" aria-label="例句 ${esc(e.w)}"><span class="ic">💬</span><span>例句</span></button></div></div>`;
+  });
+  L.innerHTML=h;
+}
+
+function filt(){
+  const v=document.getElementById('q').value.trim().toLowerCase();
+  const shownRoots=new Set();
+  items.forEach((e,i)=>{
+    const hit=!v||e.w.toLowerCase().includes(v)||(e.c||'').toLowerCase().includes(v)||(e.x||'').toLowerCase().includes(v)||(e.m||'').includes(v)||e.r.toLowerCase()===v;
+    const el=document.getElementById('c'+i);
+    if(el) el.classList.toggle('hide',!hit);
+    if(hit) shownRoots.add(e.r);
+  });
+  document.querySelectorAll('.root').forEach(d=>d.classList.toggle('hide',!shownRoots.has(d.dataset.root)));
+}
+
+// ---- 🐢 慢读（2026-12-09）：正常播放不再包含慢读；点 🐢 只播该词的慢读（单独的慢读音频），播完即停 ----
+// 行为：点 🐢 慢读 → 正常播放（如在播）暂停在原处，只播该词的慢读一遍，播完即停，不会自动继续正常播放
+//       （iOS 不允许在非点击触发的情况下自动 play）。要继续正常播放，按 ▶ 播放。
+//       慢读播放中再点 🐢 → 停止慢读；按 ▶ / 任意正常播放操作 → 停止慢读并正常播放。
+let slowIdx = -1;        // word whose slow read is playing
+let slowEnd = null;      // end time in the slow file
+let slowResume = false;  // resume normal playback after the slow read
+let slowPending = null;  // slow start waiting for metadata
+let slowActive = false;
+
+function markSlowButtons(){
+  document.querySelectorAll('.sl').forEach(b => b.classList.toggle('on', slowActive && +b.dataset.slow === slowIdx));
+  const h = document.getElementById('slowCur');
+  h.classList.toggle('on', slowActive);
+  h.textContent = slowActive ? '⏹ 停止慢读' : '🐢 慢读本词';
+}
+function stopSlow(resume){
+  if(!slowActive) return;
+  slowActive = false;
+  slowEnd = null;
+  try{ aus.pause(); }catch(e){}
+  markSlowButtons();
+  const was = slowResume;
+  slowResume = false;
+  if(resume && was && !au.paused) return;   // normal playback already restarted by a button
+  if(curIdx >= 0){
+    document.getElementById('now').innerHTML = (au.paused ? '已暂停：<b>' : '正在播放：<b>') + esc(items[curIdx].w) + '</b>　' + esc(mode) + (au.paused ? '（按 ▶ 继续）' : '') + ' <span id="buf"></span>';
+  }
+}
+function startSlowAt(){
+  if(slowPending === null) return;
+  try{ aus.currentTime = slowPending; }catch(e){}
+  slowPending = null;
+}
+function playSlow(i){
+  if(i < 0 || i >= items.length) return;
+  if(slowActive){ stopSlow(true); return; }   // second tap stops the slow read
+  if(exModal.classList.contains('open')) closeEx();
+  slowResume = !au.paused;
+  if(!au.paused) au.pause();
+  slowIdx = i;
+  slowActive = true;
+  slowEnd = items[i].sb - 0.05;
+  if(aus.dataset.src !== SLOW_SRC){
+    aus.src = SLOW_SRC;
+    aus.dataset.src = SLOW_SRC;
+    aus.load();
+  }
+  slowPending = items[i].sa;
+  if(aus.readyState >= 1) startSlowAt();
+  const p = aus.play();   // called synchronously inside the tap → allowed by iOS Safari
+  if(p && p.catch) p.catch(()=>{});
+  highlight(i, false);
+  document.getElementById('now').innerHTML = '🐢 慢读：<b>' + esc(items[i].w) + '</b> <span id="buf"></span>';
+  markSlowButtons();
+}
+aus.addEventListener('loadedmetadata', startSlowAt);
+aus.addEventListener('timeupdate', () => {
+  if(slowActive && slowEnd !== null && aus.currentTime >= slowEnd) stopSlow(true);
+});
+aus.addEventListener('ended', () => stopSlow(true));
+// any normal-playback action stops a running slow read first
+['pp', 'prev', 'next', 'all', 'resumebtn'].forEach(id => {
+  document.getElementById(id).addEventListener('click', () => stopSlow(false), true);
+});
+document.getElementById('slowCur').addEventListener('click', () => playSlow(curIdx >= 0 ? curIdx : 0));
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('.sl');
+  if(!b) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  playSlow(+b.dataset.slow);
+});
+
+// ---- 💬 例句（2026-12-09）：每词两句日常口语例句，弹出对话框并自动播放（句1 男声 → 停顿 → 句2 女声）----
+// 打开例句会暂停正常播放和慢读，且不会自动继续；关闭后按 ▶ 从原处继续。关闭（✕ / 点对话框外 / Esc）即停止例句音频。
+const aue = document.getElementById('aue');
+const exModal = document.getElementById('exModal');
+let exIdx = -1, exEnd = null, exPending = null;
+function exHL(x){
+  const en = x[1], a = x[3], b = x[4];
+  return esc(en.slice(0, a)) + '<mark>' + esc(en.slice(a, b)) + '</mark>' + esc(en.slice(b));
+}
+function exRender(i){
+  const e = items[i];
+  document.getElementById('exTitle').textContent = e.w;
+  const voice = ['♂ 男声', '♀ 女声'];
+  document.getElementById('exBody').innerHTML = e.ex.map((x, k) =>
+    `<div class="exs" id="exs${k+1}"><div class="exl"><span class="exn">${k+1}</span><span class="exlab">${esc(x[0])}</span><span class="exv">${voice[k]}</span></div>` +
+    `<div class="exrow"><button type="button" class="exrp" data-part="${k+1}" aria-label="播放例句 ${k+1}">▶</button><div class="exen">${exHL(x)}</div></div>` +
+    `<button type="button" class="exzh" aria-expanded="false"><span class="zp">点击显示中文</span><span class="zt">${esc(x[2])}</span></button></div>`
+  ).join('');
+  document.getElementById('exZhAll').textContent = '👁 显示全部中文';
+}
+function exMark(){
+  const t = aue.currentTime, playing = !aue.paused && exIdx >= 0;
+  const k = !playing ? 0 : (t < items[exIdx].em ? 1 : 2);
+  [1, 2].forEach(n => { const d = document.getElementById('exs' + n); if(d) d.classList.toggle('on', n === k); });
+  document.querySelectorAll('.exb').forEach(b => b.classList.toggle('on', exIdx >= 0 && +b.dataset.ex === exIdx));
+}
+function exApplyPending(){
+  if(exPending === null) return;
+  try{ aue.currentTime = exPending; }catch(e){}
+  exPending = null;
+}
+function exPlay(part){        // part 0 = both sentences, 1 = sentence 1, 2 = sentence 2
+  if(exIdx < 0) return;
+  const it = items[exIdx];
+  const a = part === 2 ? it.em : it.ea;
+  // stop sentence 1 shortly after its speech ends (0.35 s before sentence 2 starts) so 2 never leaks in
+  exEnd = part === 1 ? it.em - 0.2 : it.eb - 0.03;
+  exStartTick();
+  if(aue.dataset.src !== EX_SRC){ aue.src = EX_SRC; aue.dataset.src = EX_SRC; aue.load(); }
+  exPending = a;
+  if(aue.readyState >= 1) exApplyPending();
+  const p = aue.play();       // synchronous inside the tap → allowed on iOS Safari
+  if(p && p.catch) p.catch(()=>{});
+  exMark();
+}
+function openEx(i){
+  if(i < 0 || i >= items.length) return;
+  stopSlow(false);
+  if(!au.paused) au.pause();  // normal playback stays paused; ▶ continues from where it was
+  exIdx = i;
+  exRender(i);
+  exModal.classList.add('open');
+  document.getElementById('now').innerHTML = '💬 例句：<b>' + esc(items[i].w) + '</b> <span id="buf"></span>';
+  exPlay(0);
+}
+function closeEx(){
+  if(exIdx < 0 && !exModal.classList.contains('open')) return;
+  try{ aue.pause(); }catch(e){}
+  exEnd = null; exPending = null;
+  exModal.classList.remove('open');
+  exIdx = -1;
+  exMark();
+  if(curIdx >= 0) document.getElementById('now').innerHTML = (au.paused ? '已暂停：<b>' : '正在播放：<b>') + esc(items[curIdx].w) + '</b>　' + esc(mode) + (au.paused ? '（按 ▶ 继续）' : '') + ' <span id="buf"></span>';
+  else document.getElementById('now').innerHTML = idleHint() + ' <span id="buf"></span>';
+}
+// timeupdate fires only every ~250 ms (iOS too); poll every 40 ms while a segment plays for a precise stop
+let exTick = null;
+function exCheckEnd(){
+  if(exEnd !== null && !aue.paused && aue.currentTime >= exEnd){ aue.pause(); exEnd = null; }
+  if(exEnd === null && exTick){ clearInterval(exTick); exTick = null; }
+}
+function exStartTick(){ if(!exTick) exTick = setInterval(exCheckEnd, 40); }
+aue.addEventListener('loadedmetadata', exApplyPending);
+aue.addEventListener('timeupdate', () => {
+  exCheckEnd();
+  exMark();
+});
+aue.addEventListener('pause', exMark);
+aue.addEventListener('ended', () => { exEnd = null; exMark(); });
+au.addEventListener('play', () => { if(!aue.paused){ aue.pause(); exEnd = null; } });
+aus.addEventListener('play', () => { if(!aue.paused){ aue.pause(); exEnd = null; } });
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  if(!t.closest) return;
+  const b = t.closest('.exb, #exCur, #exClose, .exrp, .exzh, #exBoth, #exZhAll');
+  if(!b){
+    if(t === exModal){ ev.preventDefault(); closeEx(); }
+    return;
+  }
+  ev.preventDefault();
+  ev.stopPropagation();
+  if(b.classList.contains('exb')) openEx(+b.dataset.ex);
+  else if(b.id === 'exCur') openEx(curIdx >= 0 ? curIdx : 0);
+  else if(b.id === 'exClose') closeEx();
+  else if(b.id === 'exBoth') exPlay(0);
+  else if(b.classList.contains('exrp')) exPlay(+b.dataset.part);
+  else if(b.classList.contains('exzh')){ const on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  else if(b.id === 'exZhAll'){
+    const zs = [...document.querySelectorAll('#exBody .exzh')];
+    const on = !zs.every(z => z.classList.contains('on'));
+    zs.forEach(z => { z.classList.toggle('on', on); z.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    b.textContent = on ? '🙈 隐藏全部中文' : '👁 显示全部中文';
+  }
+}, true);
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && exModal.classList.contains('open')) closeEx(); });
+
+// ---- 词根下拉：选一个词根 → 列表滚到该词根第一个单词，播放位置也定位到那里 ----
+// 正在播放 → 从该词根继续播放；暂停/未开始 → 停在那里，等按播放。
+function gotoRoot(root){
+  let i = items.findIndex(e => e.r === root);
+  if(i < 0) return;
+  stopSlow(false);
+  const q = document.getElementById('q');
+  if(q.value){ q.value = ''; filt(); }
+  const wasPlaying = !au.paused && !!au.dataset.src;
+  useSprite = true;
+  queue = []; qPos = 0;
+  stopIdx = null;              // continue through the rest of the set
+  wordIdx = -2;
+  mode = '从词根 ' + root + ' 开始';
+  setSrc(SET_SRC, true);
+  // iOS Safari may not fetch media (preload) before a user gesture: the position is remembered and
+  // applied when metadata arrives (on the next ▶ tap).
+  queueSeek(items[i].a);
+  if(wasPlaying) playFromGesture();
+  else { try{ au.pause(); }catch(e){} }
+  highlight(i, false);
+  const hdr = [...document.querySelectorAll('.root')].find(d => d.dataset.root === root);
+  const hh = document.querySelector('header').getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--hdrh', Math.round(hh) + 'px');
+  (hdr || document.getElementById('c' + i)).scrollIntoView({block: 'start', behavior: 'smooth'});
+  if(!wasPlaying) document.getElementById('now').innerHTML = '已定位到：<b>' + esc(items[i].w) + '</b>　' + esc(mode) + '（按 ▶ 播放） <span id="buf"></span>';
+}
+document.getElementById('rootSel').addEventListener('change', e => {
+  if(e.target.value) gotoRoot(e.target.value);
+});
+
+function spriteIndex(t){
+  let i=-1;
+  for(let k=0;k<items.length;k++){
+    if(items[k].a<=t+0.02) i=k; else break;
+  }
+  return i;
+}
+
+function queueElapsed(){
+  let t=0;
+  for(let k=0;k<qPos;k++) t += items[queue[k]].d;
+  t += au.currentTime || 0;
+  return t;
+}
+function queueTotal(){
+  let t=0;
+  for(const i of queue) t += items[i].d;
+  return t;
+}
+function seekQueue(t){
+  let acc=0;
+  for(let k=0;k<queue.length;k++){
+    const d=items[queue[k]].d;
+    if(t <= acc+d || k===queue.length-1){
+      const off=Math.max(0, Math.min(d-0.05, t-acc));
+      qPos=k;
+      const i=queue[k];
+      pendingSeek=off;
+      setSrc(items[i].src);
+      afterMeta(()=>{ try{ au.currentTime=off; }catch(e){} });
+      playFromGesture();
+      highlight(i, true);
+      preloadNext();
+      return;
+    }
+    acc+=d;
+  }
+}
+
+function updateSeekBar(){
+  if(dragging) return;
+  let cur=0, tot=0;
+  if(useSprite){
+    cur=au.currentTime||0; tot=au.duration||0;
+  } else if(queue.length>1){
+    cur=queueElapsed(); tot=queueTotal();
+  } else {
+    cur=au.currentTime||0; tot=au.duration||items[curIdx>=0?curIdx:0]?.d||0;
+  }
+  if(tot>0){ seek.value=Math.round(cur/tot*1000); }
+  document.getElementById('t1').textContent=fmt(cur);
+  document.getElementById('t2').textContent=fmt(tot);
+}
+
+au.addEventListener('play',()=>{ document.getElementById('pp').textContent='⏸ 暂停'; hideResume(); });
+au.addEventListener('pause',()=>{ document.getElementById('pp').textContent='▶ 播放'; });
+au.addEventListener('error',()=>{
+  const c = au.error ? au.error.code : 0;
+  document.getElementById('now').innerHTML = '⚠ 音频加载失败（错误码 ' + c + '），请检查网络后点下方按钮重试 <span id="buf"></span>';
+  showResume('重新加载并播放');
+});
+au.addEventListener('waiting',()=>{ const b=document.getElementById('buf'); if(b) b.textContent='正在加载…'; });
+au.addEventListener('canplay',()=>{ const b=document.getElementById('buf'); if(b) b.textContent=''; });
+au.addEventListener('playing',()=>{ const b=document.getElementById('buf'); if(b) b.textContent=''; hideResume(); });
+
+au.addEventListener('ended',()=>{
+  if(useSprite){
+    if(loopWord && curIdx>=0 && mode.startsWith('单词')){
+      au.currentTime=items[curIdx].a;
+      tryPlay();
+      return;
+    }
+    return;
+  }
+  if(loopWord && curIdx>=0 && mode.startsWith('单词')){
+    au.currentTime=0;
+    tryPlay();
+    return;
+  }
+  if(qPos < queue.length-1){
+    qPos++;
+    const i=queue[qPos];
+    pendingSeek=0;
+    setSrc(items[i].src);
+    afterMeta(()=>{ au.currentTime=0; });
+    tryPlay(); // keep going without a new tap when possible
+    highlight(i, true);
+    preloadNext();
+  }
+});
+
+// 40 ms poll while playing: iOS fires timeupdate only ~4x/s, which is too coarse for cutting right after the 中文意思
+function seqTick(){
+  if(!useSprite || au.paused || seekTarget !== null) return;   // while a seek is pending the playhead is stale (≈0)
+  const t = au.currentTime, i = spriteIndex(t);
+  if(i < 0) return;
+  if(i !== wordIdx){ wordIdx = i; wordMode = seqMode; }     // 完整/快速 is decided when a word starts (switching applies from the next word)
+  const it = items[i], fast = wordMode === 'fast';
+  if(stopIdx !== null && i >= stopIdx && (i > stopIdx || t >= (fast ? it.fz : it.b - 0.05))){
+    if(loopWord && curIdx >= 0 && mode.startsWith('单词')){ au.currentTime = items[curIdx].a; wordIdx = -2; return; }
+    au.pause();
+    return;
+  }
+  if(fast && t >= it.fz && t < it.b - 0.05){                 // 快速: after the 中文意思, go straight to the next word
+    if(i + 1 < items.length){ au.currentTime = items[i+1].a; wordIdx = -2; }
+    else au.pause();
+  }
+}
+setInterval(seqTick, 40);
+au.addEventListener('timeupdate',()=>{
+  if(seekTarget !== null) applySeek();
+  if(useSprite && seekTarget === null){
+    seqTick();
+    const i=spriteIndex(au.currentTime);
+    if(i!==curIdx && i>=0) highlight(i, !au.paused);
+  }
+  updateSeekBar();
+});
+document.getElementById('seqMode').addEventListener('click', () => {
+  seqMode = seqMode === 'fast' ? 'full' : 'fast';           // takes effect from the next word; the current word finishes as it started
+  try{ localStorage.setItem(SEQ_KEY, seqMode); }catch(e){}
+  updSeqBtn();
+  if(curIdx < 0 && !slowActive && exIdx < 0) document.getElementById('now').innerHTML = idleHint() + ' <span id="buf"></span>';
+});
+function updSeqBtn(){
+  const b = document.getElementById('seqMode'), fast = seqMode === 'fast';
+  b.textContent = fast ? '模式：⚡ 快速' : '模式：📖 完整';
+  b.classList.toggle('fast', fast);
+  b.setAttribute('aria-pressed', fast ? 'true' : 'false');
+  b.title = fast ? '快速：男×2 女×2 中文意思，然后下一词（点击切换为完整）' : '完整：男×2 女×2 中文意思 → 搭配 → 搭配意思（点击切换为快速）';
+}
+updSeqBtn();
+document.getElementById('now').innerHTML = idleHint() + ' <span id="buf"></span>';
+
+seek.addEventListener('input',()=>{
+  dragging=true;
+  let tot=0;
+  if(useSprite) tot=au.duration||0;
+  else if(queue.length>1) tot=queueTotal();
+  else tot=au.duration||0;
+  if(tot) document.getElementById('t1').textContent=fmt(seek.value/1000*tot);
+});
+seek.addEventListener('change',()=>{
+  dragging=false;
+  stopSlow(false);
+  const ratio=seek.value/1000;
+  seekTarget = null; pendingSeek = null;
+  if(useSprite){
+    if(!au.duration) return;
+    const t=ratio*au.duration;
+    au.currentTime=t;
+    if(stopIdx!==null){ const k=spriteIndex(t); if(k>stopIdx) stopIdx=null; } // seeking past the word continues
+    playFromGesture();
+  } else if(queue.length>1){
+    seekQueue(ratio*queueTotal());
+  } else if(au.duration){
+    au.currentTime=ratio*au.duration;
+    playFromGesture();
+  }
+});
+
+document.getElementById('all').onclick=()=>playSprite(items[0].a, null, '整套连播', 0);
+document.getElementById('pp').onclick=()=>{
+  if(!au.paused){ au.pause(); return; }
+  if(curIdx<0 && !au.dataset.src){
+    playSprite(items[0].a, null, '整套连播', 0);
+  } else if(!au.dataset.src){
+    // positioned by 词根下拉 / 🐢慢读 but nothing loaded yet
+    playSprite(items[curIdx].a, null, '从 ' + items[curIdx].w + ' 开始', curIdx);
+  } else {
+    playFromGesture();
+  }
+};
+document.getElementById('prev').onclick=()=>{
+  const i=Math.max(0,(curIdx<0?0:curIdx)-1);
+  jump(i);
+};
+document.getElementById('next').onclick=()=>{
+  const i=Math.min(items.length-1,(curIdx<0?-1:curIdx)+1);
+  jump(i);
+};
+document.getElementById('rep').onclick=e=>{
+  loopWord=!loopWord;
+  e.target.textContent='单词循环：'+(loopWord?'开':'关');
+};
+document.getElementById('resumebtn').onclick=()=>{
+  hideResume();
+  if(au.error){                                   // a failed load: start over from the current word
+    const i = curIdx >= 0 ? curIdx : 0;
+    au.removeAttribute('src'); au.dataset.src = '';
+    playSprite(items[i].a, stopIdx, mode || '整套连播', i);
+    return;
+  }
+  playFromGesture();
+};
+
+const q=document.getElementById('q');
+q.addEventListener('input',filt);
+document.getElementById('clr').onclick=()=>{ q.value=''; filt(); };
+q.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const v=vis();
+    if(v.length) playOne(v[0]);
+    q.blur();
+  }
+});
+
+// expose for inline handlers
+window.playOne=playOne;
+window.playRoot=playRoot;
+// 连播本词根: delegated handler (the old inline onclick="playRoot("ject")" had nested double quotes → syntax error)
+document.getElementById('list').addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('.rootplay');
+  if(!b) return;
+  ev.preventDefault();
+  playRoot(b.dataset.rp);
+});
+
+items = DATA;
+document.getElementById('ttl').textContent = "第四组 · 雅思960 第1集（253 词）";
+render();
+filt();
+</script>
+</body>
+</html>
