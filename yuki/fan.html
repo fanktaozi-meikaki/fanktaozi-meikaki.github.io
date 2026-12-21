@@ -79,6 +79,16 @@
     <div id="word-list" class="fan-list"></div>
     <button type="button" class="fan-btn more" id="btn-more" hidden>展开更多</button>
     <p class="fan-empty" id="list-empty" hidden>这一组里没有符合条件的词。</p>
+    <nav class="fan-day-nav" id="day-nav" hidden aria-label="Day 跳转">
+      <p class="fan-day-end" id="day-nav-end" hidden>已是最后一组</p>
+      <div class="fan-day-nav-row">
+        <button type="button" class="fan-btn fan-day-prev" id="btn-prev-day" hidden>← 上一组</button>
+        <button type="button" class="fan-btn primary fan-day-next" id="btn-next-day">
+          <span class="fan-day-next-main" id="next-day-main">Next DAY →</span>
+          <span class="fan-day-next-sub" id="next-day-sub"></span>
+        </button>
+      </div>
+    </nav>
   </section>
 
   <section class="fan-print" id="print-view" hidden>
