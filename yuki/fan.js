@@ -37,6 +37,12 @@
     head: document.getElementById("group-head"),
     more: document.getElementById("btn-more"),
     empty: document.getElementById("list-empty"),
+    dayNav: document.getElementById("day-nav"),
+    dayNavEnd: document.getElementById("day-nav-end"),
+    prevDay: document.getElementById("btn-prev-day"),
+    nextDay: document.getElementById("btn-next-day"),
+    nextDayMain: document.getElementById("next-day-main"),
+    nextDaySub: document.getElementById("next-day-sub"),
     study: document.getElementById("study-view"),
     print: document.getElementById("print-view"),
     printRoot: document.getElementById("print-root"),
@@ -111,6 +117,26 @@
       return s.section === prefs.section && (!prefs.book || s.book === prefs.book);
     })[0];
     return found || secs[0];
+  }
+  function sectionIndex() {
+    var secs = sectionsFor(prefs.book);
+    var cur = currentSection();
+    if (!cur) return -1;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].book === cur.book && secs[i].section === cur.section) return i;
+    }
+    return -1;
+  }
+  function sectionLabel(sec) {
+    if (!sec) return "";
+    return sec.section;
+  }
+  function dayNavApplies() {
+    var q = (prefs.query || "").trim();
+    if (q) return false;
+    if (els.print && !els.print.hidden) return false;
+    if (els.study && els.study.hidden) return false;
+    return sectionIndex() >= 0;
   }
 
   function filteredWords() {
@@ -240,6 +266,53 @@
     els.empty.hidden = list.length !== 0;
     var groupKnown = list.length && list.every(function (w) { return isKnown(w.id); });
     els.markGroup.textContent = groupKnown ? "整组取消" : "整组全选";
+    renderDayNav();
+  }
+
+  function renderDayNav() {
+    if (!els.dayNav) return;
+    if (!dayNavApplies()) {
+      els.dayNav.hidden = true;
+      return;
+    }
+    var secs = sectionsFor(prefs.book);
+    var idx = sectionIndex();
+    var last = idx >= secs.length - 1;
+    var first = idx <= 0;
+    els.dayNav.hidden = false;
+    els.prevDay.hidden = first;
+    els.dayNavEnd.hidden = !last;
+    if (last) {
+      els.nextDayMain.textContent = "回到第一组";
+      els.nextDaySub.textContent = sectionLabel(secs[0]);
+      els.nextDay.setAttribute("aria-label", "已是最后一组，回到第一组 " + sectionLabel(secs[0]));
+    } else {
+      els.nextDayMain.textContent = "Next DAY →";
+      els.nextDaySub.textContent = sectionLabel(secs[idx + 1]);
+      els.nextDay.setAttribute("aria-label", "Next DAY，下一组 " + sectionLabel(secs[idx + 1]));
+    }
+  }
+
+  function scrollToDayHeader() {
+    var target = els.head || els.study;
+    if (!target) return;
+    if (target.scrollIntoView) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var top = target.getBoundingClientRect().top + (window.pageYOffset || 0);
+    window.scrollTo(0, Math.max(0, top));
+  }
+
+  function jumpToSectionAt(index) {
+    var secs = sectionsFor(prefs.book);
+    if (!secs.length) return;
+    var next = secs[Math.max(0, Math.min(index, secs.length - 1))];
+    prefs.section = next.section;
+    shown = PAGE;
+    savePrefs();
+    renderStudy();
+    scrollToDayHeader();
   }
 
   function renderStudy() {
@@ -384,7 +457,10 @@
     document.querySelector(".fan-tools").hidden = on;
     document.querySelector(".fan-toggle-row").hidden = on;
     Array.prototype.forEach.call(document.querySelectorAll(".fan-actions"), function (n) { n.hidden = on; });
-    if (on) renderPrint();
+    if (on) {
+      renderPrint();
+      if (els.dayNav) els.dayNav.hidden = true;
+    }
     window.scrollTo(0, 0);
   }
 
@@ -485,6 +561,17 @@
   els.more.addEventListener("click", function () {
     shown += PAGE;
     renderList();
+  });
+  els.prevDay.addEventListener("click", function () {
+    var idx = sectionIndex();
+    if (idx > 0) jumpToSectionAt(idx - 1);
+  });
+  els.nextDay.addEventListener("click", function () {
+    var secs = sectionsFor(prefs.book);
+    var idx = sectionIndex();
+    if (idx < 0 || !secs.length) return;
+    if (idx >= secs.length - 1) jumpToSectionAt(0);
+    else jumpToSectionAt(idx + 1);
   });
   document.getElementById("btn-export-known").addEventListener("click", function () { openExport("known"); });
   document.getElementById("btn-export-unknown").addEventListener("click", function () { openExport("unknown"); });
