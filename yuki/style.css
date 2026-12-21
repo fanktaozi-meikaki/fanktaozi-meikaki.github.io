@@ -273,6 +273,10 @@ button { font: inherit; color: inherit; }
 .card-listening { --c1: var(--listening-deep); --c2: var(--listening); --ink: var(--listening-ink); }
 .card-writing { --c1: var(--writing-deep); --c2: var(--writing); --ink: var(--writing-ink); }
 .card-interview { --c1: var(--interview-deep); --c2: var(--interview); --ink: var(--interview-ink); }
+.card-fan { --c1: #115e59; --c2: #0f766e; --ink: #115e59; }
+@media (prefers-color-scheme: dark) {
+  .card-fan { --ink: #5eead4; }
+}
 
 .label {
   margin: 6px 4px 0;

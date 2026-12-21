@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#115e59" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>帆的英检 · 单词测试</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fan.css">
+</head>
+<body class="section section-fan" id="fan-app">
+<header class="band" id="fan-band">
+  <div class="wrap">
+    <a class="back" href="index.html"><span aria-hidden="true">‹</span> 回首页</a>
+    <h1>帆的英检</h1>
+    <p class="sub">单词测试 · 2100词+小学补充</p>
+  </div>
+</header>
+
+<main class="wrap fan-main">
+  <section class="fan-dash" aria-labelledby="dash-title">
+    <h2 id="dash-title" class="fan-h">进度</h2>
+    <div class="fan-counts" id="live-counts">
+      <div class="fan-count known"><span class="n" id="cnt-known">0</span><span class="l">已会</span></div>
+      <div class="fan-count unknown"><span class="n" id="cnt-unknown">2383</span><span class="l">不会</span></div>
+      <div class="fan-count total"><span class="n" id="cnt-total">2383</span><span class="l">总计</span></div>
+    </div>
+    <p class="fan-live" id="live-line" aria-live="polite">已会 0 词 / 不会 2383 词 / 总计 2383 词</p>
+    <div class="fan-books" id="book-progress"></div>
+  </section>
+
+  <div class="fan-tabs" id="book-tabs" role="tablist" aria-label="分册"></div>
+
+  <div class="fan-pills" id="status-pills" role="group" aria-label="会不会">
+    <button type="button" class="pill on" data-status="all">全部</button>
+    <button type="button" class="pill" data-status="known">会的 (✓)</button>
+    <button type="button" class="pill" data-status="unknown">不会的</button>
+  </div>
+
+  <div class="fan-tools">
+    <label class="fan-field">
+      <span>Day / 主题</span>
+      <select id="section-jump"></select>
+    </label>
+    <label class="fan-field grow">
+      <span>搜索</span>
+      <input id="search-box" type="search" enterkeyhint="search" placeholder="单词或中文" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="fan-toggle-row">
+    <div class="fan-seg" role="group" aria-label="中文显示">
+      <button type="button" class="seg" id="btn-hide-zh" aria-pressed="false">遮住中文</button>
+      <button type="button" class="seg on" id="btn-show-zh" aria-pressed="true">显示中文</button>
+    </div>
+    <button type="button" class="fan-mini" id="btn-mark-group">整组全选</button>
+  </div>
+
+  <div class="fan-actions">
+    <button type="button" class="fan-btn primary" id="btn-export-known">导出会的</button>
+    <button type="button" class="fan-btn warn" id="btn-export-unknown">导出不会的</button>
+    <button type="button" class="fan-btn" id="btn-print-view">三册标注视图</button>
+  </div>
+  <div class="fan-actions slim">
+    <button type="button" class="fan-btn ghost" id="btn-import">导入进度</button>
+    <button type="button" class="fan-btn ghost" id="btn-reset">清空进度</button>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+  </div>
+
+  <p class="fan-hint" id="study-hint">点单词卡片，会的会变成绿色并打上 ✓。再点一次取消。进度会自动保存在这台设备上。</p>
+
+  <section class="fan-list-wrap" id="study-view">
+    <div class="fan-group-head" id="group-head"></div>
+    <div id="word-list" class="fan-list"></div>
+    <button type="button" class="fan-btn more" id="btn-more" hidden>展开更多</button>
+    <p class="fan-empty" id="list-empty" hidden>这一组里没有符合条件的词。</p>
+  </section>
+
+  <section class="fan-print" id="print-view" hidden>
+    <div class="fan-print-bar">
+      <a class="back fan-back-inline" href="index.html"><span aria-hidden="true">‹</span> 回首页</a>
+      <button type="button" class="fan-btn" id="btn-back-study">返回测试</button>
+      <button type="button" class="fan-btn primary" id="btn-print">打印 / 存成 PDF</button>
+    </div>
+    <h2 class="fan-h">三册重点标注</h2>
+    <p class="fan-hint">不会的词用橙色标出，会的词是绿色并带 ✓。可用浏览器打印或存成 PDF。</p>
+    <div id="print-root"></div>
+  </section>
+
+  <p class="site-foot">帆的英检 · 单词测试</p>
+</main>
+
+<div class="fan-modal" id="export-modal" hidden>
+  <div class="fan-dialog" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <h2 id="export-title">导出</h2>
+    <p class="fan-dialog-sub" id="export-sub"></p>
+    <div class="fan-dialog-actions">
+      <button type="button" class="fan-btn primary" id="exp-csv">下载 CSV</button>
+      <button type="button" class="fan-btn" id="exp-txt">下载 TXT</button>
+      <button type="button" class="fan-btn" id="exp-json">下载 JSON</button>
+      <button type="button" class="fan-btn" id="exp-copy">复制列表</button>
+    </div>
+    <p class="fan-copy-status" id="copy-status" hidden></p>
+    <button type="button" class="fan-btn ghost" id="exp-close">关闭</button>
+  </div>
+</div>
+
+<script src="vocab_2100_data.js"></script>
+<script src="fan.js"></script>
+</body>
+</html>
