@@ -6,4 +6,5 @@
 window.YUKI_PASSAGES = window.YUKI_PASSAGES || [];
 window.YUKI_CATALOG = window.YUKI_CATALOG || [
   "lantern.js",
+  "bakers_dozen.js",
 ];
