@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Fly Guy vs. the Flyswatter! · 家祺的学习小站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reader-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <a class="pill-btn home-btn" href="../../index.html" aria-label="返回首页">
+        <span class="ico" aria-hidden="true">🏠</span>
+        <span class="lbl">首页</span>
+      </a>
+
+      <button class="pill-btn page-pill" id="btnPagePicker" type="button" aria-label="选择页码">
+        <span class="page-pill-main" id="pageIndicator">封面</span>
+        <span class="page-pill-sub" id="pageCount">1 / 30</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+
+      <button class="pill-btn whole-btn" id="btnWholeStory" type="button" aria-pressed="false">
+        <span class="ico" id="wholeIcon" aria-hidden="true">🎬</span>
+        <span class="lbl" id="wholeLabel">全本连播</span>
+      </button>
+    </header>
+
+    <!-- Progress track -->
+    <div class="progress-wrap" aria-hidden="true">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Main Book Stage -->
+    <main class="book-stage" id="bookStage">
+      <!-- Illustration Card -->
+      <section class="picture-pane" id="picturePane" aria-label="绘本画面">
+        <div class="book-frame" id="bookFrame">
+          <div class="media-slot" id="mediaSlot">
+            <!-- Still image or muted looping anim/pNN.mp4 renders here -->
+          </div>
+          <div class="anim-badge" id="animBadge" hidden>✨ 动态画面</div>
+        </div>
+      </section>
+
+      <!-- Story Text + Big Controls -->
+      <section class="controls-pane" aria-label="课文与朗读控制">
+        <div class="text-card" id="textCard">
+          <div class="chapter-tag" id="chapterTag" hidden></div>
+          <div class="sentences-box" id="sentencesBox"></div>
+        </div>
+
+        <div class="audio-row">
+          <button class="big-play-btn" id="btnReplay" type="button">
+            <span class="play-icon" id="playIcon" aria-hidden="true">🔊</span>
+            <span class="play-label" id="playLabel">听这一页</span>
+            <span class="wave-bars" id="waveBars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+        </div>
+
+        <nav class="nav-row" aria-label="翻页">
+          <button class="turn-btn prev-btn" id="btnPrev" type="button" aria-label="上一页">
+            <span class="turn-arrow" aria-hidden="true">◀</span>
+            <span>上一页</span>
+          </button>
+          <button class="turn-btn next-btn" id="btnNext" type="button" aria-label="下一页">
+            <span>下一页</span>
+            <span class="turn-arrow" aria-hidden="true">▶</span>
+          </button>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <!-- Page Picker Drawer -->
+  <div class="picker-backdrop" id="pickerBackdrop" hidden>
+    <div class="picker-sheet" role="dialog" aria-modal="true" aria-label="选择页码">
+      <div class="picker-header">
+        <h2>选择要看的页码</h2>
+        <button class="picker-close" id="btnPickerClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="picker-grid" id="pickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Hidden audio players: one for single-page clip, one for continuous whole-story mode -->
+  <audio id="pageAudio" preload="auto"></audio>
+  <audio id="fullAudio" preload="metadata"></audio>
+
+  <script src="story-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
