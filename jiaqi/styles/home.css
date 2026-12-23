@@ -348,6 +348,7 @@ html, body {
   font-weight: 900;
   color: #ffffff;
   align-self: flex-start;
+  white-space: nowrap;
 }
 
 @media (max-width: 560px) {
