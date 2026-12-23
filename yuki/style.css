@@ -873,3 +873,22 @@ body.has-words .wrap { max-width: 1100px; }
   outline: 3px solid var(--c1, #1d4ed8);
   outline-offset: 2px;
 }
+
+
+/* ABU CLASS (ABU 的课文) */
+.abu-section { display: flex; flex-direction: column; gap: 10px; }
+.card-abu { --c1: #9333ea; --c2: #a855f7; --ink: #6b21a8; padding: 12px 14px 12px 12px; }
+@media (prefers-color-scheme: dark) {
+  .card-abu { --ink: #e9d5ff; }
+}
+.card-abu .kicker { color: var(--ink); }
+.abu-cover {
+  flex: none;
+  width: 64px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgba(90, 40, 10, .15);
+  background: #fff;
+}
