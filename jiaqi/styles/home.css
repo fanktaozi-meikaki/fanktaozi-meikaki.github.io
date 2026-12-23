@@ -573,3 +573,9 @@ html, body {
 
 /* 目录页说明文字占满卡片宽度 */
 .catalog-body .story-desc { max-width: none; }
+
+/* 三本绘本：横屏一排放下 */
+.catalog-grid { grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.catalog-title { font-size: 22px; white-space: normal; }
+.catalog-body .book-thumb { height: 168px; }
+.catalog-card .card-pill { font-size: 13px; }
