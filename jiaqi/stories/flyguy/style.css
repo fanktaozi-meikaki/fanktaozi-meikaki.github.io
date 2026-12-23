@@ -618,3 +618,422 @@ html, body {
   padding: 2px 6px;
   border-radius: 999px;
 }
+
+
+/* ===== Chinese Explanation Button & Drawer ===== */
+.audio-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.explain-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 3px solid #c4b5fd;
+  background: linear-gradient(180deg, #faf5ff 0%, #ede9fe 100%);
+  color: #5b21b6;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 0 #a78bfa, 0 10px 18px rgba(124, 58, 237, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.explain-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #a78bfa;
+}
+
+.explain-btn[aria-expanded="true"] {
+  background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+  border-color: #6d28d9;
+  color: #ffffff;
+  box-shadow: 0 6px 0 #5b21b6;
+}
+
+.explain-icon {
+  font-size: 20px;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .audio-row {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .audio-row .big-play-btn {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    padding: 0 20px;
+  }
+
+  .audio-row .explain-btn {
+    flex: 0 0 auto;
+    min-height: 66px;
+    padding: 0 22px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .audio-row {
+    gap: 8px;
+  }
+
+  .audio-row .big-play-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 16px;
+    font-size: 17px;
+  }
+
+  .audio-row .explain-btn {
+    min-height: 52px;
+    padding: 0 15px;
+    font-size: 15px;
+    gap: 5px;
+    border-width: 2.5px;
+    box-shadow: 0 4px 0 #a78bfa;
+  }
+
+  .explain-icon {
+    font-size: 16px;
+  }
+}
+
+/* Explanation Drawer Modal */
+.explain-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px;
+}
+
+.explain-backdrop[hidden] {
+  display: none;
+}
+
+.explain-sheet {
+  width: min(720px, 100%);
+  max-height: 84vh;
+  max-height: 84dvh;
+  background: #fffef9;
+  border-radius: 28px;
+  border: 4px solid #c4b5fd;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: explainSlideUp 0.22s cubic-bezier(0.22, 0.85, 0.36, 1);
+}
+
+@keyframes explainSlideUp {
+  0% { opacity: 0; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.explain-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+  border-bottom: 2px solid #ede9fe;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.explain-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.explain-title-icon {
+  font-size: 22px;
+}
+
+.explain-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  color: #4c1d95;
+}
+
+.explain-page-badge {
+  font-size: 13px;
+  font-weight: 900;
+  color: #6d28d9;
+  background: #ede9fe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.explain-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.explain-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #5b21b6;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.explain-audio-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #5b21b6;
+}
+
+.explain-audio-btn.playing {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: 0 4px 0 #0369a1;
+}
+
+.explain-waves {
+  display: none;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.explain-audio-btn.playing .explain-waves {
+  display: inline-flex;
+}
+
+.explain-waves i {
+  display: block;
+  width: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: waveBounce 0.7s ease-in-out infinite;
+}
+.explain-waves i:nth-child(2) { animation-delay: 0.15s; height: 12px; }
+.explain-waves i:nth-child(3) { animation-delay: 0.30s; height: 9px; }
+
+.explain-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.explain-body {
+  padding: 16px 18px 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.explain-en-quote {
+  background: #f0f9ff;
+  border: 2px solid #bae6fd;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f3a5f;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.explain-section {
+  border-radius: 20px;
+  padding: 14px 16px;
+  border: 2.5px solid #e2e8f0;
+}
+
+.explain-story-card {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.explain-why-card {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.explain-section-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #334155;
+}
+
+.explain-story-card .explain-section-title {
+  color: #92400e;
+}
+
+.explain-why-card .explain-section-title {
+  color: #5b21b6;
+}
+
+.explain-paragraph {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.explain-phrases {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.explain-phrase-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: #ffffff;
+  border: 2px solid #c4b5fd;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.explain-phrase-en {
+  font-weight: 900;
+  color: #4c1d95;
+}
+
+.explain-phrase-zh {
+  font-weight: 700;
+  color: #475569;
+}
+
+.explain-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border-top: 2px solid #f1f5f9;
+  flex-shrink: 0;
+}
+
+.explain-nav-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.explain-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.explain-done-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 2px solid #fde047;
+  background: #fef9c3;
+  color: #854d0e;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .explain-backdrop {
+    padding: 8px;
+  }
+
+  .explain-sheet {
+    border-radius: 22px;
+    max-height: 88dvh;
+  }
+
+  .explain-header {
+    padding: 12px 14px;
+  }
+
+  .explain-header h2 {
+    font-size: 17px;
+  }
+
+  .explain-audio-btn {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+
+  .explain-body {
+    padding: 12px 14px 14px;
+    gap: 11px;
+  }
+
+  .explain-paragraph {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
+  .explain-footer {
+    padding: 10px 14px;
+  }
+
+  .explain-nav-btn,
+  .explain-done-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}

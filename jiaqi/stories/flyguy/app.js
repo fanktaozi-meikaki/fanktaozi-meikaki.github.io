@@ -1,6 +1,7 @@
 (() => {
   const story = window.FLYGUY_STORY;
   const pages = story.pages;
+  const explainMap = window.FLYGUY_EXPLAIN || {};
   const knownAnim = new Set(window.KNOWN_ANIM_PAGES || []);
   const animProbeCache = new Map();
 
@@ -27,7 +28,25 @@
   const pickerGrid = document.getElementById("pickerGrid");
   const pageAudio = document.getElementById("pageAudio");
   const fullAudio = document.getElementById("fullAudio");
+  const explainAudio = document.getElementById("explainAudio");
   const bookStage = document.getElementById("bookStage");
+
+  // Chinese Explanation Drawer elements
+  const btnExplain = document.getElementById("btnExplain");
+  const explainBackdrop = document.getElementById("explainBackdrop");
+  const explainPageBadge = document.getElementById("explainPageBadge");
+  const btnExplainAudio = document.getElementById("btnExplainAudio");
+  const explainAudioIcon = document.getElementById("explainAudioIcon");
+  const explainAudioLabel = document.getElementById("explainAudioLabel");
+  const btnExplainClose = document.getElementById("btnExplainClose");
+  const explainBody = document.getElementById("explainBody");
+  const explainEnQuote = document.getElementById("explainEnQuote");
+  const explainStoryText = document.getElementById("explainStoryText");
+  const explainWhyText = document.getElementById("explainWhyText");
+  const explainPhrases = document.getElementById("explainPhrases");
+  const btnExplainPrev = document.getElementById("btnExplainPrev");
+  const btnExplainDone = document.getElementById("btnExplainDone");
+  const btnExplainNext = document.getElementById("btnExplainNext");
 
   let currentIndex = 0;
   let wholeMode = false;
@@ -147,7 +166,109 @@
     clearHighlight();
   }
 
+  function isExplainOpen() {
+    return Boolean(explainBackdrop && !explainBackdrop.hidden);
+  }
+
+  function setExplainAudioUI(isPlaying) {
+    if (!btnExplainAudio) return;
+    btnExplainAudio.classList.toggle("playing", isPlaying);
+    if (isPlaying) {
+      explainAudioIcon.textContent = "⏸";
+      explainAudioLabel.textContent = "暂停讲解";
+    } else {
+      explainAudioIcon.textContent = "🔊";
+      explainAudioLabel.textContent = "听老师讲";
+    }
+  }
+
+  function stopExplainAudio() {
+    if (!explainAudio) return;
+    explainAudio.pause();
+    try {
+      explainAudio.currentTime = 0;
+    } catch (_) {}
+    setExplainAudioUI(false);
+  }
+
+  function pauseEnglishAudio() {
+    stopPageAudio();
+    if (wholeMode && !fullAudio.paused) {
+      fullAudio.pause();
+    }
+    setPlayingUI(false);
+  }
+
+  function playExplainAudio() {
+    const page = pages[currentIndex];
+    const exp = explainMap[page.id];
+    if (!exp || !exp.audio || !explainAudio) return;
+    pauseEnglishAudio();
+    if (explainAudio.dataset.pageId !== page.id) {
+      explainAudio.src = exp.audio;
+      explainAudio.dataset.pageId = page.id;
+    }
+    try {
+      explainAudio.currentTime = 0;
+    } catch (_) {}
+    const p = explainAudio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        setExplainAudioUI(true);
+      }).catch(() => {
+        setExplainAudioUI(false);
+      });
+    }
+  }
+
+  function populateExplain(page) {
+    const exp = explainMap[page.id];
+    if (!exp) return;
+    explainPageBadge.textContent = page.bookPage === "封面" ? "封面" : "第 " + page.bookPage + " 页";
+    explainEnQuote.textContent = page.sentences.map((s) => s.text).join(" ");
+    explainStoryText.textContent = exp.story || "";
+    explainWhyText.textContent = exp.why || "";
+
+    explainPhrases.innerHTML = "";
+    (exp.phrases || []).forEach((item) => {
+      const pill = document.createElement("span");
+      pill.className = "explain-phrase-pill";
+      const en = document.createElement("span");
+      en.className = "explain-phrase-en";
+      en.textContent = item.en;
+      const zh = document.createElement("span");
+      zh.className = "explain-phrase-zh";
+      zh.textContent = item.zh;
+      pill.appendChild(en);
+      pill.appendChild(zh);
+      explainPhrases.appendChild(pill);
+    });
+
+    btnExplainPrev.disabled = currentIndex === 0;
+    btnExplainNext.disabled = currentIndex === pages.length - 1;
+    if (explainBody) explainBody.scrollTop = 0;
+  }
+
+  function openExplain(autoPlayAudio = true) {
+    pauseEnglishAudio();
+    populateExplain(pages[currentIndex]);
+    explainBackdrop.hidden = false;
+    btnExplain.setAttribute("aria-expanded", "true");
+    if (autoPlayAudio) {
+      playExplainAudio();
+    } else {
+      setExplainAudioUI(false);
+    }
+  }
+
+  function closeExplain() {
+    stopExplainAudio();
+    explainBackdrop.hidden = true;
+    btnExplain.setAttribute("aria-expanded", "false");
+  }
+
   function playCurrentPageClip(startOffset = 0) {
+    stopExplainAudio();
     const page = pages[currentIndex];
     if (pageAudio.dataset.pageId !== page.id) {
       pageAudio.src = page.audio;
@@ -176,6 +297,7 @@
     wholeLabel.textContent = enabled ? "停止连播" : "全本连播";
 
     if (enabled) {
+      stopExplainAudio();
       stopPageAudio();
       if (!fullAudio.src) {
         fullAudio.src = story.fullAudio;
@@ -271,6 +393,15 @@
       const url = new URL(window.location.href);
       url.searchParams.set("page", page.id);
       window.history.replaceState(null, "", url.toString());
+    }
+
+    // Sync Chinese explanation drawer if open; never leave stale page content or overlapping audio
+    stopExplainAudio();
+    if (isExplainOpen()) {
+      populateExplain(page);
+      stopPageAudio();
+      setPlayingUI(false);
+      return;
     }
 
     // Play narration for this page (when not driven by whole-story sync)
@@ -393,6 +524,20 @@
 
   // Keyboard navigation
   window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (isExplainOpen()) closeExplain();
+      if (!pickerBackdrop.hidden) pickerBackdrop.hidden = true;
+      return;
+    }
+    if (isExplainOpen()) {
+      if (e.key === "ArrowRight" && !btnExplainNext.disabled) btnExplainNext.click();
+      else if (e.key === "ArrowLeft" && !btnExplainPrev.disabled) btnExplainPrev.click();
+      else if (e.key === " ") {
+        e.preventDefault();
+        btnExplainAudio.click();
+      }
+      return;
+    }
     if (e.key === "ArrowRight") btnNext.click();
     else if (e.key === "ArrowLeft") btnPrev.click();
     else if (e.key === " ") {
@@ -400,6 +545,69 @@
       btnReplay.click();
     }
   });
+
+  // Chinese Explanation Drawer events
+  if (btnExplain) {
+    btnExplain.addEventListener("click", () => {
+      hasUserGesture = true;
+      if (isExplainOpen()) {
+        closeExplain();
+      } else {
+        openExplain(true);
+      }
+    });
+  }
+
+  if (btnExplainAudio) {
+    btnExplainAudio.addEventListener("click", () => {
+      hasUserGesture = true;
+      if (!explainAudio.paused) {
+        explainAudio.pause();
+        setExplainAudioUI(false);
+      } else {
+        if (explainAudio.dataset.pageId === pages[currentIndex].id && explainAudio.currentTime > 0 && explainAudio.currentTime < (explainAudio.duration || Infinity)) {
+          pauseEnglishAudio();
+          explainAudio.play().then(() => setExplainAudioUI(true)).catch(() => setExplainAudioUI(false));
+        } else {
+          playExplainAudio();
+        }
+      }
+    });
+  }
+
+  if (explainAudio) {
+    explainAudio.addEventListener("ended", () => {
+      setExplainAudioUI(false);
+    });
+  }
+
+  if (btnExplainClose) btnExplainClose.addEventListener("click", closeExplain);
+  if (btnExplainDone) btnExplainDone.addEventListener("click", closeExplain);
+  if (explainBackdrop) {
+    explainBackdrop.addEventListener("click", (e) => {
+      if (e.target === explainBackdrop) closeExplain();
+    });
+  }
+
+  if (btnExplainPrev) {
+    btnExplainPrev.addEventListener("click", () => {
+      hasUserGesture = true;
+      if (currentIndex > 0) {
+        renderPage(currentIndex - 1, -1, false);
+        playExplainAudio();
+      }
+    });
+  }
+
+  if (btnExplainNext) {
+    btnExplainNext.addEventListener("click", () => {
+      hasUserGesture = true;
+      if (currentIndex < pages.length - 1) {
+        renderPage(currentIndex + 1, 1, false);
+        playExplainAudio();
+      }
+    });
+  }
 
   // Page Picker Drawer
   function buildPicker() {

@@ -63,6 +63,10 @@
               <i></i><i></i><i></i>
             </span>
           </button>
+          <button class="explain-btn" id="btnExplain" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <span class="explain-icon" aria-hidden="true">💡</span>
+            <span class="explain-label">中文讲解</span>
+          </button>
         </div>
 
         <nav class="nav-row" aria-label="翻页">
@@ -90,11 +94,55 @@
     </div>
   </div>
 
-  <!-- Hidden audio players: one for single-page clip, one for continuous whole-story mode -->
+  <!-- Chinese Explanation Drawer -->
+  <div class="explain-backdrop" id="explainBackdrop" hidden>
+    <div class="explain-sheet" role="dialog" aria-modal="true" aria-labelledby="explainTitle">
+      <div class="explain-header">
+        <div class="explain-title-wrap">
+          <span class="explain-title-icon" aria-hidden="true">💡</span>
+          <h2 id="explainTitle">老师讲这一页</h2>
+          <span class="explain-page-badge" id="explainPageBadge">封面</span>
+        </div>
+        <div class="explain-header-actions">
+          <button class="explain-audio-btn" id="btnExplainAudio" type="button">
+            <span id="explainAudioIcon" aria-hidden="true">🔊</span>
+            <span id="explainAudioLabel">听老师讲</span>
+            <span class="explain-waves" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button class="explain-close" id="btnExplainClose" type="button" aria-label="关闭讲解">✕</button>
+        </div>
+      </div>
+
+      <div class="explain-body" id="explainBody">
+        <div class="explain-en-quote" id="explainEnQuote"></div>
+
+        <section class="explain-section explain-story-card">
+          <h3 class="explain-section-title">📖 这一页讲了个什么事</h3>
+          <p class="explain-paragraph" id="explainStoryText"></p>
+        </section>
+
+        <section class="explain-section explain-why-card">
+          <h3 class="explain-section-title">💬 为什么这样说话</h3>
+          <p class="explain-paragraph" id="explainWhyText"></p>
+          <div class="explain-phrases" id="explainPhrases"></div>
+        </section>
+      </div>
+
+      <div class="explain-footer">
+        <button class="explain-nav-btn" id="btnExplainPrev" type="button">◀ 上一页</button>
+        <button class="explain-done-btn" id="btnExplainDone" type="button">回到绘本</button>
+        <button class="explain-nav-btn" id="btnExplainNext" type="button">下一页 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden audio players: single-page clip, whole-story mode, and Chinese explanation -->
   <audio id="pageAudio" preload="auto"></audio>
   <audio id="fullAudio" preload="metadata"></audio>
+  <audio id="explainAudio" preload="none"></audio>
 
   <script src="story-data.js"></script>
+  <script src="explain-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
