@@ -430,3 +430,146 @@ html, body {
   transform: translateY(4px);
   box-shadow: 0 2px 0 #0369a1;
 }
+
+/* ===== 英语绘本目录（2026-12-23） ===== */
+.sections-grid-even {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .sections-grid-even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card-body-stack {
+  align-items: center;
+}
+
+.cover-pair {
+  position: relative;
+  flex-shrink: 0;
+  width: 210px;
+  height: 222px;
+}
+
+.cover-pair .book-thumb {
+  position: absolute;
+  width: 128px;
+}
+
+.cover-pair .pair-back {
+  left: 0;
+  top: 14px;
+  transform: rotate(-7deg);
+}
+
+.cover-pair .pair-front {
+  right: 0;
+  bottom: 10px;
+  width: 140px;
+  transform: rotate(5deg);
+}
+
+.cover-pair .live-spark {
+  right: -6px;
+  top: -4px;
+  z-index: 2;
+}
+
+.catalog-wrap {
+  max-width: 1040px;
+  justify-content: flex-start;
+  padding-top: 26px;
+}
+
+.catalog-bar {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.back-home-small {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.catalog-hero {
+  margin-bottom: 26px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.catalog-card .card-pill {
+  white-space: nowrap;
+}
+
+.catalog-body {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+.catalog-body .card-cover-wrap {
+  margin: 4px 0 18px;
+}
+
+.catalog-body .book-thumb {
+  width: auto;
+  height: 230px;
+}
+
+.catalog-title {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 900;
+  color: #0369a1;
+  white-space: nowrap;
+}
+
+.catalog-body .story-desc {
+  margin: 10px 0 20px;
+  font-size: 16px;
+  max-width: 380px;
+}
+
+.catalog-body .cta-btn {
+  align-self: center;
+  margin-top: auto;
+}
+
+/* 目录页：让卡片在横屏 820 高内完整显示 */
+.catalog-wrap { padding-top: 20px; padding-bottom: 20px; }
+.catalog-bar { margin-bottom: 0; }
+.catalog-hero { margin-bottom: 18px; }
+.catalog-hero .hero-badge { margin-bottom: 10px; }
+.catalog-body .book-thumb { height: 190px; }
+.catalog-body .card-cover-wrap { margin: 0 0 14px; }
+.catalog-body .story-desc { margin: 8px 0 16px; }
+.catalog-card { padding-bottom: 22px; }
+
+/* 主页英语绘本卡：封面在上、文字在下，避免窄栏里拆字换行 */
+.card-body-column {
+  flex-direction: column;
+  text-align: center;
+  gap: 14px;
+}
+.card-body-column .cover-pair {
+  width: 230px;
+  height: 170px;
+}
+.card-body-column .cover-pair .pair-back { width: 104px; top: 6px; }
+.card-body-column .cover-pair .pair-front { width: 150px; bottom: 4px; }
+.card-body-column .card-info { align-items: center; width: 100%; }
+.card-body-column .story-desc { margin-bottom: 14px; }
+.card-body-column .cta-btn { align-self: center; }
+
+/* 目录页说明文字占满卡片宽度 */
+.catalog-body .story-desc { max-width: none; }
