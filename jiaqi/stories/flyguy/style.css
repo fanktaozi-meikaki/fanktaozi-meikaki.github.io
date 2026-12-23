@@ -620,7 +620,9 @@ html, body {
 }
 
 
-/* ===== Chinese Explanation Button & Drawer ===== */
+
+
+/* ===== Chinese Explanation Button & Big Picture-Book Comic Callout Zones ===== */
 .audio-row {
   display: flex;
   align-items: center;
@@ -636,404 +638,444 @@ html, body {
   min-height: 60px;
   padding: 0 22px;
   border-radius: 999px;
-  border: 3px solid #c4b5fd;
-  background: linear-gradient(180deg, #faf5ff 0%, #ede9fe 100%);
-  color: #5b21b6;
+  border: 3px solid #d4a359;
+  background: linear-gradient(180deg, #fffef6 0%, #fef3c7 100%);
+  color: #5c3a10;
   font-family: inherit;
   font-size: 19px;
   font-weight: 900;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 6px 0 #a78bfa, 0 10px 18px rgba(124, 58, 237, 0.14);
+  box-shadow: 0 6px 0 #c99442, 0 10px 18px rgba(180, 120, 30, 0.14);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .explain-btn:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #a78bfa;
+  box-shadow: 0 2px 0 #c99442;
 }
 
-.explain-btn[aria-expanded="true"] {
-  background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
-  border-color: #6d28d9;
-  color: #ffffff;
-  box-shadow: 0 6px 0 #5b21b6;
+.explain-btn.playing {
+  background: linear-gradient(180deg, #fff59d 0%, #fde047 100%);
+  border-color: #231f20;
+  color: #231f20;
+  box-shadow: 0 5px 0 #231f20;
+}
+
+.explain-btn.playing:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #231f20;
 }
 
 .explain-icon {
   font-size: 20px;
 }
 
+.explain-btn-waves {
+  display: none;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 15px;
+}
+
+.explain-btn.playing .explain-btn-waves {
+  display: inline-flex;
+}
+
+.explain-btn-waves i {
+  display: block;
+  width: 3.5px;
+  height: 7px;
+  border-radius: 999px;
+  background: #231f20;
+  animation: waveBounce 0.7s ease-in-out infinite;
+}
+.explain-btn-waves i:nth-child(2) { animation-delay: 0.15s; height: 13px; }
+.explain-btn-waves i:nth-child(3) { animation-delay: 0.30s; height: 9px; }
+
+/* Tiny top-left storybook indicator pill on the illustration frame (tap to stop) */
+.explain-live-pill {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 16px 19px 15px 18px / 18px 15px 19px 16px;
+  border: 2.5px solid #231f20;
+  background: #fffdf3;
+  color: #231f20;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(35, 31, 32, 0.82);
+  transition: transform 0.12s ease;
+}
+
+.explain-live-pill:active {
+  transform: translateY(2px);
+}
+
+.explain-live-waves {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.explain-live-waves i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 999px;
+  background: #c93b0b;
+  animation: waveBounce 0.7s ease-in-out infinite;
+}
+.explain-live-waves i:nth-child(2) { animation-delay: 0.15s; height: 11px; }
+.explain-live-waves i:nth-child(3) { animation-delay: 0.30s; height: 8px; }
+
+.explain-live-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fef08a;
+  border: 1.5px solid #231f20;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* ===== Big Picture-Book Comic Callout Overlay (Whitespace & Edge-Straddling) ===== */
+.picture-pane {
+  gap: 8px;
+  overflow: visible;
+}
+
+.book-frame {
+  overflow: visible;
+}
+
+.picture-pane.explain-spread {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.picture-pane.explain-spread .book-frame.wide-spread {
+  flex: 0 1 auto;
+  height: auto;
+  max-height: 66%;
+}
+
+/* Portrait pages: big stickers float directly over blank paper & straddle book-frame edges */
+.cue-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: visible;
+}
+
+.cue-overlay[hidden] {
+  display: none;
+}
+
+/* Wide spread (p12): top & bottom sky bands */
+.cue-zone {
+  pointer-events: none;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cue-zone[hidden] {
+  display: none;
+}
+
+.cue-zone-top,
+.cue-zone-bottom {
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+/* BIG, bold, hand-drawn Fly Guy comic word stickers (~1.6x-2x larger than previous version) */
+.explain-cue-chip {
+  --rot: -1.6deg;
+  display: inline-block;
+  padding: 9px 20px;
+  background: #fffdf3;
+  color: #231f20;
+  border: 4px solid #231f20;
+  border-radius: 20px 26px 21px 27px / 25px 20px 27px 21px;
+  box-shadow: 5px 6px 0 rgba(35, 31, 32, 0.88);
+  font-family: "Chalkboard SE", "Patrick Hand", "Comic Neue", "Comic Sans MS", "Marker Felt", "Fredoka", cursive, sans-serif;
+  font-size: clamp(44px, 5.8vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.012em;
+  text-align: center;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  transform: rotate(var(--rot));
+  animation: cuePopWiggle 0.68s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cue-overlay .explain-cue-chip {
+  position: absolute;
+}
+
+.explain-cue-chip:nth-child(even) {
+  border-radius: 25px 20px 26px 21px / 21px 26px 20px 25px;
+}
+
+.explain-cue-chip.med-phrase {
+  font-size: clamp(36px, 4.7vw, 44px);
+  padding: 8px 18px;
+}
+
+.explain-cue-chip.long-phrase {
+  font-size: clamp(31px, 3.9vw, 39px);
+  padding: 8px 16px;
+  line-height: 1.12;
+}
+
+.explain-cue-chip.very-long-phrase {
+  font-size: clamp(27px, 3.3vw, 33px);
+  padding: 8px 15px;
+  line-height: 1.14;
+  white-space: normal;
+  max-width: 310px;
+}
+
+.explain-cue-chip.long-word {
+  font-size: clamp(38px, 4.8vw, 46px);
+  padding: 8px 16px;
+}
+
+.explain-cue-chip.shout {
+  color: #c93b0b;
+  font-size: clamp(50px, 6.6vw, 62px);
+  padding: 9px 18px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Dense pages (7+ cues, e.g. cover p00): still ~1.7x-1.9x bigger than before */
+.picture-pane.dense-cues .explain-cue-chip {
+  font-size: clamp(38px, 4.8vw, 46px);
+  padding: 7px 16px;
+}
+
+.picture-pane.dense-cues .explain-cue-chip.med-phrase {
+  font-size: clamp(33px, 4.2vw, 40px);
+}
+
+.picture-pane.dense-cues .explain-cue-chip.long-phrase {
+  font-size: clamp(27px, 3.3vw, 33px);
+  padding: 7px 14px;
+  white-space: normal;
+  max-width: 225px;
+}
+
+.picture-pane.dense-cues .explain-cue-chip.very-long-phrase {
+  font-size: clamp(24px, 2.9vw, 29px);
+  padding: 7px 13px;
+  white-space: normal;
+  max-width: 225px;
+}
+
+.picture-pane.explain-spread .explain-cue-chip.long-phrase {
+  font-size: clamp(35px, 4.4vw, 42px);
+  padding: 9px 18px;
+}
+
+.picture-pane.dense-cues .explain-cue-chip.long-word {
+  font-size: clamp(34px, 4.3vw, 42px);
+  padding: 7px 14px;
+}
+
+.picture-pane.dense-cues .explain-cue-chip.shout {
+  font-size: clamp(44px, 5.6vw, 54px);
+}
+
+.explain-cue-chip.active {
+  background: linear-gradient(180deg, #fff59d 0%, #fde68a 100%);
+  transform: rotate(calc(var(--rot) * 0.4)) scale(1.06);
+  box-shadow: 6px 7px 0 rgba(35, 31, 32, 0.94);
+  z-index: 3;
+}
+
+.explain-cue-chip.shout.active {
+  background: linear-gradient(180deg, #fef08a 0%, #fed7aa 100%);
+}
+
+.explain-cue-chip.repulse {
+  animation: cueGentleWiggle 0.42s ease-in-out 1 both;
+}
+
+@keyframes cuePopWiggle {
+  0%   { opacity: 0; transform: scale(0.58) translateY(14px) rotate(calc(var(--rot) - 2.2deg)); }
+  34%  { opacity: 1; transform: scale(1.09) translateY(-2px) rotate(calc(var(--rot) + 2.4deg)); }
+  52%  { opacity: 1; transform: scale(1.06) translateX(-4px) rotate(calc(var(--rot) - 2.0deg)); }
+  68%  { opacity: 1; transform: scale(1.06) translateX(4px) rotate(calc(var(--rot) + 1.8deg)); }
+  84%  { opacity: 1; transform: scale(1.03) translateX(-2px) rotate(calc(var(--rot) - 0.9deg)); }
+  100% { opacity: 1; transform: scale(1) translateX(0) rotate(var(--rot)); }
+}
+
+@keyframes cueGentleWiggle {
+  0%   { transform: scale(1.04) translateX(0) rotate(calc(var(--rot) * 0.4)); }
+  25%  { transform: scale(1.10) translateX(-4px) rotate(calc(var(--rot) - 2.0deg)); }
+  55%  { transform: scale(1.10) translateX(4px) rotate(calc(var(--rot) + 2.0deg)); }
+  80%  { transform: scale(1.07) translateX(-2px) rotate(calc(var(--rot) - 0.8deg)); }
+  100% { transform: scale(1.06) translateX(0) rotate(calc(var(--rot) * 0.4)); }
+}
+
+/* Landscape iPad (1180x820+): generous room for picture-pane + edge-straddling chips without touching controls-pane */
 @media (min-width: 900px) and (orientation: landscape) {
+  .book-stage.explain-mode {
+    gap: 18px;
+  }
+
+  .book-stage.explain-mode .picture-pane {
+    flex: 1 1 62%;
+  }
+
+  .book-stage.explain-mode .controls-pane {
+    flex: 0 0 36%;
+  }
+
+  .book-stage.explain-mode .text-card {
+    padding: 18px 16px;
+  }
+
+  .book-stage.explain-mode .sentence {
+    font-size: clamp(20px, 2.2vw, 26px);
+  }
+
+  .book-stage.explain-mode .sentence.shout {
+    font-size: clamp(24px, 2.6vw, 31px);
+  }
+
   .audio-row {
     width: 100%;
-    gap: 12px;
+    gap: 10px;
   }
 
   .audio-row .big-play-btn {
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
-    padding: 0 20px;
+    padding: 0 16px;
+    font-size: 19px;
   }
 
   .audio-row .explain-btn {
     flex: 0 0 auto;
     min-height: 66px;
-    padding: 0 22px;
-    font-size: 20px;
+    padding: 0 18px;
+    font-size: 18px;
   }
 }
 
-@media (max-width: 480px) {
+/* Phones (e.g. 390x844): keep crisp stickers right over the book's whitespace/edges without covering text */
+@media (max-width: 600px) {
+  .explain-cue-chip {
+    font-size: 22px;
+    padding: 5px 11px;
+    border-width: 3px;
+    border-radius: 14px 18px 15px 19px / 17px 14px 19px 15px;
+    box-shadow: 3px 4px 0 rgba(35, 31, 32, 0.88);
+  }
+
+  .explain-cue-chip.med-phrase {
+    font-size: 19px;
+    padding: 4px 10px;
+  }
+
+  .explain-cue-chip.long-phrase {
+    font-size: 17px;
+    padding: 4px 9px;
+  }
+
+  .explain-cue-chip.very-long-phrase {
+    font-size: 15px;
+    padding: 4px 8px;
+    max-width: 170px;
+  }
+
+  .explain-cue-chip.long-word {
+    font-size: 19px;
+    padding: 4px 9px;
+  }
+
+  .explain-cue-chip.shout {
+    font-size: 26px;
+    padding: 5px 11px;
+  }
+
+  .picture-pane.dense-cues .explain-cue-chip {
+    font-size: 24px;
+    padding: 5px 10px;
+  }
+
+  .picture-pane.dense-cues .explain-cue-chip.long-phrase,
+  .picture-pane.dense-cues .explain-cue-chip.very-long-phrase {
+    font-size: 17px;
+    max-width: 180px;
+  }
+
+  .explain-live-pill {
+    top: 12px;
+    left: 12px;
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+
   .audio-row {
     gap: 8px;
   }
 
   .audio-row .big-play-btn {
-    flex: 1 1 auto;
     min-width: 0;
-    padding: 0 16px;
+    flex: 1 1 auto;
+    padding: 0 14px;
     font-size: 17px;
   }
 
   .audio-row .explain-btn {
     min-height: 52px;
-    padding: 0 15px;
-    font-size: 15px;
-    gap: 5px;
-    border-width: 2.5px;
-    box-shadow: 0 4px 0 #a78bfa;
-  }
-
-  .explain-icon {
+    padding: 0 14px;
     font-size: 16px;
   }
 }
 
-/* Explanation Drawer Modal */
-.explain-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 14px;
-}
-
-.explain-backdrop[hidden] {
-  display: none;
-}
-
-.explain-sheet {
-  width: min(720px, 100%);
-  max-height: 84vh;
-  max-height: 84dvh;
-  background: #fffef9;
-  border-radius: 28px;
-  border: 4px solid #c4b5fd;
-  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: explainSlideUp 0.22s cubic-bezier(0.22, 0.85, 0.36, 1);
-}
-
-@keyframes explainSlideUp {
-  0% { opacity: 0; transform: translateY(28px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-.explain-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px;
-  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
-  border-bottom: 2px solid #ede9fe;
-  flex-shrink: 0;
-  flex-wrap: wrap;
-}
-
-.explain-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.explain-title-icon {
-  font-size: 22px;
-}
-
-.explain-header h2 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 900;
-  color: #4c1d95;
-}
-
-.explain-page-badge {
-  font-size: 13px;
-  font-weight: 900;
-  color: #6d28d9;
-  background: #ede9fe;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.explain-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.explain-audio-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #5b21b6;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.explain-audio-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #5b21b6;
-}
-
-.explain-audio-btn.playing {
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-  box-shadow: 0 4px 0 #0369a1;
-}
-
-.explain-waves {
-  display: none;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 14px;
-}
-
-.explain-audio-btn.playing .explain-waves {
-  display: inline-flex;
-}
-
-.explain-waves i {
-  display: block;
-  width: 3px;
-  height: 7px;
-  border-radius: 999px;
-  background: #ffffff;
-  animation: waveBounce 0.7s ease-in-out infinite;
-}
-.explain-waves i:nth-child(2) { animation-delay: 0.15s; height: 12px; }
-.explain-waves i:nth-child(3) { animation-delay: 0.30s; height: 9px; }
-
-.explain-close {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: none;
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 19px;
-  font-weight: 900;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.explain-body {
-  padding: 16px 18px 18px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-.explain-en-quote {
-  background: #f0f9ff;
-  border: 2px solid #bae6fd;
-  border-radius: 16px;
-  padding: 10px 14px;
-  font-size: 16px;
-  font-weight: 800;
-  color: #0f3a5f;
-  line-height: 1.45;
-  text-align: center;
-}
-
-.explain-section {
-  border-radius: 20px;
-  padding: 14px 16px;
-  border: 2.5px solid #e2e8f0;
-}
-
-.explain-story-card {
-  background: #fffbeb;
-  border-color: #fde68a;
-}
-
-.explain-why-card {
-  background: #f5f3ff;
-  border-color: #ddd6fe;
-}
-
-.explain-section-title {
-  margin: 0 0 8px;
-  font-size: 16px;
-  font-weight: 900;
-  color: #334155;
-}
-
-.explain-story-card .explain-section-title {
-  color: #92400e;
-}
-
-.explain-why-card .explain-section-title {
-  color: #5b21b6;
-}
-
-.explain-paragraph {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.75;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.explain-phrases {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.explain-phrase-pill {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  background: #ffffff;
-  border: 2px solid #c4b5fd;
-  border-radius: 12px;
-  padding: 6px 11px;
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.explain-phrase-en {
-  font-weight: 900;
-  color: #4c1d95;
-}
-
-.explain-phrase-zh {
-  font-weight: 700;
-  color: #475569;
-}
-
-.explain-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 18px;
-  background: #ffffff;
-  border-top: 2px solid #f1f5f9;
-  flex-shrink: 0;
-}
-
-.explain-nav-btn {
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 14px;
-  border: 2px solid #cbd5e1;
-  background: #f8fafc;
-  color: #334155;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.explain-nav-btn:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.explain-done-btn {
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 14px;
-  border: 2px solid #fde047;
-  background: #fef9c3;
-  color: #854d0e;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-@media (max-width: 480px) {
-  .explain-backdrop {
-    padding: 8px;
+@media (max-width: 600px) {
+  .picture-pane.explain-spread .cue-zone-top,
+  .picture-pane.explain-spread .cue-zone-bottom {
+    flex-wrap: nowrap;
+    gap: 6px 8px;
   }
-
-  .explain-sheet {
-    border-radius: 22px;
-    max-height: 88dvh;
-  }
-
-  .explain-header {
-    padding: 12px 14px;
-  }
-
-  .explain-header h2 {
-    font-size: 17px;
-  }
-
-  .explain-audio-btn {
-    min-height: 40px;
-    padding: 0 13px;
-    font-size: 14px;
-  }
-
-  .explain-body {
-    padding: 12px 14px 14px;
-    gap: 11px;
-  }
-
-  .explain-paragraph {
-    font-size: 15.5px;
-    line-height: 1.7;
-  }
-
-  .explain-footer {
-    padding: 10px 14px;
-  }
-
-  .explain-nav-btn,
-  .explain-done-btn {
-    min-height: 40px;
-    padding: 0 12px;
-    font-size: 14px;
+  .picture-pane.explain-spread .explain-cue-chip,
+  .picture-pane.explain-spread .explain-cue-chip.long-phrase,
+  .picture-pane.explain-spread .explain-cue-chip.med-phrase {
+    font-size: 16px;
+    padding: 4px 8px;
+    white-space: nowrap;
   }
 }

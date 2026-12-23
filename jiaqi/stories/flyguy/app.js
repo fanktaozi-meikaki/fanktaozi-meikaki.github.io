@@ -31,27 +31,29 @@
   const explainAudio = document.getElementById("explainAudio");
   const bookStage = document.getElementById("bookStage");
 
-  // Chinese Explanation Drawer elements
+  // Chinese Explanation overlay controls
+  const picturePane = document.getElementById("picturePane");
   const btnExplain = document.getElementById("btnExplain");
-  const explainBackdrop = document.getElementById("explainBackdrop");
-  const explainPageBadge = document.getElementById("explainPageBadge");
-  const btnExplainAudio = document.getElementById("btnExplainAudio");
-  const explainAudioIcon = document.getElementById("explainAudioIcon");
-  const explainAudioLabel = document.getElementById("explainAudioLabel");
-  const btnExplainClose = document.getElementById("btnExplainClose");
-  const explainBody = document.getElementById("explainBody");
-  const explainEnQuote = document.getElementById("explainEnQuote");
-  const explainStoryText = document.getElementById("explainStoryText");
-  const explainWhyText = document.getElementById("explainWhyText");
-  const explainPhrases = document.getElementById("explainPhrases");
-  const btnExplainPrev = document.getElementById("btnExplainPrev");
-  const btnExplainDone = document.getElementById("btnExplainDone");
-  const btnExplainNext = document.getElementById("btnExplainNext");
+  const explainIcon = document.getElementById("explainIcon");
+  const explainLabel = document.getElementById("explainLabel");
+  const explainLivePill = document.getElementById("explainLivePill");
+  const cueZoneTop = document.getElementById("cueZoneTop");
+  const cueZoneBottom = document.getElementById("cueZoneBottom");
+  const cueOverlay = document.getElementById("cueOverlay");
+  const controlsPane = document.querySelector(".controls-pane");
+  const allCueZones = [cueZoneTop, cueZoneBottom, cueOverlay].filter(Boolean);
 
   let currentIndex = 0;
   let wholeMode = false;
   let hasUserGesture = false;
   let renderSeq = 0;
+
+  // Explain overlay state
+  let explainActive = false;
+  let shownCueMap = new Map();
+  let lastCueIdx = -1;
+  let explainPollTimer = null;
+  let explainEndTimer = null;
 
   // Read initial page from URL (?page=23 or ?p=p23 or #p23)
   function getInitialIndex() {
@@ -75,7 +77,6 @@
   async function checkHasAnim(page) {
     if (knownAnim.has(page.id)) return true;
     if (animProbeCache.has(page.id)) return animProbeCache.get(page.id);
-    // Automatically detect dropped-in anim/pNN.mp4 when served over http/https
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       try {
         const res = await fetch(animUrlFor(page), { method: "HEAD" });
@@ -115,7 +116,6 @@
     video.setAttribute("webkit-playsinline", "");
     video.poster = page.image;
     video.src = animUrlFor(page);
-    // Seamless fallback to still image if clip fails to load
     video.addEventListener("error", () => {
       if (video.parentNode === mediaSlot) {
         mediaSlot.innerHTML = "";
@@ -166,29 +166,76 @@
     clearHighlight();
   }
 
-  function isExplainOpen() {
-    return Boolean(explainBackdrop && !explainBackdrop.hidden);
+  // ===== Chinese Explanation Overlay (Picture-Book Comic Stickers) =====
+  function isShoutCue(text) {
+    if (!text) return false;
+    if (text.includes("!")) return true;
+    const letters = text.replace(/[^A-Za-z]/g, "");
+    return letters.length >= 4 && letters === letters.toUpperCase();
   }
 
-  function setExplainAudioUI(isPlaying) {
-    if (!btnExplainAudio) return;
-    btnExplainAudio.classList.toggle("playing", isPlaying);
-    if (isPlaying) {
-      explainAudioIcon.textContent = "⏸";
-      explainAudioLabel.textContent = "暂停讲解";
-    } else {
-      explainAudioIcon.textContent = "🔊";
-      explainAudioLabel.textContent = "听老师讲";
+  function isCompactPhone() {
+    return window.innerWidth <= 600;
+  }
+
+  function clearExplainCues() {
+    if (explainEndTimer) {
+      clearTimeout(explainEndTimer);
+      explainEndTimer = null;
+    }
+    shownCueMap.clear();
+    lastCueIdx = -1;
+    allCueZones.forEach((z) => {
+      z.innerHTML = "";
+      z.hidden = true;
+    });
+    if (picturePane) {
+      picturePane.classList.remove("explain-active", "explain-spread", "dense-cues");
+    }
+    if (bookStage) {
+      bookStage.classList.remove("explain-mode");
     }
   }
 
-  function stopExplainAudio() {
-    if (!explainAudio) return;
-    explainAudio.pause();
-    try {
-      explainAudio.currentTime = 0;
-    } catch (_) {}
-    setExplainAudioUI(false);
+  function setExplainUI(isPlaying) {
+    explainActive = isPlaying;
+    if (btnExplain) {
+      btnExplain.classList.toggle("playing", isPlaying);
+      btnExplain.setAttribute("aria-pressed", String(isPlaying));
+    }
+    if (explainIcon) explainIcon.textContent = isPlaying ? "⏹" : "💡";
+    if (explainLabel) explainLabel.textContent = isPlaying ? "停止讲解" : "中文讲解";
+    if (explainLivePill) explainLivePill.hidden = !isPlaying;
+    if (bookStage) bookStage.classList.toggle("explain-mode", isPlaying);
+    if (picturePane) {
+      const page = pages[currentIndex];
+      const exp = explainMap[page.id];
+      const uniqCount = exp && Array.isArray(exp.cues)
+        ? new Set(exp.cues.map((c) => c.key)).size
+        : 0;
+      picturePane.classList.toggle("explain-active", isPlaying);
+      picturePane.classList.toggle("explain-spread", isPlaying && Boolean(page.wide));
+      picturePane.classList.toggle("dense-cues", isPlaying && uniqCount >= 7);
+    }
+  }
+
+  function stopExplainPoll() {
+    if (explainPollTimer) {
+      clearInterval(explainPollTimer);
+      explainPollTimer = null;
+    }
+  }
+
+  function stopExplain() {
+    stopExplainPoll();
+    if (explainAudio) {
+      explainAudio.pause();
+      try {
+        explainAudio.currentTime = 0;
+      } catch (_) {}
+    }
+    setExplainUI(false);
+    clearExplainCues();
   }
 
   function pauseEnglishAudio() {
@@ -199,11 +246,276 @@
     setPlayingUI(false);
   }
 
-  function playExplainAudio() {
+  // Per-page & archetype safe whitespace slots (coordinates in % of .book-frame)
+  // Negative x straddles the book-frame edge slightly outward; positive x sits inside the page margin.
+  const PAGE_SLOTS = {
+    // Cover: purple zigzag edges below title & around Fly Guy (zero title or character overlap)
+    p00: [
+      { side: "left",  x: -26, top: 36, rot: -1.8 },
+      { side: "right", x: -26, top: 36, rot: 1.6 },
+      { side: "left",  x: -20, top: 15, rot: 2.0 },
+      { side: "right", x: -20, top: 60, rot: -1.8 },
+      { side: "left",  x: -24, top: 61, rot: -2.0 },
+      { side: "right", x: -14, top: 80, rot: 2.1 },
+      { side: "left",  x: -18, bottom: 2, rot: 1.5 },
+    ],
+    // Page 1: big white margins beside green BUZZ! bubble + wide white strip at bottom
+    p01: [
+      { side: "left",  x: -18, top: 31, rot: -2.1 },
+      { side: "right", x: -18, top: 31, rot: 2.0 },
+      { side: "left",  x: -16, bottom: 1, rot: -1.6 },
+      { side: "right", x: -16, bottom: 1, rot: 1.8 },
+    ],
+    // Page 23: generous white paper all around pink BUZZ! bubble & yellow pocket
+    p23: [
+      { side: "left",  x: -16, top: 20, rot: -2.0 },
+      { side: "right", x: -20, top: 25, rot: 2.1 },
+      { side: "left",  x: -16, bottom: 1, rot: -1.5 },
+      { side: "right", x: -15, top: 64, rot: 1.9 },
+    ],
+  };
+
+  // Pages with printed text at bottom & clean space at top/sides
+  const BOTTOM_TEXT_PAGES = new Set(["p03", "p05", "p18", "p19", "p27", "p28", "p29"]);
+  // Pages with printed text at both top & bottom (use staggered side edges)
+  const BOTH_TEXT_PAGES = new Set(["p02", "p06", "p07", "p09", "p10", "p14", "p16", "p17", "p22"]);
+
+  const TYPE_A_SLOTS = [
+    { side: "left",  x: -16, top: 26, rot: -2.0 },
+    { side: "right", x: -16, top: 28, rot: 1.9 },
+    { side: "left",  x: -14, bottom: 2, rot: -1.5 },
+    { side: "right", x: -14, bottom: 2, rot: 1.7 },
+    { side: "left",  x: -18, top: 54, rot: 1.6 },
+    { side: "right", x: -18, top: 56, rot: -1.8 },
+    { side: "left",  x: -16, top: 72, rot: -1.4 },
+    { side: "right", x: -16, top: 74, rot: 1.5 },
+    { side: "left",  x: -14, top: 10, rot: 1.8 },
+  ];
+
+  const TYPE_B_SLOTS = [
+    { side: "left",  x: -14, top: 12, rot: -1.9 },
+    { side: "right", x: -14, top: 14, rot: 1.8 },
+    { side: "left",  x: -18, top: 38, rot: 1.7 },
+    { side: "right", x: -18, top: 40, rot: -1.7 },
+    { side: "left",  x: -18, top: 60, rot: -1.5 },
+    { side: "right", x: -18, top: 62, rot: 1.6 },
+    { side: "left",  x: -16, top: 25, rot: 1.5 },
+    { side: "right", x: -16, top: 27, rot: -1.6 },
+  ];
+
+  const TYPE_C_SLOTS = [
+    { side: "left",  x: -18, top: 22, rot: -2.0 },
+    { side: "right", x: -18, top: 26, rot: 1.9 },
+    { side: "left",  x: -18, top: 46, rot: 1.7 },
+    { side: "right", x: -18, top: 50, rot: -1.8 },
+    { side: "left",  x: -18, top: 68, rot: -1.6 },
+    { side: "right", x: -18, top: 72, rot: 1.8 },
+    { side: "left",  x: -16, top: 84, rot: 1.5 },
+    { side: "right", x: -16, top: 86, rot: -1.5 },
+  ];
+
+  function getSlotsForPage(pageId) {
+    if (PAGE_SLOTS[pageId]) return PAGE_SLOTS[pageId];
+    if (BOTTOM_TEXT_PAGES.has(pageId)) return TYPE_B_SLOTS;
+    if (BOTH_TEXT_PAGES.has(pageId)) return TYPE_C_SLOTS;
+    return TYPE_A_SLOTS;
+  }
+
+  function applyOverlaySlot(chip, pageId, orderIdx) {
+    const slots = getSlotsForPage(pageId);
+    const slot = slots[orderIdx % slots.length];
+    const compact = isCompactPhone();
+    // On small phones, let chips straddle the outer frame edge (clampOverlayChips keeps them >=8px inside viewport)
+    const xPct = compact ? Math.max(slot.x, -18) : slot.x;
+
+    chip.style.setProperty("--rot", slot.rot + "deg");
+    chip.style.left = "";
+    chip.style.right = "";
+    chip.style.top = "";
+    chip.style.bottom = "";
+
+    if (slot.side === "left") {
+      chip.style.left = xPct + "%";
+    } else {
+      chip.style.right = xPct + "%";
+    }
+    if (slot.bottom !== undefined) {
+      chip.style.bottom = slot.bottom + "%";
+    } else {
+      chip.style.top = slot.top + "%";
+    }
+  }
+
+  function clampOverlayChips() {
+    if (!cueOverlay || cueOverlay.hidden) return;
+    const chips = Array.from(cueOverlay.querySelectorAll(".explain-cue-chip"));
+    if (chips.length === 0) return;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isLandscapeSplit = vw >= 900 && vw > vh && controlsPane;
+    const phoneInset = isCompactPhone() ? (picturePane.classList.contains('dense-cues') ? 12 : 30) : 8;
+    const maxRight = isLandscapeSplit
+      ? Math.min(vw - 10, controlsPane.getBoundingClientRect().left - 10)
+      : vw - phoneInset;
+    const minLeft = phoneInset;
+
+    const placedRects = [];
+
+    for (const chip of chips) {
+      // Temporarily read current rect
+      let r = chip.getBoundingClientRect();
+      // Horizontal viewport / controls-pane clamp
+      if (r.left < minLeft) {
+        const dx = minLeft - r.left;
+        if (chip.style.left) {
+          const cur = parseFloat(getComputedStyle(chip).left) || 0;
+          chip.style.left = (cur + dx) + "px";
+        } else if (chip.style.right) {
+          const cur = parseFloat(getComputedStyle(chip).right) || 0;
+          chip.style.right = (cur - dx) + "px";
+        }
+        r = chip.getBoundingClientRect();
+      }
+      if (r.right > maxRight) {
+        const dx = r.right - maxRight;
+        if (chip.style.right) {
+          const cur = parseFloat(getComputedStyle(chip).right) || 0;
+          chip.style.right = (cur + dx) + "px";
+        } else if (chip.style.left) {
+          const cur = parseFloat(getComputedStyle(chip).left) || 0;
+          chip.style.left = (cur - dx) + "px";
+        }
+        r = chip.getBoundingClientRect();
+      }
+
+      // Vertical non-overlap guard against previously placed chips
+      const pad = 8;
+      for (let pass = 0; pass < 4; pass++) {
+        let hit = null;
+        for (const prev of placedRects) {
+          const overlapX = r.left < prev.right + pad && r.right > prev.left - pad;
+          const overlapY = r.top < prev.bottom + pad && r.bottom > prev.top - pad;
+          if (overlapX && overlapY) {
+            hit = prev;
+            break;
+          }
+        }
+        if (!hit) break;
+        const pushDown = (hit.bottom + pad) - r.top;
+        const pushUp = r.bottom - (hit.top - pad);
+        const dy = (r.bottom + pushDown < vh - 120) ? pushDown : -pushUp;
+        if (chip.style.bottom) {
+          const cur = parseFloat(getComputedStyle(chip).bottom) || 0;
+          chip.style.bottom = (cur - dy) + "px";
+        } else {
+          const cur = parseFloat(getComputedStyle(chip).top) || 0;
+          chip.style.top = (cur + dy) + "px";
+        }
+        r = chip.getBoundingClientRect();
+      }
+
+      placedRects.push(r);
+    }
+  }
+
+  function pickSpreadZone(orderIdx) {
+    return orderIdx % 2 === 0 ? cueZoneTop : cueZoneBottom;
+  }
+
+  function syncExplainCues(t) {
+    if (!explainActive) return;
+    const page = pages[currentIndex];
+    const exp = explainMap[page.id];
+    if (!exp || !Array.isArray(exp.cues)) return;
+
+    let activeKey = null;
+    let maxIdx = -1;
+    let addedNew = false;
+
+    for (let i = 0; i < exp.cues.length; i++) {
+      const cue = exp.cues[i];
+      if (t >= cue.at) {
+        maxIdx = i;
+        activeKey = cue.key;
+        if (!shownCueMap.has(cue.key)) {
+          const chip = document.createElement("span");
+          const classes = ["explain-cue-chip"];
+          const len = cue.text.length;
+          if (isShoutCue(cue.text)) {
+            classes.push("shout");
+          } else if (len >= 27) {
+            classes.push("very-long-phrase");
+          } else if (len >= 19) {
+            classes.push("long-phrase");
+          } else if (len >= 12) {
+            classes.push("med-phrase");
+          } else if (cue.text.split(/\s+/).some((w) => w.length >= 10)) {
+            classes.push("long-word");
+          }
+          chip.className = classes.join(" ");
+          chip.textContent = cue.text;
+
+          const orderIdx = shownCueMap.size;
+          if (page.wide) {
+            chip.style.setProperty("--rot", (orderIdx % 2 === 0 ? -1.4 : 1.4) + "deg");
+            const zone = pickSpreadZone(orderIdx);
+            if (zone) {
+              zone.appendChild(chip);
+              zone.hidden = false;
+            }
+          } else if (cueOverlay) {
+            applyOverlaySlot(chip, page.id, orderIdx);
+            cueOverlay.appendChild(chip);
+            cueOverlay.hidden = false;
+          }
+          shownCueMap.set(cue.key, chip);
+          addedNew = true;
+        }
+      }
+    }
+
+    if (addedNew && !page.wide) {
+      clampOverlayChips();
+    }
+
+    if (activeKey !== null) {
+      shownCueMap.forEach((chip, key) => {
+        chip.classList.toggle("active", key === activeKey);
+      });
+      if (maxIdx > lastCueIdx) {
+        const activeChip = shownCueMap.get(activeKey);
+        if (activeChip && maxIdx > 0 && exp.cues.slice(0, maxIdx).some((c) => c.key === activeKey)) {
+          activeChip.classList.remove("repulse");
+          void activeChip.offsetWidth;
+          activeChip.classList.add("repulse");
+        }
+        lastCueIdx = maxIdx;
+      }
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    if (!explainActive) return;
+    const page = pages[currentIndex];
+    if (page && !page.wide && cueOverlay && !cueOverlay.hidden) {
+      let idx = 0;
+      shownCueMap.forEach((chip) => {
+        applyOverlaySlot(chip, page.id, idx++);
+      });
+      clampOverlayChips();
+    }
+  });
+
+  function startExplain() {
     const page = pages[currentIndex];
     const exp = explainMap[page.id];
     if (!exp || !exp.audio || !explainAudio) return;
+
     pauseEnglishAudio();
+    clearExplainCues();
+    stopExplainPoll();
+
     if (explainAudio.dataset.pageId !== page.id) {
       explainAudio.src = exp.audio;
       explainAudio.dataset.pageId = page.id;
@@ -211,64 +523,27 @@
     try {
       explainAudio.currentTime = 0;
     } catch (_) {}
+
+    setExplainUI(true);
+    syncExplainCues(0);
+
     const p = explainAudio.play();
     if (p && typeof p.then === "function") {
       p.then(() => {
-        setExplainAudioUI(true);
+        explainPollTimer = setInterval(() => {
+          if (explainActive && !explainAudio.paused) {
+            syncExplainCues(explainAudio.currentTime);
+          }
+        }, 90);
       }).catch(() => {
-        setExplainAudioUI(false);
+        setExplainUI(false);
+        clearExplainCues();
       });
     }
   }
 
-  function populateExplain(page) {
-    const exp = explainMap[page.id];
-    if (!exp) return;
-    explainPageBadge.textContent = page.bookPage === "封面" ? "封面" : "第 " + page.bookPage + " 页";
-    explainEnQuote.textContent = page.sentences.map((s) => s.text).join(" ");
-    explainStoryText.textContent = exp.story || "";
-    explainWhyText.textContent = exp.why || "";
-
-    explainPhrases.innerHTML = "";
-    (exp.phrases || []).forEach((item) => {
-      const pill = document.createElement("span");
-      pill.className = "explain-phrase-pill";
-      const en = document.createElement("span");
-      en.className = "explain-phrase-en";
-      en.textContent = item.en;
-      const zh = document.createElement("span");
-      zh.className = "explain-phrase-zh";
-      zh.textContent = item.zh;
-      pill.appendChild(en);
-      pill.appendChild(zh);
-      explainPhrases.appendChild(pill);
-    });
-
-    btnExplainPrev.disabled = currentIndex === 0;
-    btnExplainNext.disabled = currentIndex === pages.length - 1;
-    if (explainBody) explainBody.scrollTop = 0;
-  }
-
-  function openExplain(autoPlayAudio = true) {
-    pauseEnglishAudio();
-    populateExplain(pages[currentIndex]);
-    explainBackdrop.hidden = false;
-    btnExplain.setAttribute("aria-expanded", "true");
-    if (autoPlayAudio) {
-      playExplainAudio();
-    } else {
-      setExplainAudioUI(false);
-    }
-  }
-
-  function closeExplain() {
-    stopExplainAudio();
-    explainBackdrop.hidden = true;
-    btnExplain.setAttribute("aria-expanded", "false");
-  }
-
   function playCurrentPageClip(startOffset = 0) {
-    stopExplainAudio();
+    stopExplain();
     const page = pages[currentIndex];
     if (pageAudio.dataset.pageId !== page.id) {
       pageAudio.src = page.audio;
@@ -282,7 +557,6 @@
       p.then(() => {
         setPlayingUI(true);
       }).catch(() => {
-        // iPad Safari may block autoplay before first tap
         setPlayingUI(false);
         playLabel.textContent = "点我听故事";
       });
@@ -297,7 +571,7 @@
     wholeLabel.textContent = enabled ? "停止连播" : "全本连播";
 
     if (enabled) {
-      stopExplainAudio();
+      stopExplain();
       stopPageAudio();
       if (!fullAudio.src) {
         fullAudio.src = story.fullAudio;
@@ -324,6 +598,9 @@
   }
 
   function renderPage(index, direction = 0, autoPlay = true) {
+    // Always stop Chinese explanation & clear popped-up English when turning pages
+    stopExplain();
+
     currentIndex = Math.max(0, Math.min(pages.length - 1, index));
     const page = pages[currentIndex];
     const seq = ++renderSeq;
@@ -377,6 +654,7 @@
       span.textContent = seg.text;
       span.addEventListener("click", () => {
         hasUserGesture = true;
+        stopExplain();
         if (wholeMode) {
           fullAudio.currentTime = page.fullStart + seg.s;
           fullAudio.play().catch(() => {});
@@ -388,20 +666,11 @@
       sentencesBox.appendChild(span);
     });
 
-    // Sync URL hash lightly without polluting history
+    // Sync URL lightly without polluting history
     if (window.history && window.history.replaceState) {
       const url = new URL(window.location.href);
       url.searchParams.set("page", page.id);
       window.history.replaceState(null, "", url.toString());
-    }
-
-    // Sync Chinese explanation drawer if open; never leave stale page content or overlapping audio
-    stopExplainAudio();
-    if (isExplainOpen()) {
-      populateExplain(page);
-      stopPageAudio();
-      setPlayingUI(false);
-      return;
     }
 
     // Play narration for this page (when not driven by whole-story sync)
@@ -416,7 +685,7 @@
     }
   }
 
-  // Audio timeupdate listeners for sentence-level highlighting & whole-story page turning
+  // Audio timeupdate listeners
   pageAudio.addEventListener("timeupdate", () => {
     if (!wholeMode && !pageAudio.paused) {
       updateHighlight(pageAudio.currentTime);
@@ -431,7 +700,6 @@
   fullAudio.addEventListener("timeupdate", () => {
     if (!wholeMode || fullAudio.paused) return;
     const t = fullAudio.currentTime;
-    // Find which page corresponds to timestamp t
     let targetIdx = currentIndex;
     for (let i = 0; i < pages.length; i++) {
       if (t >= pages[i].fullStart && t < pages[i].fullEnd) {
@@ -449,6 +717,22 @@
   fullAudio.addEventListener("ended", () => {
     setWholeMode(false);
   });
+
+  if (explainAudio) {
+    explainAudio.addEventListener("timeupdate", () => {
+      if (explainActive) {
+        syncExplainCues(explainAudio.currentTime);
+      }
+    });
+    explainAudio.addEventListener("ended", () => {
+      stopExplainPoll();
+      setExplainUI(false);
+      // Keep the finished word list briefly (1.2s) so the last word doesn't vanish abruptly, then clear together
+      explainEndTimer = setTimeout(() => {
+        clearExplainCues();
+      }, 1200);
+    });
+  }
 
   // Buttons
   btnPrev.addEventListener("click", () => {
@@ -477,6 +761,7 @@
 
   btnReplay.addEventListener("click", () => {
     hasUserGesture = true;
+    stopExplain();
     if (wholeMode) {
       if (fullAudio.paused) {
         fullAudio.play().then(() => setPlayingUI(true)).catch(() => {});
@@ -499,6 +784,24 @@
     setWholeMode(!wholeMode);
   });
 
+  if (btnExplain) {
+    btnExplain.addEventListener("click", () => {
+      hasUserGesture = true;
+      if (explainActive) {
+        stopExplain();
+      } else {
+        startExplain();
+      }
+    });
+  }
+
+  if (explainLivePill) {
+    explainLivePill.addEventListener("click", () => {
+      hasUserGesture = true;
+      stopExplain();
+    });
+  }
+
   // Touch swipe on book stage
   let touchStartX = 0;
   let touchStartY = 0;
@@ -509,7 +812,7 @@
   }, { passive: true });
 
   bookStage.addEventListener("touchend", (e) => {
-    if (!e.changedTouches.length) return;
+    if (e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -525,89 +828,18 @@
   // Keyboard navigation
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (isExplainOpen()) closeExplain();
+      if (explainActive) stopExplain();
       if (!pickerBackdrop.hidden) pickerBackdrop.hidden = true;
-      return;
-    }
-    if (isExplainOpen()) {
-      if (e.key === "ArrowRight" && !btnExplainNext.disabled) btnExplainNext.click();
-      else if (e.key === "ArrowLeft" && !btnExplainPrev.disabled) btnExplainPrev.click();
-      else if (e.key === " ") {
-        e.preventDefault();
-        btnExplainAudio.click();
-      }
       return;
     }
     if (e.key === "ArrowRight") btnNext.click();
     else if (e.key === "ArrowLeft") btnPrev.click();
     else if (e.key === " ") {
       e.preventDefault();
-      btnReplay.click();
+      if (explainActive) stopExplain();
+      else btnReplay.click();
     }
   });
-
-  // Chinese Explanation Drawer events
-  if (btnExplain) {
-    btnExplain.addEventListener("click", () => {
-      hasUserGesture = true;
-      if (isExplainOpen()) {
-        closeExplain();
-      } else {
-        openExplain(true);
-      }
-    });
-  }
-
-  if (btnExplainAudio) {
-    btnExplainAudio.addEventListener("click", () => {
-      hasUserGesture = true;
-      if (!explainAudio.paused) {
-        explainAudio.pause();
-        setExplainAudioUI(false);
-      } else {
-        if (explainAudio.dataset.pageId === pages[currentIndex].id && explainAudio.currentTime > 0 && explainAudio.currentTime < (explainAudio.duration || Infinity)) {
-          pauseEnglishAudio();
-          explainAudio.play().then(() => setExplainAudioUI(true)).catch(() => setExplainAudioUI(false));
-        } else {
-          playExplainAudio();
-        }
-      }
-    });
-  }
-
-  if (explainAudio) {
-    explainAudio.addEventListener("ended", () => {
-      setExplainAudioUI(false);
-    });
-  }
-
-  if (btnExplainClose) btnExplainClose.addEventListener("click", closeExplain);
-  if (btnExplainDone) btnExplainDone.addEventListener("click", closeExplain);
-  if (explainBackdrop) {
-    explainBackdrop.addEventListener("click", (e) => {
-      if (e.target === explainBackdrop) closeExplain();
-    });
-  }
-
-  if (btnExplainPrev) {
-    btnExplainPrev.addEventListener("click", () => {
-      hasUserGesture = true;
-      if (currentIndex > 0) {
-        renderPage(currentIndex - 1, -1, false);
-        playExplainAudio();
-      }
-    });
-  }
-
-  if (btnExplainNext) {
-    btnExplainNext.addEventListener("click", () => {
-      hasUserGesture = true;
-      if (currentIndex < pages.length - 1) {
-        renderPage(currentIndex + 1, 1, false);
-        playExplainAudio();
-      }
-    });
-  }
 
   // Page Picker Drawer
   function buildPicker() {

@@ -1,4 +1,3 @@
-// Fly Guy vs. the Flyswatter! — 30-page Chinese explanation data (teacher tone for 家祺)
 window.FLYGUY_EXPLAIN = {
   "p00": {
     "story": "家祺，我们先来看看封面。这本书讲的是一只宠物小苍蝇和苍蝇拍之间的一场大对决，书名 Fly Guy vs. the Flyswatter，意思就是《苍蝇小子大战苍蝇拍》。下面那行 Story and pictures by Tedd Arnold，是在告诉你，这个有趣的故事和里面的画，都是同一位作家泰德·阿诺德自己写、自己画的。",
@@ -17,7 +16,58 @@ window.FLYGUY_EXPLAIN = {
         "zh": "故事和插画作者是……"
       }
     ],
-    "audio": "explain/p00.mp3"
+    "audio": "explain/p00.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy vs. the Flyswatter",
+        "key": "fly guy vs the flyswatter",
+        "at": 8.96,
+        "end": 11.97
+      },
+      {
+        "text": "Story and pictures by Tedd Arnold",
+        "key": "story and pictures by tedd arnold",
+        "at": 16.54,
+        "end": 19.08
+      },
+      {
+        "text": "vs.",
+        "key": "vs",
+        "at": 29.53,
+        "end": 30.12
+      },
+      {
+        "text": "versus",
+        "key": "versus",
+        "at": 30.58,
+        "end": 31.3
+      },
+      {
+        "text": "vs.",
+        "key": "vs",
+        "at": 40.03,
+        "end": 40.73
+      },
+      {
+        "text": "flyswatter",
+        "key": "flyswatter",
+        "at": 42.53,
+        "end": 43.6
+      },
+      {
+        "text": "fly",
+        "key": "fly",
+        "at": 45.26,
+        "end": 45.84
+      },
+      {
+        "text": "swatter",
+        "key": "swatter",
+        "at": 46.56,
+        "end": 47.22
+      }
+    ],
+    "duration": 55.008
   },
   "p01": {
     "story": "故事正式开始啦。这一页是旁白在给我们介绍两位主角：有一个小男孩，养了一只很特别的宠物——一只小苍蝇，还给它起名叫 Fly Guy，苍蝇小子。更神奇的是，这只小苍蝇居然会喊小男孩的名字，你听它得意地喊了一声：BUZZ！",
@@ -36,7 +86,46 @@ window.FLYGUY_EXPLAIN = {
         "zh": "巴兹（也是苍蝇嗡嗡叫的声音）"
       }
     ],
-    "audio": "explain/p01.mp3"
+    "audio": "explain/p01.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 11.35,
+        "end": 12.13
+      },
+      {
+        "text": "BUZZ!",
+        "key": "buzz",
+        "at": 20.21,
+        "end": 20.77
+      },
+      {
+        "text": "buzz",
+        "key": "buzz",
+        "at": 25.71,
+        "end": 26.21
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 32.67,
+        "end": 33.26
+      },
+      {
+        "text": "have a pet",
+        "key": "have a pet",
+        "at": 48.01,
+        "end": 48.87
+      },
+      {
+        "text": "named him",
+        "key": "named him",
+        "at": 50.35,
+        "end": 51.17
+      }
+    ],
+    "duration": 54.024
   },
   "p02": {
     "story": "第一章开始咯。这一页说的是，有一天，小苍蝇 Fly Guy 正躲在 Buzz 的书包里偷偷吃早饭呢。它吃得可香了，满足地喊了一声：YUMZZIE！听这语气，就知道它现在有多开心。",
@@ -51,7 +140,70 @@ window.FLYGUY_EXPLAIN = {
         "zh": "真好吃呀（苍蝇版 yummy）"
       }
     ],
-    "audio": "explain/p02.mp3"
+    "audio": "explain/p02.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 4.62,
+        "end": 5.36
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 5.92,
+        "end": 6.32
+      },
+      {
+        "text": "YUMZZIE!",
+        "key": "yumzzie",
+        "at": 11.67,
+        "end": 12.39
+      },
+      {
+        "text": "YUMZZIE",
+        "key": "yumzzie",
+        "at": 19.09,
+        "end": 19.77
+      },
+      {
+        "text": "yummy",
+        "key": "yummy",
+        "at": 25.29,
+        "end": 25.89
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 26.95,
+        "end": 27.66
+      },
+      {
+        "text": "Z",
+        "key": "z",
+        "at": 30.52,
+        "end": 30.86
+      },
+      {
+        "text": "yummy",
+        "key": "yummy",
+        "at": 33.28,
+        "end": 33.82
+      },
+      {
+        "text": "YUMZZIE",
+        "key": "yumzzie",
+        "at": 34.43,
+        "end": 35.19
+      },
+      {
+        "text": "One day",
+        "key": "one day",
+        "at": 39.65,
+        "end": 40.44
+      }
+    ],
+    "duration": 47.16
   },
   "p03": {
     "story": "你看画面里，Buzz 急匆匆地一把抓起自己的书包，就背着去上学了。他完全不知道，调皮的 Fly Guy 这会儿还躲在他的书包里呢。",
@@ -66,7 +218,64 @@ window.FLYGUY_EXPLAIN = {
         "zh": "去上学了"
       }
     ],
-    "audio": "explain/p03.mp3"
+    "audio": "explain/p03.mp3",
+    "cues": [
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 1.32,
+        "end": 1.86
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 8.09,
+        "end": 8.86
+      },
+      {
+        "text": "grabbed",
+        "key": "grabbed",
+        "at": 14.47,
+        "end": 15.16
+      },
+      {
+        "text": "take",
+        "key": "take",
+        "at": 17.52,
+        "end": 18.1
+      },
+      {
+        "text": "grab",
+        "key": "grab",
+        "at": 22.03,
+        "end": 22.57
+      },
+      {
+        "text": "went to school",
+        "key": "went to school",
+        "at": 28.77,
+        "end": 29.75
+      },
+      {
+        "text": "go to school",
+        "key": "go to school",
+        "at": 35.23,
+        "end": 36.12
+      },
+      {
+        "text": "go",
+        "key": "go",
+        "at": 36.26,
+        "end": 36.72
+      },
+      {
+        "text": "went",
+        "key": "went",
+        "at": 38.05,
+        "end": 38.7
+      }
+    ],
+    "duration": 39.624
   },
   "p04": {
     "story": "到了学校，有趣的事情发生了。Fly Guy 突然从书包里一下子飞了出来，调皮地大喊一声：SURPRIZZE！好像在跟 Buzz 说，哈哈，没想到吧，我也跟着来上学啦。",
@@ -81,7 +290,70 @@ window.FLYGUY_EXPLAIN = {
         "zh": "惊喜来啦（苍蝇版 surprise）"
       }
     ],
-    "audio": "explain/p04.mp3"
+    "audio": "explain/p04.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 3.04,
+        "end": 3.95
+      },
+      {
+        "text": "SURPRIZZE!",
+        "key": "surprizze",
+        "at": 8.19,
+        "end": 9.06
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 10.39,
+        "end": 10.77
+      },
+      {
+        "text": "surprise",
+        "key": "surprise",
+        "at": 21.58,
+        "end": 22.57
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 22.71,
+        "end": 23.56
+      },
+      {
+        "text": "Z",
+        "key": "z",
+        "at": 25.02,
+        "end": 25.37
+      },
+      {
+        "text": "SURPRIZZE",
+        "key": "surprizze",
+        "at": 27.03,
+        "end": 27.89
+      },
+      {
+        "text": "At school",
+        "key": "at school",
+        "at": 30.42,
+        "end": 31.26
+      },
+      {
+        "text": "at",
+        "key": "at",
+        "at": 38.32,
+        "end": 38.84
+      },
+      {
+        "text": "at",
+        "key": "at",
+        "at": 40.35,
+        "end": 40.96
+      }
+    ],
+    "duration": 41.88
   },
   "p05": {
     "story": "这时候老师开口说话了。老师用很期待的语气告诉全班同学：我们今天要去校外郊游，一起去参观一家工厂。小朋友们一听不用待在教室里，肯定都很兴奋。",
@@ -96,7 +368,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "参观一家工厂"
       }
     ],
-    "audio": "explain/p05.mp3"
+    "audio": "explain/p05.mp3",
+    "cues": [
+      {
+        "text": "go on a field trip",
+        "key": "go on a field trip",
+        "at": 20.86,
+        "end": 22.47
+      },
+      {
+        "text": "field trip",
+        "key": "field trip",
+        "at": 28.97,
+        "end": 29.91
+      },
+      {
+        "text": "tour a factory",
+        "key": "tour a factory",
+        "at": 31.27,
+        "end": 32.46
+      },
+      {
+        "text": "tour",
+        "key": "tour",
+        "at": 33.06,
+        "end": 33.55
+      }
+    ],
+    "duration": 42.768
   },
   "p06": {
     "story": "既然要出去参观，总不能把 Fly Guy 单独留在教室里呀。Buzz 赶紧悄悄对 Fly Guy 说：Fly Guy，你可以待在我的口袋里跟着我一起去。他的语气既温柔，又有点像在保守一个小秘密。",
@@ -111,7 +410,82 @@ window.FLYGUY_EXPLAIN = {
         "zh": "待在口袋里一起走"
       }
     ],
-    "audio": "explain/p06.mp3"
+    "audio": "explain/p06.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 2.41,
+        "end": 3.16
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 5.22,
+        "end": 5.79
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 6.86,
+        "end": 7.45
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 8.04,
+        "end": 8.9
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 18.1,
+        "end": 18.55
+      },
+      {
+        "text": "you can ride in my pocket",
+        "key": "you can ride in my pocket",
+        "at": 19.21,
+        "end": 20.93
+      },
+      {
+        "text": "ride",
+        "key": "ride",
+        "at": 22.37,
+        "end": 22.89
+      },
+      {
+        "text": "ride",
+        "key": "ride",
+        "at": 27.15,
+        "end": 27.61
+      },
+      {
+        "text": "ride",
+        "key": "ride",
+        "at": 33.74,
+        "end": 34.3
+      },
+      {
+        "text": "ride",
+        "key": "ride",
+        "at": 36.42,
+        "end": 36.94
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 38.28,
+        "end": 38.7
+      },
+      {
+        "text": "You can",
+        "key": "you can",
+        "at": 42.76,
+        "end": 43.32
+      }
+    ],
+    "duration": 49.248
   },
   "p07": {
     "story": "出发啦！这一页说的是，全班同学一起坐上校车，开开心心地往工厂开去。",
@@ -126,7 +500,52 @@ window.FLYGUY_EXPLAIN = {
         "zh": "坐车去了……"
       }
     ],
-    "audio": "explain/p07.mp3"
+    "audio": "explain/p07.mp3",
+    "cues": [
+      {
+        "text": "The class",
+        "key": "the class",
+        "at": 8.22,
+        "end": 9.02
+      },
+      {
+        "text": "class",
+        "key": "class",
+        "at": 14.62,
+        "end": 15.36
+      },
+      {
+        "text": "the class",
+        "key": "the class",
+        "at": 19.49,
+        "end": 20.32
+      },
+      {
+        "text": "rode the bus to the factory",
+        "key": "rode the bus to the factory",
+        "at": 24.55,
+        "end": 26.42
+      },
+      {
+        "text": "rode",
+        "key": "rode",
+        "at": 26.54,
+        "end": 27.1
+      },
+      {
+        "text": "ride",
+        "key": "ride",
+        "at": 27.95,
+        "end": 28.38
+      },
+      {
+        "text": "rode the bus to",
+        "key": "rode the bus to",
+        "at": 32.6,
+        "end": 33.8
+      }
+    ],
+    "duration": 35.856
   },
   "p08": {
     "story": "校车停下来了，他们到达了这家工厂。抬头一看，工厂大门口挂着一块好大的招牌，上面写着：THE FANTASTIC FLYSWATTER FACTORY，意思就是“超级棒的苍蝇拍工厂”。",
@@ -141,7 +560,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "太棒了、超厉害"
       }
     ],
-    "audio": "explain/p08.mp3"
+    "audio": "explain/p08.mp3",
+    "cues": [
+      {
+        "text": "THE FANTASTIC FLYSWATTER FACTORY",
+        "key": "the fantastic flyswatter factory",
+        "at": 9.26,
+        "end": 11.89
+      },
+      {
+        "text": "arrived at",
+        "key": "arrived at",
+        "at": 17.69,
+        "end": 18.71
+      },
+      {
+        "text": "fantastic",
+        "key": "fantastic",
+        "at": 25.13,
+        "end": 26.25
+      },
+      {
+        "text": "good",
+        "key": "good",
+        "at": 28.89,
+        "end": 29.27
+      }
+    ],
+    "duration": 41.568
   },
   "p09": {
     "story": "果然，一看到“苍蝇拍工厂”几个大字，Fly Guy 吓得眼睛都瞪大了，慌张地大喊一声：BAD NEWZZ！意思就是“大事不好啦，坏消息呀”。",
@@ -156,7 +602,46 @@ window.FLYGUY_EXPLAIN = {
         "zh": "大事不好啦（苍蝇版）"
       }
     ],
-    "audio": "explain/p09.mp3"
+    "audio": "explain/p09.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 3.5,
+        "end": 4.34
+      },
+      {
+        "text": "BAD NEWZZ!",
+        "key": "bad newzz",
+        "at": 7.68,
+        "end": 8.55
+      },
+      {
+        "text": "Bad news",
+        "key": "bad news",
+        "at": 19.33,
+        "end": 20.24
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 23.77,
+        "end": 24.6
+      },
+      {
+        "text": "Z",
+        "key": "z",
+        "at": 29.21,
+        "end": 29.54
+      },
+      {
+        "text": "BAD NEWZZ",
+        "key": "bad newzz",
+        "at": 31.71,
+        "end": 32.62
+      }
+    ],
+    "duration": 37.848
   },
   "p10": {
     "story": "第二章开始啦。一位工厂的讲解员带着全班同学走进了厂里。Buzz 心里特别担心 Fly Guy 被别人发现，赶紧低头小声叮嘱它：Fly Guy，老老实实待在我的口袋下面，千万别探头出来。",
@@ -171,7 +656,64 @@ window.FLYGUY_EXPLAIN = {
         "zh": "待在下面、别露头"
       }
     ],
-    "audio": "explain/p10.mp3"
+    "audio": "explain/p10.mp3",
+    "cues": [
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 6.22,
+        "end": 6.64
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 7.99,
+        "end": 8.72
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 12.01,
+        "end": 12.83
+      },
+      {
+        "text": "tour guide",
+        "key": "tour guide",
+        "at": 21.76,
+        "end": 22.53
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 23.78,
+        "end": 24.28
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 24.86,
+        "end": 25.52
+      },
+      {
+        "text": "stay down in my pocket",
+        "key": "stay down in my pocket",
+        "at": 25.96,
+        "end": 27.73
+      },
+      {
+        "text": "stay",
+        "key": "stay",
+        "at": 29.11,
+        "end": 29.56
+      },
+      {
+        "text": "stay",
+        "key": "stay",
+        "at": 45.09,
+        "end": 46
+      }
+    ],
+    "duration": 46.92
   },
   "p11": {
     "story": "走进工厂以后，讲解员一边热情地带着大家走，一边指着前面介绍说：这里是我们的苍蝇拍博物馆。",
@@ -186,7 +728,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "博物馆"
       }
     ],
-    "audio": "explain/p11.mp3"
+    "audio": "explain/p11.mp3",
+    "cues": [
+      {
+        "text": "Here is ...",
+        "key": "here is",
+        "at": 12.48,
+        "end": 13.21
+      },
+      {
+        "text": "Here is ...",
+        "key": "here is",
+        "at": 23.72,
+        "end": 24.3
+      },
+      {
+        "text": "Here is ...",
+        "key": "here is",
+        "at": 25.62,
+        "end": 26.89
+      },
+      {
+        "text": "museum",
+        "key": "museum",
+        "at": 29.46,
+        "end": 30.11
+      }
+    ],
+    "duration": 35.256
   },
   "p12": {
     "story": "接着，讲解员带着小朋友们来到了热闹的生产车间。她笑着说：这里就是我们制造苍蝇拍的地方，而且你们每个人都可以拿一个当纪念品哦。",
@@ -201,7 +770,52 @@ window.FLYGUY_EXPLAIN = {
         "zh": "你们每人可以拿一个"
       }
     ],
-    "audio": "explain/p12.mp3"
+    "audio": "explain/p12.mp3",
+    "cues": [
+      {
+        "text": "Here is",
+        "key": "here is",
+        "at": 14.12,
+        "end": 14.69
+      },
+      {
+        "text": "Here is where we ...",
+        "key": "here is where we",
+        "at": 16.93,
+        "end": 18.19
+      },
+      {
+        "text": "Here is where we ...",
+        "key": "here is where we",
+        "at": 24.09,
+        "end": 25.48
+      },
+      {
+        "text": "You may each have one",
+        "key": "you may each have one",
+        "at": 27.01,
+        "end": 28.59
+      },
+      {
+        "text": "may",
+        "key": "may",
+        "at": 30.64,
+        "end": 31.09
+      },
+      {
+        "text": "can",
+        "key": "can",
+        "at": 31.64,
+        "end": 32.14
+      },
+      {
+        "text": "may",
+        "key": "may",
+        "at": 33.37,
+        "end": 33.75
+      }
+    ],
+    "duration": 41.616
   },
   "p14": {
     "story": "参观完车间，讲解员兴致勃勃地向大家宣布：现在，有请“苍蝇弗雷德”出场，来给大家多讲讲！其实弗雷德是一位穿着大苍蝇玩偶服的工作人员。口袋里的 Fly Guy 一听到“苍蝇”两个字，好奇得实在忍不住了，悄悄探出头来瞄了一眼。",
@@ -216,7 +830,40 @@ window.FLYGUY_EXPLAIN = {
         "zh": "偷偷探出头瞄了一眼"
       }
     ],
-    "audio": "explain/p14.mp3"
+    "audio": "explain/p14.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 14.86,
+        "end": 15.6
+      },
+      {
+        "text": "Now, here is",
+        "key": "now here is",
+        "at": 27.03,
+        "end": 28.4
+      },
+      {
+        "text": "peeked out",
+        "key": "peeked out",
+        "at": 35.45,
+        "end": 36.36
+      },
+      {
+        "text": "peek out",
+        "key": "peek out",
+        "at": 37.23,
+        "end": 38.03
+      },
+      {
+        "text": "peek out",
+        "key": "peek out",
+        "at": 46.22,
+        "end": 47.08
+      }
+    ],
+    "duration": 48
   },
   "p15": {
     "story": "穿着苍蝇服的弗雷德走到大家面前，大声讲起话来。他说：小朋友们，我们都知道，苍蝇最喜欢在黏糊糊的脏泥巴里玩。结果口袋里的 Fly Guy 听了，觉得他说得太对了，还一本正经地点了点头。",
@@ -231,7 +878,40 @@ window.FLYGUY_EXPLAIN = {
         "zh": "点了点头"
       }
     ],
-    "audio": "explain/p15.mp3"
+    "audio": "explain/p15.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 12.67,
+        "end": 13.34
+      },
+      {
+        "text": "Boys and girls",
+        "key": "boys and girls",
+        "at": 21.02,
+        "end": 22.19
+      },
+      {
+        "text": "Fly Guy nodded",
+        "key": "fly guy nodded",
+        "at": 33.8,
+        "end": 34.99
+      },
+      {
+        "text": "nod",
+        "key": "nod",
+        "at": 39.97,
+        "end": 40.51
+      },
+      {
+        "text": "nodded",
+        "key": "nodded",
+        "at": 41.19,
+        "end": 41.82
+      }
+    ],
+    "duration": 44.856
   },
   "p16": {
     "story": "弗雷德接着大声说：苍蝇还吃垃圾！在人类听来，吃垃圾好像挺脏的，可对 Fly Guy 来说，垃圾就是香喷喷的大餐呀。所以它听完一点也没生气，反而美滋滋地笑了。",
@@ -246,7 +926,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "笑了"
       }
     ],
-    "audio": "explain/p16.mp3"
+    "audio": "explain/p16.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 7.31,
+        "end": 7.91
+      },
+      {
+        "text": "Flies eat garbage",
+        "key": "flies eat garbage",
+        "at": 25.64,
+        "end": 27.18
+      },
+      {
+        "text": "Fly Guy smiled",
+        "key": "fly guy smiled",
+        "at": 28.94,
+        "end": 30.2
+      },
+      {
+        "text": "garbage",
+        "key": "garbage",
+        "at": 36.84,
+        "end": 37.57
+      }
+    ],
+    "duration": 42.288
   },
   "p17": {
     "story": "前面两句 Fly Guy 都觉得是在夸自己，可弗雷德接着又大喊了一句：苍蝇真是太讨厌、太恶心了！这下可把 Fly Guy 惹火了，它气得小脸都鼓起来了。",
@@ -261,7 +968,70 @@ window.FLYGUY_EXPLAIN = {
         "zh": "生气了、发火了"
       }
     ],
-    "audio": "explain/p17.mp3"
+    "audio": "explain/p17.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 1.01,
+        "end": 1.73
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 10.3,
+        "end": 10.89
+      },
+      {
+        "text": "nasty",
+        "key": "nasty",
+        "at": 15.27,
+        "end": 15.85
+      },
+      {
+        "text": "That's nasty",
+        "key": "that s nasty",
+        "at": 26.47,
+        "end": 27.51
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 29.25,
+        "end": 29.77
+      },
+      {
+        "text": "got mad",
+        "key": "got mad",
+        "at": 31.1,
+        "end": 31.82
+      },
+      {
+        "text": "get mad",
+        "key": "get mad",
+        "at": 32.84,
+        "end": 33.59
+      },
+      {
+        "text": "get mad",
+        "key": "get mad",
+        "at": 37.85,
+        "end": 38.59
+      },
+      {
+        "text": "angry",
+        "key": "angry",
+        "at": 38.72,
+        "end": 39.22
+      },
+      {
+        "text": "Don't get mad",
+        "key": "don t get mad",
+        "at": 43.1,
+        "end": 44.12
+      }
+    ],
+    "duration": 46.08
   },
   "p18": {
     "story": "弗雷德越说越激动，扯着嗓子对小朋友们大喊：这就是为什么，小朋友们，我们需要……说到这儿，他故意拖长了声音卖关子，话留了一半在下一页，吊足了大家的胃口。",
@@ -276,7 +1046,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "我们需要……"
       }
     ],
-    "audio": "explain/p18.mp3"
+    "audio": "explain/p18.mp3",
+    "cues": [
+      {
+        "text": "That's why",
+        "key": "that s why",
+        "at": 20.51,
+        "end": 21.41
+      },
+      {
+        "text": "That's why",
+        "key": "that s why",
+        "at": 28.21,
+        "end": 28.92
+      },
+      {
+        "text": "we need",
+        "key": "we need",
+        "at": 34.23,
+        "end": 34.8
+      },
+      {
+        "text": "We need",
+        "key": "we need",
+        "at": 40.03,
+        "end": 40.59
+      }
+    ],
+    "duration": 42.048
   },
   "p19": {
     "story": "谜底终于揭晓啦！接着上一页没说完的话，弗雷德得意洋洋地推出了工厂的秘密武器：未来的苍蝇拍——超级拍子 6000 号！一台高大又酷炫的机器就这样登场了。",
@@ -291,7 +1088,40 @@ window.FLYGUY_EXPLAIN = {
         "zh": "超级苍蝇拍"
       }
     ],
-    "audio": "explain/p19.mp3"
+    "audio": "explain/p19.mp3",
+    "cues": [
+      {
+        "text": "of the future",
+        "key": "of the future",
+        "at": 22.19,
+        "end": 23.11
+      },
+      {
+        "text": "of the future",
+        "key": "of the future",
+        "at": 26.81,
+        "end": 28.14
+      },
+      {
+        "text": "Super",
+        "key": "super",
+        "at": 29.49,
+        "end": 30.13
+      },
+      {
+        "text": "Super Swatter",
+        "key": "super swatter",
+        "at": 31.72,
+        "end": 32.85
+      },
+      {
+        "text": "super cool",
+        "key": "super cool",
+        "at": 38.44,
+        "end": 39.34
+      }
+    ],
+    "duration": 40.272
   },
   "p20": {
     "story": "第三章开始了，最刺激的部分来了。弗雷德特别神气地说：现在，让我们看看这台超级苍蝇拍有多厉害！然后他大手一挥喊道：把苍蝇带上来！",
@@ -306,7 +1136,40 @@ window.FLYGUY_EXPLAIN = {
         "zh": "把……拿出来、带上来"
       }
     ],
-    "audio": "explain/p20.mp3"
+    "audio": "explain/p20.mp3",
+    "cues": [
+      {
+        "text": "Now let's see what the Super Swatter can do",
+        "key": "now let s see what the super swatter can do",
+        "at": 16.28,
+        "end": 19.03
+      },
+      {
+        "text": "Let's see what it can do",
+        "key": "let s see what it can do",
+        "at": 30.54,
+        "end": 32.22
+      },
+      {
+        "text": "Bring out the fly",
+        "key": "bring out the fly",
+        "at": 35.67,
+        "end": 36.68
+      },
+      {
+        "text": "bring out",
+        "key": "bring out",
+        "at": 36.84,
+        "end": 37.65
+      },
+      {
+        "text": "bring out",
+        "key": "bring out",
+        "at": 43.74,
+        "end": 44.89
+      }
+    ],
+    "duration": 45.816
   },
   "p21": {
     "story": "讲解员听完，拿出来一个透明的玻璃罐，里面关着一只特别小、特别可怜的小苍蝇。弗雷德毫不客气地大吼一声：把苍蝇放出来！",
@@ -321,7 +1184,40 @@ window.FLYGUY_EXPLAIN = {
         "zh": "释放……、把……放出来"
       }
     ],
-    "audio": "explain/p21.mp3"
+    "audio": "explain/p21.mp3",
+    "cues": [
+      {
+        "text": "small",
+        "key": "small",
+        "at": 14.83,
+        "end": 15.44
+      },
+      {
+        "text": "tiny",
+        "key": "tiny",
+        "at": 16.11,
+        "end": 16.71
+      },
+      {
+        "text": "tiny",
+        "key": "tiny",
+        "at": 22.96,
+        "end": 23.51
+      },
+      {
+        "text": "Release the fly",
+        "key": "release the fly",
+        "at": 30.09,
+        "end": 31.44
+      },
+      {
+        "text": "release",
+        "key": "release",
+        "at": 31.6,
+        "end": 32.31
+      }
+    ],
+    "duration": 40.2
   },
   "p22": {
     "story": "小苍蝇刚飞出来，超级机器就“滴滴滴”响起了警报：FLY ALERT，发现苍蝇警报！紧接着，超级苍蝇拍 6000 号立刻启动，挥舞着大拍子疯狂地拍打起来。",
@@ -336,7 +1232,46 @@ window.FLYGUY_EXPLAIN = {
         "zh": "开始拍打起来"
       }
     ],
-    "audio": "explain/p22.mp3"
+    "audio": "explain/p22.mp3",
+    "cues": [
+      {
+        "text": "FLY ALERT",
+        "key": "fly alert",
+        "at": 4.62,
+        "end": 5.54
+      },
+      {
+        "text": "ALERT",
+        "key": "alert",
+        "at": 22.2,
+        "end": 22.87
+      },
+      {
+        "text": "started swatting",
+        "key": "started swatting",
+        "at": 26.1,
+        "end": 27.35
+      },
+      {
+        "text": "start",
+        "key": "start",
+        "at": 32.43,
+        "end": 32.95
+      },
+      {
+        "text": "-ing",
+        "key": "ing",
+        "at": 34.47,
+        "end": 34.88
+      },
+      {
+        "text": "start + -ing",
+        "key": "start + ing",
+        "at": 37.73,
+        "end": 39.12
+      }
+    ],
+    "duration": 40.056
   },
   "p23": {
     "story": "眼看那只小苍蝇马上就要被大拍子拍到了，口袋里的 Fly Guy 再也坐不住了。它急得大喊了一声：BUZZ！它既是在呼喊主人 Buzz，也像吹响了冲锋号一样，准备勇敢地飞出去救同伴啦。",
@@ -351,7 +1286,64 @@ window.FLYGUY_EXPLAIN = {
         "zh": "巴兹！（焦急勇敢的呼喊）"
       }
     ],
-    "audio": "explain/p23.mp3"
+    "audio": "explain/p23.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 4.58,
+        "end": 5.33
+      },
+      {
+        "text": "BUZZ!",
+        "key": "buzz",
+        "at": 8.84,
+        "end": 9.39
+      },
+      {
+        "text": "Buzz",
+        "key": "buzz",
+        "at": 11.42,
+        "end": 11.99
+      },
+      {
+        "text": "Fly Guy cried",
+        "key": "fly guy cried",
+        "at": 24.15,
+        "end": 25.31
+      },
+      {
+        "text": "cry",
+        "key": "cry",
+        "at": 26.92,
+        "end": 27.43
+      },
+      {
+        "text": "cry",
+        "key": "cry",
+        "at": 31.1,
+        "end": 31.6
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 37,
+        "end": 37.63
+      },
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 45.03,
+        "end": 45.82
+      },
+      {
+        "text": "BUZZ",
+        "key": "buzz",
+        "at": 46.38,
+        "end": 46.78
+      }
+    ],
+    "duration": 53.952
   },
   "p24": {
     "story": "Fly Guy 勇敢地朝那只小苍蝇飞了过去，想要保护它。可后面那台超级苍蝇拍一点也不肯罢休，紧追在后面一直拍个不停。",
@@ -366,7 +1358,58 @@ window.FLYGUY_EXPLAIN = {
         "zh": "一直不停地拍打"
       }
     ],
-    "audio": "explain/p24.mp3"
+    "audio": "explain/p24.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 0,
+        "end": 0.95
+      },
+      {
+        "text": "flew to",
+        "key": "flew to",
+        "at": 14.46,
+        "end": 15.19
+      },
+      {
+        "text": "flew",
+        "key": "flew",
+        "at": 15.37,
+        "end": 15.97
+      },
+      {
+        "text": "fly",
+        "key": "fly",
+        "at": 16.38,
+        "end": 16.78
+      },
+      {
+        "text": "-ed",
+        "key": "ed",
+        "at": 18.97,
+        "end": 19.43
+      },
+      {
+        "text": "kept swatting",
+        "key": "kept swatting",
+        "at": 24.87,
+        "end": 26.01
+      },
+      {
+        "text": "keep doing",
+        "key": "keep doing",
+        "at": 27.79,
+        "end": 28.63
+      },
+      {
+        "text": "Keep trying",
+        "key": "keep trying",
+        "at": 37.24,
+        "end": 38.23
+      }
+    ],
+    "duration": 39.168
   },
   "p25": {
     "story": "好样的！勇敢的 Fly Guy 带着那只小苍蝇，飞到了一扇开着的窗户边，把它安全地救了出去。可是那台停不下来的超级苍蝇拍，还在屋子里胡乱猛拍呢。",
@@ -381,7 +1424,64 @@ window.FLYGUY_EXPLAIN = {
         "zh": "一扇开着的窗户"
       }
     ],
-    "audio": "explain/p25.mp3"
+    "audio": "explain/p25.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 1.88,
+        "end": 2.69
+      },
+      {
+        "text": "took ... to",
+        "key": "took to",
+        "at": 17.13,
+        "end": 18.38
+      },
+      {
+        "text": "take ... to",
+        "key": "take to",
+        "at": 19.26,
+        "end": 20.39
+      },
+      {
+        "text": "took ... to",
+        "key": "took to",
+        "at": 26.56,
+        "end": 28.11
+      },
+      {
+        "text": "an open window",
+        "key": "an open window",
+        "at": 31.87,
+        "end": 32.98
+      },
+      {
+        "text": "an",
+        "key": "an",
+        "at": 34.05,
+        "end": 34.38
+      },
+      {
+        "text": "a",
+        "key": "a",
+        "at": 34.86,
+        "end": 35.31
+      },
+      {
+        "text": "open",
+        "key": "open",
+        "at": 35.96,
+        "end": 36.52
+      },
+      {
+        "text": "an",
+        "key": "an",
+        "at": 38.29,
+        "end": 38.54
+      }
+    ],
+    "duration": 41.304
   },
   "p26": {
     "story": "小苍蝇安全飞走了，可机灵的 Fly Guy 还没打算就这么算了。你看它故意转了个弯，从穿着苍蝇玩偶服的弗雷德身边飞了过去——它是想把追在后面的超级苍蝇拍，引到弗雷德那儿去呢。",
@@ -392,7 +1492,40 @@ window.FLYGUY_EXPLAIN = {
         "zh": "从……旁边飞过去"
       }
     ],
-    "audio": "explain/p26.mp3"
+    "audio": "explain/p26.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 2.48,
+        "end": 3.23
+      },
+      {
+        "text": "past",
+        "key": "past",
+        "at": 19.58,
+        "end": 20.25
+      },
+      {
+        "text": "flew past",
+        "key": "flew past",
+        "at": 23.54,
+        "end": 24.73
+      },
+      {
+        "text": "ran past",
+        "key": "ran past",
+        "at": 32.35,
+        "end": 33.34
+      },
+      {
+        "text": "walked past",
+        "key": "walked past",
+        "at": 35.25,
+        "end": 36.42
+      }
+    ],
+    "duration": 38.76
   },
   "p27": {
     "story": "哈哈，这下倒霉的变成弗雷德了！超级苍蝇拍认准目标，追着 Fly Guy 一直猛拍不停，结果“啪”地一下，直接拍到了穿着大苍蝇服的弗雷德身上。",
@@ -403,7 +1536,22 @@ window.FLYGUY_EXPLAIN = {
         "zh": "超级苍蝇拍一直拍个不停"
       }
     ],
-    "audio": "explain/p27.mp3"
+    "audio": "explain/p27.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 5.74,
+        "end": 6.48
+      },
+      {
+        "text": "The Super Swatter kept swatting",
+        "key": "the super swatter kept swatting",
+        "at": 18.09,
+        "end": 20.23
+      }
+    ],
+    "duration": 37.68
   },
   "p28": {
     "story": "还没完呢！Fly Guy 又调皮地从工厂里制造苍蝇拍的大机器旁边飞了过去。超级苍蝇拍在后面穷追不舍，还是不停地乱拍，把整个车间里的机器拍得稀里哗啦。",
@@ -414,7 +1562,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "苍蝇拍制造机"
       }
     ],
-    "audio": "explain/p28.mp3"
+    "audio": "explain/p28.mp3",
+    "cues": [
+      {
+        "text": "Fly Guy",
+        "key": "fly guy",
+        "at": 1.51,
+        "end": 2.41
+      },
+      {
+        "text": "flyswatter machines",
+        "key": "flyswatter machines",
+        "at": 19.29,
+        "end": 20.79
+      },
+      {
+        "text": "flyswatter machines",
+        "key": "flyswatter machines",
+        "at": 35.1,
+        "end": 36.34
+      },
+      {
+        "text": "flyswatter machines",
+        "key": "flyswatter machines",
+        "at": 37.44,
+        "end": 38.2
+      }
+    ],
+    "duration": 39.144
   },
   "p29": {
     "story": "工厂被超级苍蝇拍砸得乱七八糟，弗雷德气急败坏地大喊起来：停下！停下！所有人都出去！以后再也不办工厂参观了，永远都不办了！听他那抓狂的语气，真是又惨又好笑。",
@@ -429,7 +1604,34 @@ window.FLYGUY_EXPLAIN = {
         "zh": "再也没有……了，永远都不"
       }
     ],
-    "audio": "explain/p29.mp3"
+    "audio": "explain/p29.mp3",
+    "cues": [
+      {
+        "text": "Everyone out",
+        "key": "everyone out",
+        "at": 23.25,
+        "end": 24.41
+      },
+      {
+        "text": "No more factory tours, ever",
+        "key": "no more factory tours ever",
+        "at": 34.35,
+        "end": 36.82
+      },
+      {
+        "text": "No more",
+        "key": "no more",
+        "at": 41.66,
+        "end": 42.38
+      },
+      {
+        "text": "ever",
+        "key": "ever",
+        "at": 43.66,
+        "end": 44.18
+      }
+    ],
+    "duration": 48.456
   },
   "p30": {
     "story": "大结局啦！回到学校以后，全班同学用刚领到的苍蝇拍，一起做了一个超级有创意的手工艺术作品。大家看着作品，都开心地一致同意：这真是史上最棒的一次校外郊游！",
@@ -448,6 +1650,63 @@ window.FLYGUY_EXPLAIN = {
         "zh": "史上最棒的……"
       }
     ],
-    "audio": "explain/p30.mp3"
+    "audio": "explain/p30.mp3",
+    "cues": [
+      {
+        "text": "Back at school",
+        "key": "back at school",
+        "at": 20.29,
+        "end": 21.42
+      },
+      {
+        "text": "Back at",
+        "key": "back at",
+        "at": 23.01,
+        "end": 23.68
+      },
+      {
+        "text": "Back at home",
+        "key": "back at home",
+        "at": 28.29,
+        "end": 29.19
+      },
+      {
+        "text": "Everyone agreed",
+        "key": "everyone agreed",
+        "at": 29.69,
+        "end": 30.93
+      },
+      {
+        "text": "I agree",
+        "key": "i agree",
+        "at": 35.3,
+        "end": 36.04
+      },
+      {
+        "text": "BEST FIELD TRIP EVER",
+        "key": "best field trip ever",
+        "at": 38.48,
+        "end": 40.31
+      },
+      {
+        "text": "BEST",
+        "key": "best",
+        "at": 43.65,
+        "end": 44.2
+      },
+      {
+        "text": "EVER",
+        "key": "ever",
+        "at": 44.69,
+        "end": 45.25
+      },
+      {
+        "text": "Best day ever",
+        "key": "best day ever",
+        "at": 50.51,
+        "end": 51.81
+      }
+    ],
+    "duration": 54.432
   }
 };

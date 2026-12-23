@@ -40,12 +40,20 @@
     <main class="book-stage" id="bookStage">
       <!-- Illustration Card -->
       <section class="picture-pane" id="picturePane" aria-label="绘本画面">
+        <div class="cue-zone cue-zone-top" id="cueZoneTop" aria-live="polite" hidden></div>
         <div class="book-frame" id="bookFrame">
           <div class="media-slot" id="mediaSlot">
             <!-- Still image or muted looping anim/pNN.mp4 renders here -->
           </div>
           <div class="anim-badge" id="animBadge" hidden>✨ 动态画面</div>
+          <div class="cue-overlay" id="cueOverlay" aria-live="polite" hidden></div>
+          <button class="explain-live-pill" id="explainLivePill" type="button" hidden aria-label="停止中文讲解">
+            <span class="explain-live-waves" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>老师讲解中</span>
+            <span class="explain-live-x" aria-hidden="true">✕</span>
+          </button>
         </div>
+        <div class="cue-zone cue-zone-bottom" id="cueZoneBottom" aria-live="polite" hidden></div>
       </section>
 
       <!-- Story Text + Big Controls -->
@@ -63,9 +71,10 @@
               <i></i><i></i><i></i>
             </span>
           </button>
-          <button class="explain-btn" id="btnExplain" type="button" aria-haspopup="dialog" aria-expanded="false">
-            <span class="explain-icon" aria-hidden="true">💡</span>
-            <span class="explain-label">中文讲解</span>
+          <button class="explain-btn" id="btnExplain" type="button" aria-pressed="false">
+            <span class="explain-icon" id="explainIcon" aria-hidden="true">💡</span>
+            <span class="explain-label" id="explainLabel">中文讲解</span>
+            <span class="explain-btn-waves" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
         </div>
 
@@ -91,48 +100,6 @@
         <button class="picker-close" id="btnPickerClose" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="picker-grid" id="pickerGrid"></div>
-    </div>
-  </div>
-
-  <!-- Chinese Explanation Drawer -->
-  <div class="explain-backdrop" id="explainBackdrop" hidden>
-    <div class="explain-sheet" role="dialog" aria-modal="true" aria-labelledby="explainTitle">
-      <div class="explain-header">
-        <div class="explain-title-wrap">
-          <span class="explain-title-icon" aria-hidden="true">💡</span>
-          <h2 id="explainTitle">老师讲这一页</h2>
-          <span class="explain-page-badge" id="explainPageBadge">封面</span>
-        </div>
-        <div class="explain-header-actions">
-          <button class="explain-audio-btn" id="btnExplainAudio" type="button">
-            <span id="explainAudioIcon" aria-hidden="true">🔊</span>
-            <span id="explainAudioLabel">听老师讲</span>
-            <span class="explain-waves" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-          <button class="explain-close" id="btnExplainClose" type="button" aria-label="关闭讲解">✕</button>
-        </div>
-      </div>
-
-      <div class="explain-body" id="explainBody">
-        <div class="explain-en-quote" id="explainEnQuote"></div>
-
-        <section class="explain-section explain-story-card">
-          <h3 class="explain-section-title">📖 这一页讲了个什么事</h3>
-          <p class="explain-paragraph" id="explainStoryText"></p>
-        </section>
-
-        <section class="explain-section explain-why-card">
-          <h3 class="explain-section-title">💬 为什么这样说话</h3>
-          <p class="explain-paragraph" id="explainWhyText"></p>
-          <div class="explain-phrases" id="explainPhrases"></div>
-        </section>
-      </div>
-
-      <div class="explain-footer">
-        <button class="explain-nav-btn" id="btnExplainPrev" type="button">◀ 上一页</button>
-        <button class="explain-done-btn" id="btnExplainDone" type="button">回到绘本</button>
-        <button class="explain-nav-btn" id="btnExplainNext" type="button">下一页 ▶</button>
-      </div>
     </div>
   </div>
 
