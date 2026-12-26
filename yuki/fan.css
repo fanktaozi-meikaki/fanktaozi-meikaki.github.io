@@ -375,6 +375,7 @@ body.section-fan {
   body.section-fan #study-view,
   body.section-fan .fan-day-nav,
   body.section-fan .site-foot,
+  body.section-fan .fan-audio-entry,
   body.section-fan .fan-print-bar,
   body.section-fan .fan-modal { display: none !important; }
   body.section-fan, body.section-fan .fan-print {

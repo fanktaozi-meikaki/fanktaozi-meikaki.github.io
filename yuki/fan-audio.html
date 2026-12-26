@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#115e59" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>帆的英检 · 有声单词</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fan.css">
+<link rel="stylesheet" href="fan-audio.css">
+</head>
+<body class="section section-fan section-fan-audio" id="fan-audio-app">
+<header class="band" id="audio-band">
+  <div class="wrap">
+    <a class="back" href="fan.html"><span aria-hidden="true">‹</span> 回帆的英检</a>
+    <h1 id="book-title">有声单词</h1>
+    <p class="sub" id="book-sub">女声读 2 遍，男声读 1 遍</p>
+  </div>
+</header>
+
+<main class="wrap fan-main fan-audio-main">
+  <section class="fan-audio-now" aria-live="polite">
+    <p class="fan-audio-kicker" id="now-kicker">准备好了</p>
+    <p class="fan-audio-word" id="now-word">点一个单词开始听</p>
+    <p class="fan-audio-meta" id="now-meta">每个词：女声 ×2 → 男声 ×1</p>
+    <p class="fan-audio-zh" id="now-zh" hidden></p>
+    <div class="fan-audio-progress">
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+      <div class="fan-audio-times"><span id="t1">0:00</span><span id="now-count"></span><span id="t2">0:00</span></div>
+    </div>
+  </section>
+
+  <div class="fan-tools">
+    <label class="fan-field">
+      <span>Day / 主题</span>
+      <select id="section-jump"></select>
+    </label>
+    <label class="fan-field grow">
+      <span>搜索</span>
+      <input id="search-box" type="search" enterkeyhint="search" placeholder="单词或中文" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+  </div>
+
+  <div class="fan-toggle-row">
+    <div class="fan-seg" role="group" aria-label="中文显示">
+      <button type="button" class="seg on" id="btn-hide-zh" aria-pressed="true">遮住中文</button>
+      <button type="button" class="seg" id="btn-show-zh" aria-pressed="false">显示中文</button>
+    </div>
+    <label class="fan-speed">
+      <span>语速</span>
+      <select id="speed-sel" aria-label="播放速度">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="fan-actions">
+    <button type="button" class="fan-btn primary" id="btn-play-day">▶ 播放本组</button>
+    <button type="button" class="fan-btn" id="btn-play-all">▶ 整册连播</button>
+  </div>
+  <div class="fan-actions slim">
+    <button type="button" class="fan-btn" id="btn-prev">⏮ 上一词</button>
+    <button type="button" class="fan-btn primary" id="btn-pp">▶ 播放</button>
+    <button type="button" class="fan-btn" id="btn-next">下一词 ⏭</button>
+  </div>
+
+  <p class="fan-hint" id="study-hint">点单词卡片就会朗读。默认遮住中文，点「看一眼中文」可以偷看。iPhone / iPad 请用 Safari 打开。</p>
+
+  <section class="fan-list-wrap" id="study-view">
+    <div class="fan-group-head" id="group-head"></div>
+    <div id="word-list" class="fan-list"></div>
+    <p class="fan-empty" id="list-empty" hidden>这一组里没有符合条件的词。</p>
+    <nav class="fan-day-nav" id="day-nav" aria-label="Day 跳转">
+      <p class="fan-day-end" id="day-nav-end" hidden>已是最后一组</p>
+      <div class="fan-day-nav-row">
+        <button type="button" class="fan-btn fan-day-prev" id="btn-prev-day" hidden>← 上一组</button>
+        <button type="button" class="fan-btn primary fan-day-next" id="btn-next-day">
+          <span class="fan-day-next-main" id="next-day-main">下一组 →</span>
+          <span class="fan-day-next-sub" id="next-day-sub"></span>
+        </button>
+      </div>
+    </nav>
+  </section>
+
+  <p class="site-foot">帆的英检 · 不会的单词有声版</p>
+</main>
+
+<div class="fan-audio-resume" id="resume" hidden>
+  <button type="button" id="resume-btn">轻点继续播放</button>
+</div>
+
+<div class="fan-audio-dock" id="dock">
+  <p class="fan-audio-dock-word" id="dock-word">点一个单词开始听</p>
+  <div class="fan-audio-dock-row">
+    <button type="button" class="fan-btn" id="dock-prev">⏮</button>
+    <button type="button" class="fan-btn primary" id="dock-pp">▶ 播放</button>
+    <button type="button" class="fan-btn" id="dock-next">⏭</button>
+  </div>
+</div>
+
+<audio id="au" playsinline webkit-playsinline preload="none"></audio>
+
+<script src="fan_unknown_audio.js"></script>
+<script src="fan-audio.js"></script>
+</body>
+</html>
