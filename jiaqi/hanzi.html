@@ -46,7 +46,7 @@
       </a>
 
       <a class="hubcard learn" href="hanzi/learn.html">
-        <div class="htop"><span class="tag">NEW CHARACTERS · 200</span><span class="hpill">200 个新字 · 10 关</span></div>
+        <div class="htop"><span class="tag">NEW CHARACTERS · 400</span><span class="hpill">400 个新字 · 20 关</span></div>
         <div class="hbody">
           <div class="tz tzw"><span class="ch">新</span></div>
           <div>
@@ -79,9 +79,9 @@
       document.getElementById('rBar').style.width = (known / D.review.length * 100) + '%';
       const learned = D.newChars.filter(e => l.learned && l.learned[e.char]).length;
       let done = 0;
-      for(let i=0;i<10;i++){ const g = D.newChars.slice(i*20, i*20+20); if(g.every(e => l.learned && l.learned[e.char])) done++; }
+      for(let i=0;i<Math.ceil(D.newChars.length/20);i++){ const g = D.newChars.slice(i*20, i*20+20); if(g.every(e => l.learned && l.learned[e.char])) done++; }
       document.getElementById('lLearned').textContent = learned;
-      document.getElementById('lLevels').textContent = done + ' / 10';
+      document.getElementById('lLevels').textContent = done + ' / ' + Math.ceil(D.newChars.length/20);
       document.getElementById('lStars').textContent = l.stars || 0;
       document.getElementById('lBar').style.width = (learned / D.newChars.length * 100) + '%';
     })();

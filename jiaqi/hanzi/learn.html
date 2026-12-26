@@ -13,38 +13,93 @@
   <div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><span class="st" style="top:90px;left:22%">✦</span><span class="st" style="top:40px;right:26%;color:#ff8c42">★</span></div>
   <div class="app" id="app"></div>
   <script src="hanzi-data.js"></script>
+  <script src="hanzi-svg.js"></script>
   <script src="hanzi-common.js"></script>
   <script>
   (function(){
-    const HZ = window.HZ, D = HZ.D;
+    const HZ = window.HZ, D = HZ.D, SVG_DATA = window.HANZI_SVG || {};
     const app = document.getElementById('app');
     const NEW = D.newChars;
     const REVIEW_POOL = D.review;
-    const THEMES = ['常用小字与虚词','语气词与手的动作','脚、身体与衣服','衣物、文具与学习','家里和日常用品','食物与味道','冷暖轻重与天气','水边的世界','树木与小动物','礼貌用语与出行'];
+    const THEMES = [
+      '常用小字与虚词','语气词与手的动作','脚、身体与衣服','衣物、文具与学习','家里和日常用品',
+      '食物与味道','冷暖轻重与天气','水边的世界','树木与小动物','礼貌用语与出行',
+      '高频小字与时间','日常高频核心字','说话、思考与学习','手的动作与做事','身体动作与游戏',
+      '家人、身体与健康','性格、心情与形容','食物、厨房与生活','自然、颜色与出行','动物、植物与量词'
+    ];
+    const PICTO = {
+      '亻':['🚶','人'],'人':['🚶','人'],'木':['🌳','大树'],'氵':['💧','水'],'水':['💧','水'],'氺':['💧','水'],
+      '火':['🔥','火'],'灬':['🔥','小火'],'日':['☀️','太阳'],'月':['🌙','月亮'],'⺼':['🍖','身体'],
+      '口':['👄','嘴巴'],'目':['👀','眼睛'],'耳':['👂','耳朵'],'手':['✋','小手'],'扌':['✋','小手'],
+      '又':['✋','小手'],'廾':['🙌','双手'],'攵':['✋','小手'],'攴':['✋','小手'],'寸':['📏','小手'],
+      '足':['🦶','小脚'],'止':['🦶','小脚'],'心':['❤️','心里'],'忄':['❤️','心里'],'艹':['🌿','花草'],
+      '⺮':['🎋','竹子'],'竹':['🎋','竹子'],'虫':['🐛','虫子'],'鱼':['🐟','小鱼'],'鸟':['🐦','小鸟'],
+      '隹':['🐦','小鸟'],'羽':['🪶','羽毛'],'马':['🐴','小马'],'犭':['🐶','动物'],'犬':['🐶','小狗'],
+      '羊':['🐑','小羊'],'牛':['🐮','大牛'],'雨':['🌧️','下雨'],'山':['⛰️','大山'],'石':['🪨','石头'],
+      '土':['🟫','泥土'],'钅':['🪙','金属'],'金':['🪙','金属'],'门':['🚪','大门'],'户':['🏠','小门'],
+      '宀':['🏠','房子'],'广':['🏠','屋檐'],'尸':['🏠','身体'],'车':['🚗','车子'],'舟':['⛵','小船'],
+      '米':['🌾','大米'],'禾':['🌾','庄稼'],'饣':['🍚','食物'],'食':['🍚','食物'],'衤':['👕','衣服'],
+      '衣':['👕','衣服'],'讠':['💬','说话'],'言':['💬','说话'],'辶':['🏃','走路'],'廴':['🏃','走路'],
+      '走':['🏃','走路'],'夂':['🦶','迈步'],'女':['👧','女孩'],'子':['👶','孩子'],'田':['🌾','田地'],
+      '贝':['🐚','宝贝'],'力':['💪','力气'],'刀':['🔪','小刀'],'刂':['🔪','小刀'],'弓':['🏹','弯弓'],
+      '纟':['🧵','丝线'],'糸':['🧵','丝线'],'疒':['🤒','生病'],'巾':['🧣','布巾'],'页':['🙂','脑袋'],
+      '身':['🧍','身体'],'皿':['🥣','碗盆'],'方':['🚩','旗子'],'王':['💎','美玉'],'玉':['💎','美玉'],
+      '白':['⚪','白色'],'青':['🟢','青绿'],'大':['🙆','大大'],'小':['🤏','小小'],'立':['🧍','站立'],
+      '见':['👀','看见'],'光':['✨','闪光'],'夕':['🌆','傍晚'],'冬':['❄️','冬天'],'戈':['⚔️','武器'],
+      '酉':['🏺','小坛'],'斗':['🥄','勺子'],'阝':['🚩','小坡'],'厂':['⛰️','石崖'],'匸':['📦','围框'],
+      '示':['🪧','展示'],'皿':['🥣','碗盆'],'矢':['📏','尺子'],'毛':['🧶','毛发']
+    };
+
     function levels(){ const ls = []; for(let i=0;i<NEW.length;i+=20) ls.push(NEW.slice(i, i+20)); return ls; }
     const LEVELS = levels();
+    let activeTab = 'b2';
+    let animTimers = [];
+    let storySpeaking = false;
+
+    function clearAnimTimers(){
+      animTimers.forEach(t => clearTimeout(t));
+      animTimers = [];
+    }
 
     function topStats(){
       const v = HZ.learn.get();
       const n = NEW.filter(e => v.learned && v.learned[e.char]).length;
-      return '<span class="pill">⭐ ' + (v.stars||0) + '</span><span class="pill">✅ 学会 ' + n + ' / 200</span>';
+      return '<span class="pill">⭐ ' + (v.stars||0) + '</span><span class="pill">✅ 学会 ' + n + ' / ' + NEW.length + '</span>';
+    }
+
+    function visibleIndices(){
+      if(activeTab === 'b2') return LEVELS.map((_, i) => i).filter(i => i >= 10);
+      if(activeTab === 'b1') return LEVELS.map((_, i) => i).filter(i => i < 10);
+      return LEVELS.map((_, i) => i);
     }
 
     function renderLevels(){
+      clearAnimTimers();
+      storySpeaking = false;
       HZ.stopSpeak();
       const v = HZ.learn.get();
+      const idxs = visibleIndices();
       let cards = '';
-      LEVELS.forEach((g, i) => {
+      idxs.forEach((i) => {
+        const g = LEVELS[i];
         const learned = g.filter(e => v.learned && v.learned[e.char]).length;
         const best = (v.quizBest && v.quizBest[i+1]) || 0;
-        cards += '<button class="llc" data-l="' + i + '"><div class="lh"><span class="ln">第 ' + (i+1) + ' 关</span><span class="ls">' + HZ.starsText(best) + '</span></div>' +
+        const isNew = i >= 10;
+        cards += '<button class="llc' + (isNew ? ' bnew' : '') + '" data-l="' + i + '">' +
+          '<div class="lh"><span class="ln">第 ' + (i+1) + ' 关' + (isNew ? '<span class="badge-new">新推荐</span>' : '') + '</span><span class="ls">' + HZ.starsText(best) + '</span></div>' +
           '<div class="lt">' + THEMES[i] + '</div>' +
           '<div class="lc">' + g.map(e => '<i class="' + ((v.learned && v.learned[e.char]) ? 'm' : '') + '">' + e.char + '</i>').join('') + '</div>' +
           '<div class="lf">学会 ' + learned + ' / ' + g.length + '</div></button>';
       });
-      app.innerHTML = '<div class="topbar"><a class="back" href="../hanzi.html">← 汉字首页</a><h1 class="ttl">新汉字联想学堂<small>200 个新字 · 10 关</small></h1><div class="spacer"></div>' + topStats() + '<button class="pytoggle" id="pyt"></button></div>' +
-        '<div class="lvs10">' + cards + '</div>';
+      app.innerHTML = '<div class="topbar"><a class="back" href="../hanzi.html">← 汉字首页</a><h1 class="ttl">新汉字联想学堂<small>' + NEW.length + ' 个新字 · ' + LEVELS.length + ' 关</small></h1><div class="spacer"></div>' + topStats() + '<button class="pytoggle" id="pyt"></button></div>' +
+        '<div class="filters">' +
+          '<button class="tab hot' + (activeTab==='b2' ? ' on' : '') + '" data-tab="b2">🔥 高频推荐 200 字（第11–20关）</button>' +
+          '<button class="tab' + (activeTab==='b1' ? ' on' : '') + '" data-tab="b1">第一批 200 新字（第1–10关）</button>' +
+          '<button class="tab' + (activeTab==='all' ? ' on' : '') + '" data-tab="all">全部 400 新字</button>' +
+        '</div>' +
+        '<div class="lvs10' + (activeTab==='all' ? ' all20' : '') + '">' + cards + '</div>';
       HZ.bindPinyinToggle(document.getElementById('pyt'));
+      app.querySelectorAll('.tab').forEach(b => b.onclick = () => { activeTab = b.dataset.tab; renderLevels(); });
       app.querySelectorAll('.llc').forEach(b => b.onclick = () => openPicker(+b.dataset.l));
     }
 
@@ -52,10 +107,10 @@
       const g = LEVELS[li];
       const mask = document.createElement('div');
       mask.className = 'mask';
-      mask.innerHTML = '<div class="dialog"><h2>第 ' + (li+1) + ' 关 · ' + THEMES[li] + '</h2><p class="sub">先看联想认字卡，再来小测验！</p>' +
+      mask.innerHTML = '<div class="dialog"><h2>第 ' + (li+1) + ' 关 · ' + THEMES[li] + '</h2><p class="sub">先看拆合动画和联想小故事，再来小测验！</p>' +
         '<div class="prev">' + g.map(e => e.char).join(' ') + '</div>' +
         '<div class="modes">' +
-          '<button class="mode btn-orange" id="mA"><span class="mi">💡</span><span class="mn">联想认字卡</span><span class="md">看大字、听读音、读联想小故事，记住新汉字</span></button>' +
+          '<button class="mode btn-orange" id="mA"><span class="mi">💡</span><span class="mn">联想认字卡</span><span class="md">看偏旁拼合动画、听联想小故事、学 2 个常用词</span></button>' +
           '<button class="mode btn-purple" id="mB"><span class="mi">🔊</span><span class="mn">本关小测验</span><span class="md">听音选字 10 题，从 4 个大字里找出它</span></button>' +
         '</div><button class="btn btn-white btn-sm close" id="mClose">返回</button></div>';
       document.body.appendChild(mask);
@@ -65,32 +120,162 @@
       mask.onclick = (ev) => { if(ev.target === mask) mask.remove(); };
     }
 
+    // ---------- animated SVG builder ----------
+    function lookupPicto(label, fallbackPart){
+      if(label && PICTO[label]) return { key: label, info: PICTO[label] };
+      if(fallbackPart && PICTO[fallbackPart]) return { key: fallbackPart, info: PICTO[fallbackPart] };
+      if(label){
+        for(const ch of [...label]){
+          if(PICTO[ch]) return { key: ch, info: PICTO[ch] };
+        }
+      }
+      return null;
+    }
+
+    function pictoPositions(ids, count){
+      if(ids === '⿰' || ids === '⿷') return ['pos-l', 'pos-r'];
+      if(ids === '⿲') return ['pos-l', 'pos-t', 'pos-r'];
+      if(ids === '⿱' || ids === '⿵' || ids === '⿴') return ['pos-t', 'pos-b'];
+      if(ids === '⿳') return ['pos-t', 'pos-r', 'pos-b'];
+      if(ids === '⿶') return ['pos-b', 'pos-t'];
+      if(ids === '⿸') return ['pos-tl', 'pos-br'];
+      if(ids === '⿺') return ['pos-bl', 'pos-tr'];
+      if(ids === '⿹') return ['pos-tr', 'pos-bl'];
+      return count > 1 ? ['pos-tl', 'pos-br'] : ['pos-t'];
+    }
+
+    function groupRole(gi, accentIdx){
+      if(accentIdx === gi) return 'role-meaning';
+      if(accentIdx < 0) return gi === 0 ? 'role-other' : 'role-other';
+      const nonAcc = [];
+      for(let k=0;k<3;k++){ if(k !== accentIdx) nonAcc.push(k); }
+      return gi === nonAcc[0] ? 'role-other' : 'role-third';
+    }
+
+    function buildAnimStageHtml(e){
+      const sd = SVG_DATA[e.char];
+      if(!sd || !sd.s || !sd.s.length){
+        // Graceful text fallback
+        const ps = (e.parts && e.parts.length) ? e.parts : [{ t: e.char, role: 'other' }];
+        const fbHtml = ps.map((p, idx) => {
+          const dx = idx === 0 ? '-38px' : '38px';
+          return '<span class="hz-fb-part role-' + (p.role === 'meaning' ? 'meaning' : 'other') + '" style="--dx:' + dx + ';--dy:0px">' + HZ.esc(p.t) + '</span>';
+        }).join('');
+        return '<div class="tz learn-tz anim-tz is-split" id="animTz"><div class="hz-fallback">' + fbHtml + '</div></div>';
+      }
+
+      const maxG = Math.max(...sd.g);
+      const numG = maxG + 1;
+      const byG = Array.from({ length: numG }, () => []);
+      for(let i=0;i<sd.s.length;i++){
+        const gi = sd.g[i] || 0;
+        byG[gi].push(sd.s[i]);
+      }
+
+      let groupsSvg = '';
+      for(let gi=0;gi<numG;gi++){
+        const off = sd.o[gi] || [0, 0];
+        const role = groupRole(gi, sd.a);
+        const paths = byG[gi].map(d => '<path d="' + d + '"/>').join('');
+        groupsSvg += '<g class="hz-grp ' + role + '" style="--dx:' + off[0] + 'px;--dy:' + off[1] + 'px"><g transform="scale(1,-1) translate(0,-900)">' + paths + '</g></g>';
+      }
+
+      // Build floating pictogram badges for split phase
+      const posList = pictoPositions(sd.d, numG);
+      let badges = '';
+      const usedKeys = new Set();
+      for(let gi=0;gi<numG;gi++){
+        const lbl = (sd.l && sd.l[gi]) || '';
+        const fallback = e.parts && e.parts[gi] ? e.parts[gi].t : '';
+        const hit = lookupPicto(lbl, fallback);
+        if(hit && !usedKeys.has(hit.key + ':' + gi)){
+          usedKeys.add(hit.key + ':' + gi);
+          const role = groupRole(gi, sd.a);
+          const pos = posList[gi] || 'pos-t';
+          badges += '<span class="picto-pill ' + role + ' ' + pos + '"><span class="pe">' + hit.info[0] + '</span>' + HZ.esc(hit.key) + ' ' + HZ.esc(hit.info[1]) + '</span>';
+        }
+      }
+
+      return '<div class="tz learn-tz anim-tz is-split" id="animTz" data-ids="' + HZ.esc(sd.d) + '">' +
+        '<svg class="hz-svg" viewBox="-155 -155 1334 1334" aria-label="' + HZ.esc(e.char) + '">' + groupsSvg + '</svg>' +
+        (badges ? '<div class="picto-layer">' + badges + '</div>' : '') +
+      '</div>';
+    }
+
+    function playSplitMerge(holdMs){
+      clearAnimTimers();
+      const tz = document.getElementById('animTz');
+      if(!tz) return;
+      const hold = typeof holdMs === 'number' ? holdMs : 950;
+      tz.classList.remove('is-merged', 'is-glow', 'word-pop');
+      tz.classList.add('is-split');
+      void tz.offsetWidth; // force reflow so replay always animates freshly
+      animTimers.push(setTimeout(() => {
+        if(!document.getElementById('animTz')) return;
+        tz.classList.remove('is-split');
+        tz.classList.add('is-merged');
+      }, hold));
+      animTimers.push(setTimeout(() => {
+        if(!document.getElementById('animTz')) return;
+        tz.classList.add('is-glow');
+      }, hold + 680));
+      animTimers.push(setTimeout(() => {
+        if(!document.getElementById('animTz')) return;
+        tz.classList.remove('is-glow');
+      }, hold + 1550));
+    }
+
     // ---------- card ----------
     let C = null;
     function startCard(li, idx){ C = { li, idx }; renderCard(); }
+
+    function setStoryUI(active){
+      storySpeaking = active;
+      const box = document.getElementById('storyBox');
+      const btn = document.getElementById('storyBtn');
+      const tz = document.getElementById('animTz');
+      if(box) box.classList.toggle('story-active', active);
+      if(tz) tz.classList.toggle('story-focus', active);
+      if(btn){
+        btn.classList.toggle('playing', active);
+        btn.textContent = active ? '⏹ 停一停' : '🔊 讲个小故事';
+      }
+    }
+
     function renderCard(){
+      clearAnimTimers();
+      storySpeaking = false;
       HZ.stopSpeak();
       const g = LEVELS[C.li];
       const e = g[C.idx];
       const v = HZ.learn.get();
       const learned = !!(v.learned && v.learned[e.char]);
       const pyOn = HZ.pinyinOn();
-      const parts = (e.parts || []).map(p => '<span class="part ' + p.role + '">' + HZ.esc(p.t) + '</span>').join('<span style="font-size:26px;color:#94a3b8;font-weight:900">＋</span>');
+      const words2 = (e.words || []).slice(0, 2);
+      const parts = (e.parts || []).map(p => '<span class="part ' + p.role + '">' + HZ.esc(p.t) + '</span>').join('<span style="font-size:24px;color:#94a3b8;font-weight:900">＋</span>');
+
       app.innerHTML =
         '<div class="topbar"><button class="back" id="backLv">← 返回关卡</button><h1 class="ttl">联想认字卡<small>第 ' + (C.li+1) + ' 关 · ' + THEMES[C.li] + '</small></h1><div class="spacer"></div>' +
           '<span class="pill">' + (C.idx+1) + ' / ' + g.length + '</span><span class="pill">⭐ ' + (v.stars||0) + '</span><button class="pytoggle" id="pyt"></button></div>' +
         '<div class="stage learnstage">' +
           '<div class="left">' +
-            '<div class="tz learn-tz"><span class="ch">' + e.char + '</span></div>' +
+            '<div class="anim-stage-wrap">' + buildAnimStageHtml(e) + '</div>' +
             '<div class="py' + (pyOn ? '' : ' off') + '">' + HZ.esc(e.pinyin) + '</div>' +
             '<div class="wordline">第 ' + (C.li*20 + C.idx + 1) + ' 个新字' + (learned ? ' · <span style="color:#16a34a">已学会 ⭐</span>' : '') + '</div>' +
-            '<button class="btn btn-blue" id="listen">🔊 读一读</button>' +
+            '<div class="tz-btns">' +
+              '<button class="btn btn-blue" id="listen">🔊 读字音</button>' +
+              '<button class="btn btn-white" id="replayBtn">🔄 再拼一次</button>' +
+            '</div>' +
           '</div>' +
           '<div class="right">' +
             '<div class="panel">' +
-              '<h3>常用词语</h3><div class="chips">' + e.words.map(w => '<span class="chip">' + HZ.highlightWord(w, e.char) + '</span>').join('') + '</div>' +
-              (parts ? '<h3>部件拆解</h3><div class="parts">' + parts + '</div><div class="legend"><span><i style="background:#E0876A"></i>橙色＝偏旁（表示意思）</span><span><i style="background:#3F5F7A"></i>蓝色＝其他部件</span></div>' : '') +
-              '<div class="hint story"><span class="lbl">💡 联想小故事</span>' + HZ.esc(e.story) + '</div>' +
+              '<h3>常用词语（点一点大声读）</h3>' +
+              '<div class="word-cards">' + words2.map(w => '<button class="word-card" data-w="' + HZ.esc(w) + '"><span>' + HZ.highlightWord(w, e.char) + '</span><span class="wsp">🔊</span></button>').join('') + '</div>' +
+              (parts ? '<h3>部件拆解</h3><div class="parts">' + parts + '</div><div class="legend"><span><i style="background:#e06834"></i>橙色＝偏旁（表示意思）</span><span><i style="background:#2b6cb0"></i>蓝色＝其他部件</span></div>' : '') +
+              '<div class="hint story" id="storyBox">' +
+                '<div class="story-head"><span class="lbl">💡 联想小故事 <span class="story-live-tag">✨ 正在讲故事…</span></span><button class="story-btn" id="storyBtn">🔊 讲个小故事</button></div>' +
+                '<div class="story-text">' + HZ.esc(e.story) + '</div>' +
+              '</div>' +
             '</div>' +
             '<div class="actions">' +
               '<button class="btn btn-white" id="prev"' + (C.idx===0 ? ' disabled' : '') + '>◀ 上一个</button>' +
@@ -99,17 +284,55 @@
             '</div>' +
           '</div>' +
         '</div>';
+
       HZ.bindPinyinToggle(document.getElementById('pyt'), renderCard);
       document.getElementById('backLv').onclick = renderLevels;
-      document.getElementById('listen').onclick = () => HZ.speak(e.char + '，' + e.word);
+      document.getElementById('listen').onclick = () => {
+        setStoryUI(false);
+        HZ.speak(e.char + '，' + e.word);
+      };
+      document.getElementById('replayBtn').onclick = () => playSplitMerge(950);
+      document.getElementById('storyBtn').onclick = () => {
+        if(storySpeaking){
+          HZ.stopSpeak();
+          setStoryUI(false);
+          return;
+        }
+        setStoryUI(true);
+        playSplitMerge(880);
+        const cleanStory = e.story.replace(/[“”「」]/g, '');
+        const startedAt = Date.now();
+        HZ.speak(e.char + '！' + cleanStory, {
+          rate: 0.9,
+          onend: () => {
+            const elapsed = Date.now() - startedAt;
+            const wait = Math.max(0, 2000 - elapsed);
+            if(wait > 0){ animTimers.push(setTimeout(() => { if(storySpeaking) setStoryUI(false); }, wait)); }
+            else { setStoryUI(false); }
+          }
+        });
+      };
+      app.querySelectorAll('.word-card').forEach(btn => {
+        btn.onclick = () => {
+          setStoryUI(false);
+          const tz = document.getElementById('animTz');
+          if(tz){ tz.classList.remove('word-pop'); void tz.offsetWidth; tz.classList.add('word-pop'); }
+          HZ.speak(btn.dataset.w);
+        };
+      });
       document.getElementById('prev').onclick = () => { if(C.idx>0){ C.idx--; renderCard(); } };
       document.getElementById('learnBtn').onclick = () => { HZ.learn.markLearned(e.char); renderCard(); };
       document.getElementById('next').onclick = () => { if(C.idx < g.length-1){ C.idx++; renderCard(); } else { startQuiz(C.li); } };
+
+      // Auto-play split -> merge animation whenever a new card appears
+      playSplitMerge(950);
     }
 
     // ---------- quiz ----------
     let Q = null;
     function startQuiz(li){
+      clearAnimTimers();
+      storySpeaking = false;
       const g = LEVELS[li];
       Q = { li, g, targets: HZ.shuffle(g).slice(0, 10), i: 0, firstTry: 0, wrongThis: false, locked: false };
       renderQuiz();
