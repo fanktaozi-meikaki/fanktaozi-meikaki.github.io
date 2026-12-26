@@ -120,7 +120,7 @@ window.ARTICLE = {
   "Yet on one of {numerous} trips to nearby Paris, she visited the Bernheim-Jeune {gallery|Gallery}.",
   "Here she {acquired} two works by Cézanne – Provençal Landscape and The François Zola Dam.",
   "The paintings were shipped directly to Bath, England, where they became the first works by Cézanne to go on display in a public {gallery} in Britain.",
-  "Commentators have often described the sisters as unlikely {pioneer} collectors.",
+  "{commentators|Commentators} have often described the sisters as unlikely {pioneer} collectors.",
   "Much is made of their {isolation} in {rural} Wales and the fact that they didn’t make friends with artists or gallery owners.",
   "Yet they didn’t feel {obliged} to follow fashionable {tastes} and were free to {pursue} their own preferences.",
   "Although they {relied} on a trusted circle of advisers, they made {frequent} trips to London and Paris, and also {regularly} had paintings sent to their home for {consideration}.",
@@ -5935,6 +5935,96 @@ window.LEX = {
     "w": "gift to posterity",
     "ipa": "/ɡɪft tə pɒˈsterəti/",
     "zh": "留给后人的礼物"
+   }
+  ]
+ },
+ "commentators": {
+  "word": "commentators",
+  "ipa": "/ˈkɒmənteɪtəz/",
+  "pos": "n.",
+  "ctx": "评论者；解说的人。文中 Commentators have often described the sisters...：评论者常常把两姐妹描述成不像先锋藏家的人。",
+  "family": [
+   {
+    "w": "commentator",
+    "pos": "n.",
+    "ipa": "/ˈkɒmənteɪtə/",
+    "zh": "评论者；解说员"
+   },
+   {
+    "w": "commentators",
+    "pos": "n.",
+    "ipa": "/ˈkɒmənteɪtəz/",
+    "zh": "评论者们；解说员们"
+   },
+   {
+    "w": "comment",
+    "pos": "n.",
+    "ipa": "/ˈkɒment/",
+    "zh": "评论；意见"
+   },
+   {
+    "w": "comment",
+    "pos": "v.",
+    "ipa": "/ˈkɒment/",
+    "zh": "发表评论"
+   },
+   {
+    "w": "commentary",
+    "pos": "n.",
+    "ipa": "/ˈkɒməntri/",
+    "zh": "评论；实况解说；注释"
+   },
+   {
+    "w": "commentate",
+    "pos": "v.",
+    "ipa": "/ˈkɒmənteɪt/",
+    "zh": "作评论；做解说"
+   }
+  ],
+  "cols": [
+   {
+    "en": "political commentators",
+    "zh": "政治评论员"
+   },
+   {
+    "en": "a sports commentator",
+    "zh": "体育解说员"
+   },
+   {
+    "en": "comment on",
+    "zh": "对……发表评论"
+   }
+  ],
+  "ex": [
+   {
+    "en": "Commentators have often described the sisters as unlikely collectors.",
+    "zh": "评论者常常把两姐妹说成不像典型藏家的人。"
+   },
+   {
+    "en": "She commentates on the evening news.",
+    "zh": "她在晚间新闻里做评论。"
+   }
+  ],
+  "syn": [
+   {
+    "w": "critic",
+    "ipa": "/ˈkrɪtɪk/",
+    "zh": "评论家"
+   },
+   {
+    "w": "reviewer",
+    "ipa": "/rɪˈvjuːə/",
+    "zh": "评论者；书评人"
+   },
+   {
+    "w": "observer",
+    "ipa": "/əbˈzɜːvə/",
+    "zh": "观察者；评论者"
+   },
+   {
+    "w": "pundit",
+    "ipa": "/ˈpʌndɪt/",
+    "zh": "专家评论员"
    }
   ]
  }

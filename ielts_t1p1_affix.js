@@ -239,5 +239,8 @@ window.AFFIX = {
 ]},
 "legacy":{real:1,blocks:[
  {w:"legacy",p:[["root","leg","遗赠"],["suf","-acy","名词"]],lit:"按遗嘱留下的东西 → 遗产、影响",src:"拉丁 legare（遗赠）。这里主要指文化上留下的东西，不一定是钱。"}
+]},
+"commentators":{real:1,blocks:[
+ {w:"commentator",p:[["root","comment","评论"],["suf","-ator","做这件事的人"]],lit:"做评论的人 → 评论者",src:"拉丁 commentari（思考、作注）→ comment。-ator 表示“做这件事的人”。不要把 comment 再拆成 com- + -ment：那个拼写不是“结果”后缀。"}
 ]}
 };
