@@ -12,17 +12,46 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="fan.css">
+<link rel="stylesheet" href="fan-audio.css">
 </head>
 <body class="section section-fan" id="fan-app">
 <header class="band" id="fan-band">
   <div class="wrap">
     <a class="back" href="index.html"><span aria-hidden="true">‹</span> 回首页</a>
     <h1>帆的英检</h1>
-    <p class="sub">单词测试 · 2100词+小学补充</p>
+    <p class="sub">单词测试 · 2100词+小学补充 · 不会的有声版</p>
   </div>
 </header>
 
 <main class="wrap fan-main">
+  <section class="fan-audio-entry" aria-labelledby="audio-entry-title">
+    <h2 id="audio-entry-title" class="fan-h">不会的单词 · 有声版</h2>
+    <p class="fan-audio-lead">每个词女声读 2 遍，再男声读 1 遍。三册分开听，可按 Day / 主题跳转。</p>
+    <div class="fan-audio-books">
+      <a class="fan-audio-book" href="fan-audio.html?book=1">
+        <span class="txt">
+          <span class="card-title">第一部分 · 词根词缀拆解（不会的 642 词）</span>
+          <span class="card-sub">Day 1 起 · 有声朗读</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="fan-audio-book" href="fan-audio.html?book=2">
+        <span class="txt">
+          <span class="card-title">第二部分 · 直接背（不会的 690 词）</span>
+          <span class="card-sub">Day 45 起 · 有声朗读</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="fan-audio-book" href="fan-audio.html?book=3">
+        <span class="txt">
+          <span class="card-title">小学基础词补充表（不会的 118 词）</span>
+          <span class="card-sub">按主题分组 · 有声朗读</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
   <section class="fan-dash" aria-labelledby="dash-title">
     <h2 id="dash-title" class="fan-h">进度</h2>
     <div class="fan-counts" id="live-counts">

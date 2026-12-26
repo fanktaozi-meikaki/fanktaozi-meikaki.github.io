@@ -1,0 +1,245 @@
+/* 帆的英检 · 不会的单词有声版 */
+body.section-fan.section-fan-audio .wrap {
+  max-width: 46rem;
+}
+@media (min-width: 768px) {
+  body.section-fan.section-fan-audio .wrap { max-width: 58rem; }
+  body.section-fan-audio .fan-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (min-width: 1100px) {
+  body.section-fan-audio .wrap { max-width: 72rem; }
+  body.section-fan-audio .fan-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fan-audio-entry {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.fan-audio-entry .fan-h { margin-bottom: 4px; }
+.fan-audio-lead {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.fan-audio-books {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fan-audio-book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--soft);
+  color: var(--text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fan-audio-book .txt { flex: 1; min-width: 0; }
+.fan-audio-book .card-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.fan-audio-book .card-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.fan-audio-book .chev {
+  flex: none;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.fan-audio-now {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.fan-audio-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.fan-audio-word {
+  margin: 4px 0 0;
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.fan-audio-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fan-audio-zh {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.fan-audio-progress { margin-top: 10px; }
+.fan-audio-progress input[type=range] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--c1);
+}
+.fan-audio-times {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fan-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+.fan-speed select {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  padding: 6px 10px;
+}
+
+.fan-audio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.fan-audio-card .fan-card.cur {
+  border-color: #d97706;
+  background: #fff7ec;
+  box-shadow: 0 0 0 2px #f3c58f;
+}
+@media (prefers-color-scheme: dark) {
+  .fan-audio-card .fan-card.cur {
+    background: #3a2714;
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px #92400e;
+  }
+}
+.fan-audio-card .fan-card .play-dot {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.fan-audio-peek {
+  align-self: flex-start;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 0 14px;
+}
+
+.fan-audio-resume {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 92px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: #fff3cd;
+  border-top: 1px solid #f0d78c;
+}
+.fan-audio-resume button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: #c2410c;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+body.section-fan-audio {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+}
+.fan-audio-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 18;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.fan-audio-dock-word {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fan-audio-dock-row {
+  display: flex;
+  gap: 8px;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.fan-audio-dock-row .fan-btn { flex: 1 1 0; }
+.fan-audio-resume { bottom: 92px; }
+
+#au { display: none; }
