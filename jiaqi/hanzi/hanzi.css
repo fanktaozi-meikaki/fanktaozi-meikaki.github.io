@@ -308,3 +308,39 @@ button{font-family:inherit;cursor:pointer;border:0}
 .story-live-tag{display:none;font-size:13px;font-weight:900;background:#ffedd5;color:#c2410c;border:2px solid #fb923c;border-radius:999px;padding:1px 9px}
 .hint.story.story-active .story-live-tag{display:inline-block}
 .story-text{font-size:21px;line-height:1.58;font-weight:700;color:#27272a}
+
+/* story-sync real-time part focus */
+.hz-scale{transform-box:fill-box;transform-origin:center;transition:transform .38s cubic-bezier(.22,1.35,.36,1),opacity .32s ease,filter .32s ease}
+.hz-grp path{transition:fill .28s ease}
+
+.anim-tz.story-sync .hz-grp.is-dimmed .hz-scale{opacity:.24;transform:scale(.96);filter:saturate(.2) brightness(1.08)}
+.anim-tz.story-sync .hz-grp.is-focused .hz-scale{opacity:1;transform:scale(1.28)}
+.anim-tz.story-sync .hz-grp.role-meaning.is-focused path{fill:#F97316}
+.anim-tz.story-sync .hz-grp.role-meaning.is-focused .hz-scale{filter:drop-shadow(0 0 22px rgba(249,115,22,.58))}
+.anim-tz.story-sync .hz-grp.role-other.is-focused path{fill:#2563EB}
+.anim-tz.story-sync .hz-grp.role-other.is-focused .hz-scale{filter:drop-shadow(0 0 22px rgba(37,99,235,.55))}
+.anim-tz.story-sync .hz-grp.role-third.is-focused path{fill:#059669}
+.anim-tz.story-sync .hz-grp.role-third.is-focused .hz-scale{filter:drop-shadow(0 0 22px rgba(5,150,105,.55))}
+
+.anim-tz.story-sync.is-whole .hz-scale{transform:scale(1.13);filter:drop-shadow(0 0 18px rgba(245,158,11,.42))}
+.anim-tz.story-sync.is-finale .hz-svg{animation:finalePop .65s cubic-bezier(.22,1.38,.36,1)}
+.anim-tz.story-sync.is-finale{border-color:#f59e0b;box-shadow:0 0 0 11px rgba(251,191,36,.32),0 14px 30px rgba(245,158,11,.26)}
+@keyframes finalePop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* show single pictogram pill when its part is focused during story narration */
+.anim-tz.story-sync .picto-pill{opacity:0}
+.anim-tz.story-sync .picto-pill.picto-show{opacity:1;box-shadow:0 8px 20px rgba(15,23,42,.18)}
+.anim-tz.story-sync .picto-pill.pos-l.picto-show{transform:translateY(-50%) scale(1.06)}
+.anim-tz.story-sync .picto-pill.pos-r.picto-show{transform:translateY(-50%) scale(1.06)}
+.anim-tz.story-sync .picto-pill.pos-t.picto-show{transform:translateX(-50%) scale(1.06)}
+.anim-tz.story-sync .picto-pill.pos-b.picto-show{transform:translateX(-50%) scale(1.06)}
+.anim-tz.story-sync .picto-pill.pos-tl.picto-show,
+.anim-tz.story-sync .picto-pill.pos-tr.picto-show,
+.anim-tz.story-sync .picto-pill.pos-bl.picto-show,
+.anim-tz.story-sync .picto-pill.pos-br.picto-show{transform:scale(1.06)}
+
+/* highlight active part chip on the right panel in sync too */
+.parts .part{transition:transform .3s cubic-bezier(.22,1.35,.36,1),box-shadow .3s ease,opacity .3s ease}
+.parts .part.part-dim{opacity:.38}
+.parts .part.part-hot{transform:scale(1.16);box-shadow:0 6px 16px rgba(249,115,22,.28)}
+.parts .part.other.part-hot{box-shadow:0 6px 16px rgba(37,99,235,.28)}

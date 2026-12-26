@@ -7,18 +7,146 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>新汉字联想学堂 · 家祺的学习小站</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="hanzi.css">
+  <link rel="stylesheet" href="hanzi.css?v=20261227v3">
 </head>
 <body>
   <div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><span class="st" style="top:90px;left:22%">✦</span><span class="st" style="top:40px;right:26%;color:#ff8c42">★</span></div>
   <div class="app" id="app"></div>
-  <script src="hanzi-data.js"></script>
-  <script src="hanzi-svg.js"></script>
-  <script src="hanzi-common.js"></script>
+  <script src="hanzi-data.js?v=20261227v3"></script>
+  <script src="hanzi-svg.js?v=20261227v3"></script>
+  <script src="hanzi-common.js?v=20261227v3"></script>
   <script>
   (function(){
-    const HZ = window.HZ, D = HZ.D, SVG_DATA = window.HANZI_SVG || {};
+    const HZ = window.HZ, D = HZ.D, SVG_DATA = window.HANZI_SVG || {}, SFX = window.HANZI_SFX;
     const app = document.getElementById('app');
+
+    // ---------- 温柔老师真人配音（本地 MP3），加载失败时才回退到浏览器朗读 ----------
+    const AUDIO_VER = '20261227v1';
+    const teacherAudio = new Audio();
+    teacherAudio.preload = 'auto';
+    try{ teacherAudio.setAttribute('playsinline', ''); }catch(e){}
+    let audioSeq = 0;          // 每次开始/停止都递增，旧的回调自动失效
+    let audioTimers = [];
+    let audioUnlocked = false;
+    function audioFile(ch, kind){
+      return 'audio/u' + ch.codePointAt(0).toString(16) + '_' + kind + '.mp3?v=' + AUDIO_VER;
+    }
+    function clearAudioTimers(){ audioTimers.forEach(t => clearTimeout(t)); audioTimers = []; }
+    function stopAudio(){
+      audioSeq++;
+      clearAudioTimers();
+      try{ teacherAudio.pause(); }catch(e){}
+      try{ teacherAudio.currentTime = 0; }catch(e){}
+      teacherAudio.onended = null;
+      teacherAudio.onerror = null;
+      HZ.stopSpeak();
+    }
+    // items: [{ch, kind, fallback}]  依次播放；必须在点击回调里同步调用，iPad Safari 才允许出声
+    function playSeq(items, opts){
+      opts = opts || {};
+      stopAudio();
+      const my = audioSeq;
+      const gap = typeof opts.gap === 'number' ? opts.gap : 450;
+      let i = 0;
+      const finishAll = () => { if(my === audioSeq && opts.onend) opts.onend(); };
+      const next = () => {
+        if(my !== audioSeq) return;
+        if(i >= items.length){ finishAll(); return; }
+        const it = items[i++];
+        let settled = false;
+        const after = () => {
+          if(settled || my !== audioSeq) return;
+          settled = true;
+          if(i >= items.length){ finishAll(); return; }
+          audioTimers.push(setTimeout(next, gap));
+        };
+        const fallback = () => {
+          if(settled || my !== audioSeq) return;
+          settled = true;
+          HZ.speak(it.fallback, { rate: opts.rate, onend: () => {
+            if(my !== audioSeq) return;
+            if(i >= items.length){ finishAll(); return; }
+            audioTimers.push(setTimeout(next, gap));
+          }});
+        };
+        teacherAudio.onended = after;
+        teacherAudio.onerror = fallback;
+        teacherAudio.src = audioFile(it.ch, it.kind);
+        let p = null;
+        try{ p = teacherAudio.play(); }catch(e){ fallback(); return; }
+        if(p && p.catch) p.catch(err => {
+          if(my !== audioSeq) return;
+          // 被下一次播放打断不算失败
+          if(err && err.name === 'AbortError') return;
+          fallback();
+        });
+      };
+      next();
+      return my;
+    }
+
+    // ---------- 轻柔俏皮小音效（纯 Web Audio API，零外部文件，柔和不盖过老师声音） ----------
+    let sfxCtx = null;
+    function getSfxCtx(){
+      try{
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        if(!sfxCtx) sfxCtx = new AC();
+        if(sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+        return sfxCtx;
+      }catch(e){ return null; }
+    }
+    function playChime(freq, dur, vol, delay){
+      const ctx = getSfxCtx();
+      if(!ctx) return;
+      try{
+        const t0 = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const g2 = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.095, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.14));
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime((vol || 0.095) * 0.18, t0 + 0.01);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.14) * 0.55);
+        osc.connect(gain); overtone.connect(g2);
+        gain.connect(ctx.destination); g2.connect(ctx.destination);
+        osc.start(t0); overtone.start(t0);
+        osc.stop(t0 + (dur || 0.14) + 0.02);
+        overtone.stop(t0 + (dur || 0.14) + 0.02);
+      }catch(e){}
+    }
+    function sfxPart(gi){
+      // 第1部件 E5、第2部件 G5、第3部件 A5，轻柔有区分度
+      const freqs = [659.25, 783.99, 880.0];
+      playChime(freqs[gi] || 659.25, 0.15, 0.095, 0);
+    }
+    function sfxMerge(){
+      // 合拢/结尾轻快温柔的「叮咚」双音小和弦（E5 -> C6）
+      playChime(659.25, 0.14, 0.08, 0);
+      playChime(1046.5, 0.22, 0.09, 0.075);
+    }
+
+    // iPad Safari：第一次触摸时解锁音频（静音播放一下），之后测验自动出题也能出声
+    function unlockAudio(){
+      getSfxCtx();
+      if(audioUnlocked) return;
+      audioUnlocked = true;
+      try{
+        const silent = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+        silent.muted = true;
+        const p = silent.play();
+        if(p && p.catch) p.catch(() => { audioUnlocked = false; });
+      }catch(e){}
+    }
+    document.addEventListener('touchend', unlockAudio, { passive: true });
+    document.addEventListener('pointerdown', unlockAudio, { passive: true });
     const NEW = D.newChars;
     const REVIEW_POOL = D.review;
     const THEMES = [
@@ -75,8 +203,9 @@
 
     function renderLevels(){
       clearAnimTimers();
+      clearStorySync();
       storySpeaking = false;
-      HZ.stopSpeak();
+      stopAudio();
       const v = HZ.learn.get();
       const idxs = visibleIndices();
       let cards = '';
@@ -91,7 +220,7 @@
           '<div class="lc">' + g.map(e => '<i class="' + ((v.learned && v.learned[e.char]) ? 'm' : '') + '">' + e.char + '</i>').join('') + '</div>' +
           '<div class="lf">学会 ' + learned + ' / ' + g.length + '</div></button>';
       });
-      app.innerHTML = '<div class="topbar"><a class="back" href="../hanzi.html">← 汉字首页</a><h1 class="ttl">新汉字联想学堂<small>' + NEW.length + ' 个新字 · ' + LEVELS.length + ' 关</small></h1><div class="spacer"></div>' + topStats() + '<button class="pytoggle" id="pyt"></button></div>' +
+      app.innerHTML = '<div class="topbar"><a class="back" href="../hanzi.html" onpointerdown="window.HANZI_SFX&&HANZI_SFX.tap()">← 汉字首页</a><h1 class="ttl">新汉字联想学堂<small>' + NEW.length + ' 个新字 · ' + LEVELS.length + ' 关</small></h1><div class="spacer"></div>' + topStats() + '<button class="pytoggle" id="pyt"></button></div>' +
         '<div class="filters">' +
           '<button class="tab hot' + (activeTab==='b2' ? ' on' : '') + '" data-tab="b2">🔥 高频推荐 200 字（第11–20关）</button>' +
           '<button class="tab' + (activeTab==='b1' ? ' on' : '') + '" data-tab="b1">第一批 200 新字（第1–10关）</button>' +
@@ -99,8 +228,8 @@
         '</div>' +
         '<div class="lvs10' + (activeTab==='all' ? ' all20' : '') + '">' + cards + '</div>';
       HZ.bindPinyinToggle(document.getElementById('pyt'));
-      app.querySelectorAll('.tab').forEach(b => b.onclick = () => { activeTab = b.dataset.tab; renderLevels(); });
-      app.querySelectorAll('.llc').forEach(b => b.onclick = () => openPicker(+b.dataset.l));
+      app.querySelectorAll('.tab').forEach(b => b.onclick = () => { SFX.tap(); activeTab = b.dataset.tab; renderLevels(); });
+      app.querySelectorAll('.llc').forEach(b => b.onclick = () => { SFX.tap(); openPicker(+b.dataset.l); });
     }
 
     function openPicker(li){
@@ -114,9 +243,9 @@
           '<button class="mode btn-purple" id="mB"><span class="mi">🔊</span><span class="mn">本关小测验</span><span class="md">听音选字 10 题，从 4 个大字里找出它</span></button>' +
         '</div><button class="btn btn-white btn-sm close" id="mClose">返回</button></div>';
       document.body.appendChild(mask);
-      mask.querySelector('#mA').onclick = () => { mask.remove(); startCard(li, 0); };
-      mask.querySelector('#mB').onclick = () => { mask.remove(); startQuiz(li); };
-      mask.querySelector('#mClose').onclick = () => mask.remove();
+      mask.querySelector('#mA').onclick = () => { SFX.tap(); mask.remove(); startCard(li, 0); };
+      mask.querySelector('#mB').onclick = () => { SFX.tap(); mask.remove(); startQuiz(li); };
+      mask.querySelector('#mClose').onclick = () => { SFX.tap(); mask.remove(); };
       mask.onclick = (ev) => { if(ev.target === mask) mask.remove(); };
     }
 
@@ -177,7 +306,7 @@
         const off = sd.o[gi] || [0, 0];
         const role = groupRole(gi, sd.a);
         const paths = byG[gi].map(d => '<path d="' + d + '"/>').join('');
-        groupsSvg += '<g class="hz-grp ' + role + '" style="--dx:' + off[0] + 'px;--dy:' + off[1] + 'px"><g transform="scale(1,-1) translate(0,-900)">' + paths + '</g></g>';
+        groupsSvg += '<g class="hz-grp ' + role + '" data-gi="' + gi + '" style="--dx:' + off[0] + 'px;--dy:' + off[1] + 'px"><g class="hz-scale"><g transform="scale(1,-1) translate(0,-900)">' + paths + '</g></g></g>';
       }
 
       // Build floating pictogram badges for split phase
@@ -192,7 +321,7 @@
           usedKeys.add(hit.key + ':' + gi);
           const role = groupRole(gi, sd.a);
           const pos = posList[gi] || 'pos-t';
-          badges += '<span class="picto-pill ' + role + ' ' + pos + '"><span class="pe">' + hit.info[0] + '</span>' + HZ.esc(hit.key) + ' ' + HZ.esc(hit.info[1]) + '</span>';
+          badges += '<span class="picto-pill ' + role + ' ' + pos + '" data-gi="' + gi + '"><span class="pe">' + hit.info[0] + '</span>' + HZ.esc(hit.key) + ' ' + HZ.esc(hit.info[1]) + '</span>';
         }
       }
 
@@ -218,6 +347,7 @@
       animTimers.push(setTimeout(() => {
         if(!document.getElementById('animTz')) return;
         tz.classList.add('is-glow');
+        if(sfxCtx && sfxCtx.state === 'running') sfxMerge();
       }, hold + 680));
       animTimers.push(setTimeout(() => {
         if(!document.getElementById('animTz')) return;
@@ -228,6 +358,158 @@
     // ---------- card ----------
     let C = null;
     function startCard(li, idx){ C = { li, idx }; renderCard(); }
+
+
+    // ---------- 讲故事实时同步：按音频进度依次放大高亮对应偏旁 ----------
+    let syncRaf = 0;
+    let activeCueKey = '';
+
+    function buildStoryCues(e){
+      const text = e.story || '';
+      const sd = SVG_DATA[e.char];
+      const numG = sd && sd.g ? (Math.max(...sd.g) + 1) : 1;
+      const isSingle = !sd || sd.d === 'single' || numG <= 1;
+
+      // 计算每个字符位置对应的加权语音时间（实测与晓伊 MP3 停顿误差 ~50ms）
+      const lead = 0.20, trail = 0.85;
+      const cum = [lead];
+      for(let i = 0; i < text.length; i++){
+        const ch = text[i];
+        let w = 0.20;
+        if(/[，、]/.test(ch)) w = 0.36;
+        else if(/[。！？：；]/.test(ch)) w = 0.72;
+        else if(/[“”「」\s]/.test(ch)) w = 0.0;
+        cum.push(cum[i] + w);
+      }
+      const total = cum[text.length] + trail;
+      const ratioAt = (idx) => Math.max(0, Math.min(1, cum[Math.max(0, Math.min(text.length, idx))] / total));
+
+      const cues = [];
+      const addSpan = (type, gi, startIdx, endIdx) => {
+        if(startIdx < 0 || endIdx <= startIdx) return;
+        cues.push({ type, gi, start: ratioAt(startIdx), end: ratioAt(endIdx) });
+      };
+
+      if(isSingle){
+        const mS = text.match(/你看这个[^，。]+/);
+        if(mS) addSpan('whole', -1, mS.index, mS.index + mS[0].length + 1);
+      } else {
+        // 3部件：左边...中间...右边... 或 上面...中间...下面...
+        const m3 = text.match(/((?:左边|上面)一个[^，。]+[，、])(中间[^，。]+[，、])((?:右边|下面)[^，。]+[，、]?)/);
+        if(m3 && numG >= 3){
+          const i0 = m3.index;
+          const i1 = i0 + m3[1].length;
+          const i2 = i1 + m3[2].length;
+          addSpan('part', 0, i0, i1);
+          addSpan('part', 1, i1, i2);
+          addSpan('part', 2, i2, i2 + m3[3].length);
+        } else {
+          // 常见2部件：左边/右边、上面/下面、外面/里面、走之旁/建之旁托着里面...
+          const m2 =
+            text.match(/(左边一个[^，。]+[，、])(右边[^，。]+[，、]?)/) ||
+            text.match(/(上面一个[^，。]+[，、])(下面[^，。]+[，、]?)/) ||
+            text.match(/(外[面边]一个[^，。]+[，、])(里[面边][^，。]+[，、]?)/) ||
+            text.match(/((?:走之旁|建之旁)托着)(里面的[^，。]+[，、]?)/) ||
+            text.match(/(上面左边[^，。]+[，、])(右边[^，。]+[，、]?)/);
+          if(m2){
+            const i0 = m2.index;
+            const i1 = i0 + m2[1].length;
+            addSpan('part', 0, i0, i1);
+            addSpan('part', 1, i1, i1 + m2[2].length);
+          }
+        }
+      }
+
+      // 结尾收束：「就是XX的X！」
+      const finIdx = text.lastIndexOf('就是');
+      if(finIdx > text.length * 0.55){
+        addSpan('finale', -1, finIdx, text.length);
+      } else {
+        cues.push({ type: 'finale', gi: -1, start: 0.87, end: 1.0 });
+      }
+      return cues;
+    }
+
+    function clearStorySync(){
+      if(syncRaf){ cancelAnimationFrame(syncRaf); syncRaf = 0; }
+      activeCueKey = '';
+      const tz = document.getElementById('animTz');
+      if(tz){
+        tz.classList.remove('story-sync', 'is-whole', 'is-finale');
+        tz.querySelectorAll('.hz-grp').forEach(g => g.classList.remove('is-focused', 'is-dimmed'));
+        tz.querySelectorAll('.picto-pill').forEach(p => p.classList.remove('picto-show'));
+      }
+      document.querySelectorAll('.parts .part').forEach(p => p.classList.remove('part-hot', 'part-dim'));
+    }
+
+    function applyStoryCue(cue){
+      const key = cue ? (cue.type + ':' + cue.gi) : 'none';
+      if(key === activeCueKey) return;
+      activeCueKey = key;
+      const tz = document.getElementById('animTz');
+      if(!tz) return;
+      const groups = tz.querySelectorAll('.hz-grp');
+      const pills = tz.querySelectorAll('.picto-pill');
+      const chips = document.querySelectorAll('.parts .part');
+
+      tz.classList.add('story-sync');
+      tz.classList.remove('is-whole', 'is-finale');
+      groups.forEach(g => g.classList.remove('is-focused', 'is-dimmed'));
+      pills.forEach(p => p.classList.remove('picto-show'));
+      chips.forEach(c => c.classList.remove('part-hot', 'part-dim'));
+
+      if(!cue) return;
+      if(cue.type === 'part'){
+        sfxPart(cue.gi);
+        // 确保聚焦部件时字处于合拢状态
+        tz.classList.remove('is-split');
+        tz.classList.add('is-merged');
+        groups.forEach(g => {
+          const gi = +g.getAttribute('data-gi');
+          g.classList.add(gi === cue.gi ? 'is-focused' : 'is-dimmed');
+        });
+        pills.forEach(p => {
+          if(+p.getAttribute('data-gi') === cue.gi) p.classList.add('picto-show');
+        });
+        chips.forEach((c, idx) => {
+          c.classList.add(idx === cue.gi ? 'part-hot' : 'part-dim');
+        });
+      } else if(cue.type === 'whole'){
+        sfxPart(0);
+        tz.classList.remove('is-split');
+        tz.classList.add('is-merged', 'is-whole');
+      } else if(cue.type === 'finale'){
+        sfxMerge();
+        tz.classList.remove('is-split');
+        tz.classList.add('is-merged', 'is-finale');
+      }
+    }
+
+    function startStorySync(e){
+      clearStorySync();
+      const cues = buildStoryCues(e);
+      const startedAt = performance.now();
+      const estDurMs = Math.max(4500, (e.story ? e.story.length : 30) * 240);
+      const tick = () => {
+        if(!storySpeaking){ clearStorySync(); return; }
+        let ratio = -1;
+        if(teacherAudio && !teacherAudio.paused && isFinite(teacherAudio.duration) && teacherAudio.duration > 0.5){
+          ratio = teacherAudio.currentTime / teacherAudio.duration;
+        } else if(teacherAudio && teacherAudio.ended){
+          ratio = 1;
+        } else {
+          // 音频尚未就绪或回退到 TTS 时，按估算进度平滑推进
+          ratio = Math.min(0.99, (performance.now() - startedAt) / estDurMs);
+        }
+        let hit = null;
+        for(const c of cues){
+          if(ratio >= c.start && ratio < c.end){ hit = c; break; }
+        }
+        applyStoryCue(hit);
+        syncRaf = requestAnimationFrame(tick);
+      };
+      syncRaf = requestAnimationFrame(tick);
+    }
 
     function setStoryUI(active){
       storySpeaking = active;
@@ -240,12 +522,14 @@
         btn.classList.toggle('playing', active);
         btn.textContent = active ? '⏹ 停一停' : '🔊 讲个小故事';
       }
+      if(!active) clearStorySync();
     }
 
     function renderCard(){
       clearAnimTimers();
+      clearStorySync();
       storySpeaking = false;
-      HZ.stopSpeak();
+      stopAudio();
       const g = LEVELS[C.li];
       const e = g[C.idx];
       const v = HZ.learn.get();
@@ -286,43 +570,41 @@
         '</div>';
 
       HZ.bindPinyinToggle(document.getElementById('pyt'), renderCard);
-      document.getElementById('backLv').onclick = renderLevels;
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
       document.getElementById('listen').onclick = () => {
         setStoryUI(false);
-        HZ.speak(e.char + '，' + e.word);
+        playSeq([{ ch: e.char, kind: 'c', fallback: e.speak || (e.char + '，' + e.word + '的' + e.char) }]);
       };
-      document.getElementById('replayBtn').onclick = () => playSplitMerge(950);
+      document.getElementById('replayBtn').onclick = () => {
+        getSfxCtx(); if(storySpeaking){ stopAudio(); setStoryUI(false); } clearStorySync(); playSplitMerge(950); };
       document.getElementById('storyBtn').onclick = () => {
+        getSfxCtx();
         if(storySpeaking){
-          HZ.stopSpeak();
+          stopAudio();
           setStoryUI(false);
           return;
         }
         setStoryUI(true);
-        playSplitMerge(880);
+        playSplitMerge(620);
         const cleanStory = e.story.replace(/[“”「」]/g, '');
-        const startedAt = Date.now();
-        HZ.speak(e.char + '！' + cleanStory, {
+        playSeq([{ ch: e.char, kind: 's', fallback: e.char + '！' + cleanStory }], {
           rate: 0.9,
-          onend: () => {
-            const elapsed = Date.now() - startedAt;
-            const wait = Math.max(0, 2000 - elapsed);
-            if(wait > 0){ animTimers.push(setTimeout(() => { if(storySpeaking) setStoryUI(false); }, wait)); }
-            else { setStoryUI(false); }
-          }
+          onend: () => { if(storySpeaking) setStoryUI(false); }
         });
+        startStorySync(e);
       };
       app.querySelectorAll('.word-card').forEach(btn => {
         btn.onclick = () => {
           setStoryUI(false);
           const tz = document.getElementById('animTz');
           if(tz){ tz.classList.remove('word-pop'); void tz.offsetWidth; tz.classList.add('word-pop'); }
-          HZ.speak(btn.dataset.w);
+          const wi = words2.indexOf(btn.dataset.w);
+          playSeq([{ ch: e.char, kind: wi === 1 ? 'w1' : 'w0', fallback: btn.dataset.w }]);
         };
       });
-      document.getElementById('prev').onclick = () => { if(C.idx>0){ C.idx--; renderCard(); } };
-      document.getElementById('learnBtn').onclick = () => { HZ.learn.markLearned(e.char); renderCard(); };
-      document.getElementById('next').onclick = () => { if(C.idx < g.length-1){ C.idx++; renderCard(); } else { startQuiz(C.li); } };
+      document.getElementById('prev').onclick = () => { if(C.idx>0){ SFX.tap(); C.idx--; renderCard(); } };
+      document.getElementById('learnBtn').onclick = () => { SFX.correct(); HZ.learn.markLearned(e.char); renderCard(); };
+      document.getElementById('next').onclick = () => { SFX.tap(); if(C.idx < g.length-1){ C.idx++; renderCard(); } else { startQuiz(C.li); } };
 
       // Auto-play split -> merge animation whenever a new card appears
       playSplitMerge(950);
@@ -345,10 +627,14 @@
     function playQuestion(){
       const e = Q.targets[Q.i];
       const sp = document.getElementById('speaker'); if(sp) sp.classList.add('playing');
-      HZ.speak(e.speak, { onend: () => { const s = document.getElementById('speaker'); if(s) s.classList.remove('playing'); } });
+      const w0 = (e.words && e.words[0]) || e.word;
+      playSeq([{ ch: e.char, kind: 'c', fallback: e.char }, { ch: e.char, kind: 'w0', fallback: w0 }], {
+        gap: 550,
+        onend: () => { const s = document.getElementById('speaker'); if(s) s.classList.remove('playing'); }
+      });
     }
     function renderQuiz(){
-      HZ.stopSpeak();
+      stopAudio();
       if(Q.i >= Q.targets.length) return renderSummary();
       const e = Q.targets[Q.i];
       const opts = HZ.shuffle([e].concat(HZ.pickDistractors(e, [Q.g.filter(x => x !== e), NEW, REVIEW_POOL], 3)));
@@ -363,7 +649,7 @@
             '<div class="qmeta"><span>答对 ' + Q.firstTry + ' 题</span></div></div>' +
           '<div class="opts">' + opts.map(o => '<button class="opt" data-c="' + o.char + '"><span>' + o.char + '</span></button>').join('') + '</div>' +
         '</div>';
-      document.getElementById('backLv').onclick = renderLevels;
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
       document.getElementById('speaker').onclick = playQuestion;
       app.querySelectorAll('.opt').forEach(b => b.onclick = () => onPick(b, e));
       setTimeout(playQuestion, 350);
@@ -371,6 +657,7 @@
     function onPick(btn, e){
       if(Q.locked) return;
       if(btn.dataset.c === e.char){
+        SFX.correct();
         Q.locked = true;
         btn.classList.add('right');
         if(!Q.wrongThis){ Q.firstTry++; HZ.learn.markLearned(e.char); }
@@ -378,6 +665,7 @@
         HZ.burst(r.left + r.width/2, r.top + r.height/2);
         setTimeout(() => { Q.i++; renderQuiz(); }, 950);
       } else {
+        SFX.wrong();
         btn.classList.add('wrong'); btn.disabled = true;
         Q.wrongThis = true;
         let h = document.getElementById('qhint');
@@ -386,6 +674,7 @@
       }
     }
     function renderSummary(){
+      SFX.celebrate();
       const stars = HZ.scoreStars(Q.firstTry, Q.targets.length);
       const v = HZ.learn.get();
       v.quizBest = v.quizBest || {};
@@ -398,12 +687,12 @@
         '<div class="row"><button class="btn btn-orange" id="cards">💡 再看看认字卡</button><button class="btn btn-purple" id="again">🔁 再测一次</button>' +
         (Q.li < LEVELS.length-1 ? '<button class="btn btn-green" id="nextLv">下一关 ▶</button>' : '') +
         '<button class="btn btn-blue" id="toLv">返回关卡</button></div></div></div>';
-      document.getElementById('backLv').onclick = renderLevels;
-      document.getElementById('toLv').onclick = renderLevels;
-      document.getElementById('cards').onclick = () => startCard(Q.li, 0);
-      document.getElementById('again').onclick = () => startQuiz(Q.li);
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
+      document.getElementById('toLv').onclick = () => { SFX.tap(); renderLevels(); };
+      document.getElementById('cards').onclick = () => { SFX.tap(); startCard(Q.li, 0); };
+      document.getElementById('again').onclick = () => { SFX.tap(); startQuiz(Q.li); };
       const nl = document.getElementById('nextLv');
-      if(nl) nl.onclick = () => startCard(Q.li + 1, 0);
+      if(nl) nl.onclick = () => { SFX.tap(); startCard(Q.li + 1, 0); };
     }
 
     renderLevels();

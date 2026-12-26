@@ -111,5 +111,58 @@
     }
   }
 
-  window.HZ = { D, review, learn, speak, stopSpeak, baseSyllable, shuffle, pickDistractors, esc, highlightWord, storyHtml, starsText, scoreStars, pinyinOn, bindPinyinToggle, burst };
+  
+  // ---------- 轻柔俏皮按键音效（纯 Web Audio API，零外部文件，iPad Safari 自动解锁） ----------
+  const HANZI_SFX = (function(){
+    let ctx = null;
+    const counts = { tap: 0, correct: 0, wrong: 0, hint: 0, celebrate: 0 };
+    function ensure(){
+      try{
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        if(!ctx) ctx = new AC();
+        if(ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }catch(e){ return null; }
+    }
+    ['pointerdown', 'touchstart', 'click'].forEach(ev => {
+      document.addEventListener(ev, ensure, { passive: true, capture: true });
+    });
+    function tone(freq, dur, vol, delay, type, freqEnd){
+      const c = ensure();
+      if(!c) return;
+      try{
+        const t0 = c.currentTime + (delay || 0);
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        if(freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.012, dur * 0.25));
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }catch(e){}
+    }
+    return {
+      unlock: ensure,
+      counts,
+      tap(){ counts.tap++; tone(540, 0.048, 0.05, 0, 'sine', 370); },
+      correct(){ counts.correct++; tone(523.25, 0.11, 0.09, 0, 'sine'); tone(783.99, 0.16, 0.10, 0.065, 'sine'); },
+      wrong(){ counts.wrong++; tone(329.63, 0.095, 0.08, 0, 'triangle'); tone(261.63, 0.14, 0.075, 0.065, 'sine'); },
+      hint(){ counts.hint++; tone(587.33, 0.09, 0.07, 0, 'sine'); tone(698.46, 0.12, 0.075, 0.055, 'sine'); },
+      celebrate(){
+        counts.celebrate++;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          tone(f, idx === 3 ? 0.24 : 0.12, idx === 3 ? 0.11 : 0.095, idx * 0.075, 'sine');
+        });
+      },
+    };
+  })();
+  window.HANZI_SFX = HANZI_SFX;
+
+  window.HZ = { D, review, learn, speak, stopSpeak, baseSyllable, shuffle, pickDistractors, esc, highlightWord, storyHtml, starsText, scoreStars, pinyinOn, bindPinyinToggle, burst, sfx: HANZI_SFX };
 })();

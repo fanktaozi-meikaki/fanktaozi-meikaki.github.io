@@ -7,16 +7,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>636 字复习乐园 · 家祺的学习小站</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="hanzi.css">
+  <link rel="stylesheet" href="hanzi.css?v=20261227v3">
 </head>
 <body>
   <div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><span class="st" style="top:90px;left:22%">✦</span><span class="st" style="top:40px;right:26%;color:#ff8c42">★</span></div>
   <div class="app" id="app"></div>
-  <script src="hanzi-data.js"></script>
-  <script src="hanzi-common.js"></script>
+  <script src="hanzi-data.js?v=20261227v3"></script>
+  <script src="hanzi-common.js?v=20261227v3"></script>
   <script>
   (function(){
-    const HZ = window.HZ, D = HZ.D;
+    const HZ = window.HZ, D = HZ.D, SFX = window.HANZI_SFX;
     const app = document.getElementById('app');
     const ALL = D.review;
     const byChar = {}; ALL.forEach(e => byChar[e.char] = e);
@@ -69,7 +69,7 @@
         cards = '<div class="summary empty-weak" style="grid-column:1/-1"><div class="sumcard"><div class="emo">🎉</div><h2>没有不熟的字！</h2><p>太棒啦，继续保持～</p></div></div>';
       }
       app.innerHTML =
-        '<div class="topbar"><a class="back" href="../hanzi.html">← 汉字首页</a><h1 class="ttl">636 字复习乐园</h1><div class="spacer"></div>' + '<button class="btn btn-purple btn-sm" id="randCard"' + (pool.length?'':' disabled') + '>🎲 随机抽查 10 字</button>' + '<button class="btn btn-orange btn-sm" id="randQuiz"' + (pool.length?'':' disabled') + '>🔊 随机闯关 10 题</button>' + topStats() + '</div>' +
+        '<div class="topbar"><a class="back" href="../hanzi.html" onpointerdown="window.HANZI_SFX&&HANZI_SFX.tap()">← 汉字首页</a><h1 class="ttl">636 字复习乐园</h1><div class="spacer"></div>' + '<button class="btn btn-purple btn-sm" id="randCard"' + (pool.length?'':' disabled') + '>🎲 随机抽查 10 字</button>' + '<button class="btn btn-orange btn-sm" id="randQuiz"' + (pool.length?'':' disabled') + '>🔊 随机闯关 10 题</button>' + topStats() + '</div>' +
         '<div class="filters">' +
           '<button class="tab' + (filter==='all'?' on':'') + '" data-f="all">全部 636 字</button>' +
           '<button class="tab' + (filter==='b2'?' on':'') + '" data-f="b2">第二批 200 字（重点复习）</button>' +
@@ -79,11 +79,11 @@
 '</div>' +
         '<div class="levels' + (groups.length ? '' : ' levels-empty') + '" id="levels" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + cards + '</div>';
       HZ.bindPinyinToggle(document.getElementById('pyt'));
-      app.querySelectorAll('.tab').forEach(b => b.onclick = () => { filter = b.dataset.f; renderLevels(); });
-      app.querySelectorAll('.lv').forEach(b => b.onclick = () => openPicker(groups[+b.dataset.g], '第 ' + (+b.dataset.g+1) + ' 关', FILTER_NAME[filter]));
+      app.querySelectorAll('.tab').forEach(b => b.onclick = () => { SFX.tap(); filter = b.dataset.f; renderLevels(); });
+      app.querySelectorAll('.lv').forEach(b => b.onclick = () => { SFX.tap(); openPicker(groups[+b.dataset.g], '第 ' + (+b.dataset.g+1) + ' 关', FILTER_NAME[filter]); });
       const rc = document.getElementById('randCard'), rq = document.getElementById('randQuiz');
-      if(rc) rc.onclick = () => startCard(HZ.shuffle(pool).slice(0, 10), '随机抽查 10 字');
-      if(rq) rq.onclick = () => startQuiz(pool, Math.min(10, pool.length), '随机闯关', pool);
+      if(rc) rc.onclick = () => { SFX.tap(); startCard(HZ.shuffle(pool).slice(0, 10), '随机抽查 10 字'); };
+      if(rq) rq.onclick = () => { SFX.tap(); startQuiz(pool, Math.min(10, pool.length), '随机闯关', pool); };
     }
 
     function openPicker(group, title, scope){
@@ -96,9 +96,9 @@
           '<button class="mode btn-orange" id="mB"><span class="mi">🔊</span><span class="mn">听音选字闯关</span><span class="md">听读音和词语，从 4 个大字里找出它</span></button>' +
         '</div><button class="btn btn-white btn-sm close" id="mClose">返回</button></div>';
       document.body.appendChild(mask);
-      mask.querySelector('#mA').onclick = () => { mask.remove(); startCard(group, scope + ' · ' + title); };
-      mask.querySelector('#mB').onclick = () => { mask.remove(); startQuiz(group, Math.min(10, group.length), scope + ' · ' + title, group); };
-      mask.querySelector('#mClose').onclick = () => mask.remove();
+      mask.querySelector('#mA').onclick = () => { SFX.tap(); mask.remove(); startCard(group, scope + ' · ' + title); };
+      mask.querySelector('#mB').onclick = () => { SFX.tap(); mask.remove(); startQuiz(group, Math.min(10, group.length), scope + ' · ' + title, group); };
+      mask.querySelector('#mClose').onclick = () => { SFX.tap(); mask.remove(); };
       mask.onclick = (ev) => { if(ev.target === mask) mask.remove(); };
     }
 
@@ -156,11 +156,12 @@
           '</div>' +
         '</div>';
       HZ.bindPinyinToggle(document.getElementById('pyt'), renderCard);
-      document.getElementById('backLv').onclick = renderLevels;
-      document.getElementById('mChar').onclick = () => { A.mode = 'char'; renderCard(); };
-      document.getElementById('mWord').onclick = () => { A.mode = 'word'; renderCard(); };
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
+      document.getElementById('mChar').onclick = () => { SFX.tap(); A.mode = 'char'; renderCard(); };
+      document.getElementById('mWord').onclick = () => { SFX.tap(); A.mode = 'word'; renderCard(); };
       document.getElementById('listen').onclick = () => HZ.speak(e.char + '，' + e.word);
       document.getElementById('known').onclick = () => {
+        SFX.correct();
         HZ.review.markKnown(e.char);
         if(A.cur){ A.cur = null; A.queue.shift(); }
         else { A.queue.shift(); if(!A.retried[e.char]) A.known++; }
@@ -170,6 +171,7 @@
       };
       document.getElementById('forgot').onclick = () => {
         if(!A.hint){
+          SFX.hint();
           HZ.review.markWeak(e.char);
           A.forgot++;
           A.hint = true;
@@ -180,6 +182,7 @@
           renderCard();
           HZ.speak(e.char + '，' + e.word);
         } else {
+          SFX.tap();
           // already showing hint: move on, and re-queue the char later in the round
           const cur = A.cur; A.cur = null;
           A.queue.shift();
@@ -199,6 +202,7 @@
       }
     }
     function renderCardSummary(){
+      SFX.celebrate();
       const stars = HZ.scoreStars(A.known, A.total);
       app.innerHTML = '<div class="topbar"><button class="back" id="backLv">← 返回关卡</button><h1 class="ttl">大声读自测<small>' + HZ.esc(A.label) + '</small></h1><div class="spacer"></div>' + topStats() + '</div>' +
         '<div class="summary"><div class="sumcard"><div class="emo">' + (stars === 3 ? '🏆' : '🎉') + '</div><h2>这一轮读完啦！</h2>' +
@@ -207,12 +211,12 @@
         '<div class="row"><button class="btn btn-white" id="again">🔁 再读一遍</button>' +
         (weakChars().length ? '<button class="btn btn-amber" id="weakGo">❓ 复习不熟的字</button>' : '') +
         '<button class="btn btn-blue" id="toLv">返回关卡</button></div></div></div>';
-      document.getElementById('backLv').onclick = renderLevels;
-      document.getElementById('toLv').onclick = renderLevels;
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
+      document.getElementById('toLv').onclick = () => { SFX.tap(); renderLevels(); };
       const list = A.queue;
-      document.getElementById('again').onclick = () => startCard(A.originalList || [], A.label);
+      document.getElementById('again').onclick = () => { SFX.tap(); startCard(A.originalList || [], A.label); };
       const wg = document.getElementById('weakGo');
-      if(wg) wg.onclick = () => { const w = weakChars(); startCard(w.slice(0, 20), '不熟的字'); };
+      if(wg) wg.onclick = () => { SFX.tap(); const w = weakChars(); startCard(w.slice(0, 20), '不熟的字'); };
     }
     const _startCard = startCard;
     startCard = function(list, label){ _startCard(list, label); A.originalList = list.slice(); };
@@ -252,7 +256,7 @@
             '<div class="qmeta"><span>答对 ' + Q.firstTry + ' 题</span></div></div>' +
           '<div class="opts">' + opts.map(o => '<button class="opt" data-c="' + o.char + '"><span>' + o.char + '</span></button>').join('') + '</div>' +
         '</div>';
-      document.getElementById('backLv').onclick = renderLevels;
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
       document.getElementById('speaker').onclick = playQuestion;
       app.querySelectorAll('.opt').forEach(b => b.onclick = () => onPick(b, e));
       setTimeout(playQuestion, 350);
@@ -261,6 +265,7 @@
       if(Q.locked) return;
       const c = btn.dataset.c;
       if(c === e.char){
+        SFX.correct();
         Q.locked = true;
         btn.classList.add('right');
         if(!Q.wrongThis) Q.firstTry++;
@@ -270,6 +275,7 @@
         if(!Q.wrongThis){ const v = HZ.review.get(); if(v.weak && v.weak[e.char]){ /* keep weak until read correctly in card mode */ } }
         setTimeout(() => { Q.i++; renderQuiz(); }, 950);
       } else {
+        SFX.wrong();
         btn.classList.add('wrong');
         btn.disabled = true;
         if(!Q.wrongThis){
@@ -290,6 +296,7 @@
       h.innerHTML = txt;
     }
     function renderQuizSummary(){
+      SFX.celebrate();
       const stars = HZ.scoreStars(Q.firstTry, Q.n);
       app.innerHTML = '<div class="topbar"><button class="back" id="backLv">← 返回关卡</button><h1 class="ttl">听音选字闯关<small>' + HZ.esc(Q.label) + '</small></h1><div class="spacer"></div>' + topStats() + '</div>' +
         '<div class="summary"><div class="sumcard"><div class="emo">' + (stars === 3 ? '🏆' : '🎉') + '</div><h2>闯关完成！</h2>' +
@@ -298,11 +305,11 @@
         '<div class="row"><button class="btn btn-orange" id="again">🔁 再闯一次</button>' +
         (weakChars().length ? '<button class="btn btn-amber" id="weakGo">❓ 复习不熟的字</button>' : '') +
         '<button class="btn btn-blue" id="toLv">返回关卡</button></div></div></div>';
-      document.getElementById('backLv').onclick = renderLevels;
-      document.getElementById('toLv').onclick = renderLevels;
-      document.getElementById('again').onclick = () => startQuiz(Q.pool, Q.n, Q.label, Q.distractPool);
+      document.getElementById('backLv').onclick = () => { SFX.tap(); renderLevels(); };
+      document.getElementById('toLv').onclick = () => { SFX.tap(); renderLevels(); };
+      document.getElementById('again').onclick = () => { SFX.tap(); startQuiz(Q.pool, Q.n, Q.label, Q.distractPool); };
       const wg = document.getElementById('weakGo');
-      if(wg) wg.onclick = () => { filter = 'weak'; renderLevels(); };
+      if(wg) wg.onclick = () => { SFX.tap(); filter = 'weak'; renderLevels(); };
     }
 
     renderLevels();

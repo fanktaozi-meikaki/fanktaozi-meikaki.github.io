@@ -8,7 +8,7 @@
   <title>汉语汉字 · 家祺的学习小站</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles/home.css">
-  <link rel="stylesheet" href="hanzi/hanzi.css">
+  <link rel="stylesheet" href="hanzi/hanzi.css?v=20261227v3">
   <style>
     .hub-hero{ text-align:center; margin: 0; }
     .hub-hero h1{ margin:0; font-size:42px; font-weight:900; color:#1e3a5f; }
@@ -65,8 +65,8 @@
       </a>
     </div>
   </div>
-  <script src="hanzi/hanzi-data.js"></script>
-  <script src="hanzi/hanzi-common.js"></script>
+  <script src="hanzi/hanzi-data.js?v=20261227v3"></script>
+  <script src="hanzi/hanzi-common.js?v=20261227v3"></script>
   <script>
     (function(){
       const HZ = window.HZ, D = HZ.D;
@@ -84,6 +84,7 @@
       document.getElementById('lLevels').textContent = done + ' / ' + Math.ceil(D.newChars.length/20);
       document.getElementById('lStars').textContent = l.stars || 0;
       document.getElementById('lBar').style.width = (learned / D.newChars.length * 100) + '%';
+      document.querySelectorAll('.hubcard, .back').forEach(el => el.addEventListener('pointerdown', () => window.HANZI_SFX && window.HANZI_SFX.tap()));
     })();
   </script>
 </body>
