@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>新汉字联想学堂 · 家祺的学习小站</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="hanzi.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><span class="st" style="top:90px;left:22%">✦</span><span class="st" style="top:40px;right:26%;color:#ff8c42">★</span></div>
+  <div class="app" id="app"></div>
+  <script src="hanzi-data.js"></script>
+  <script src="hanzi-common.js"></script>
+  <script>
+  (function(){
+    const HZ = window.HZ, D = HZ.D;
+    const app = document.getElementById('app');
+    const NEW = D.newChars;
+    const REVIEW_POOL = D.review;
+    const THEMES = ['常用小字与虚词','语气词与手的动作','脚、身体与衣服','衣物、文具与学习','家里和日常用品','食物与味道','冷暖轻重与天气','水边的世界','树木与小动物','礼貌用语与出行'];
+    function levels(){ const ls = []; for(let i=0;i<NEW.length;i+=20) ls.push(NEW.slice(i, i+20)); return ls; }
+    const LEVELS = levels();
+
+    function topStats(){
+      const v = HZ.learn.get();
+      const n = NEW.filter(e => v.learned && v.learned[e.char]).length;
+      return '<span class="pill">⭐ ' + (v.stars||0) + '</span><span class="pill">✅ 学会 ' + n + ' / 200</span>';
+    }
+
+    function renderLevels(){
+      HZ.stopSpeak();
+      const v = HZ.learn.get();
+      let cards = '';
+      LEVELS.forEach((g, i) => {
+        const learned = g.filter(e => v.learned && v.learned[e.char]).length;
+        const best = (v.quizBest && v.quizBest[i+1]) || 0;
+        cards += '<button class="llc" data-l="' + i + '"><div class="lh"><span class="ln">第 ' + (i+1) + ' 关</span><span class="ls">' + HZ.starsText(best) + '</span></div>' +
+          '<div class="lt">' + THEMES[i] + '</div>' +
+          '<div class="lc">' + g.map(e => '<i class="' + ((v.learned && v.learned[e.char]) ? 'm' : '') + '">' + e.char + '</i>').join('') + '</div>' +
+          '<div class="lf">学会 ' + learned + ' / ' + g.length + '</div></button>';
+      });
+      app.innerHTML = '<div class="topbar"><a class="back" href="../hanzi.html">← 汉字首页</a><h1 class="ttl">新汉字联想学堂<small>200 个新字 · 10 关</small></h1><div class="spacer"></div>' + topStats() + '<button class="pytoggle" id="pyt"></button></div>' +
+        '<div class="lvs10">' + cards + '</div>';
+      HZ.bindPinyinToggle(document.getElementById('pyt'));
+      app.querySelectorAll('.llc').forEach(b => b.onclick = () => openPicker(+b.dataset.l));
+    }
+
+    function openPicker(li){
+      const g = LEVELS[li];
+      const mask = document.createElement('div');
+      mask.className = 'mask';
+      mask.innerHTML = '<div class="dialog"><h2>第 ' + (li+1) + ' 关 · ' + THEMES[li] + '</h2><p class="sub">先看联想认字卡，再来小测验！</p>' +
+        '<div class="prev">' + g.map(e => e.char).join(' ') + '</div>' +
+        '<div class="modes">' +
+          '<button class="mode btn-orange" id="mA"><span class="mi">💡</span><span class="mn">联想认字卡</span><span class="md">看大字、听读音、读联想小故事，记住新汉字</span></button>' +
+          '<button class="mode btn-purple" id="mB"><span class="mi">🔊</span><span class="mn">本关小测验</span><span class="md">听音选字 10 题，从 4 个大字里找出它</span></button>' +
+        '</div><button class="btn btn-white btn-sm close" id="mClose">返回</button></div>';
+      document.body.appendChild(mask);
+      mask.querySelector('#mA').onclick = () => { mask.remove(); startCard(li, 0); };
+      mask.querySelector('#mB').onclick = () => { mask.remove(); startQuiz(li); };
+      mask.querySelector('#mClose').onclick = () => mask.remove();
+      mask.onclick = (ev) => { if(ev.target === mask) mask.remove(); };
+    }
+
+    // ---------- card ----------
+    let C = null;
+    function startCard(li, idx){ C = { li, idx }; renderCard(); }
+    function renderCard(){
+      HZ.stopSpeak();
+      const g = LEVELS[C.li];
+      const e = g[C.idx];
+      const v = HZ.learn.get();
+      const learned = !!(v.learned && v.learned[e.char]);
+      const pyOn = HZ.pinyinOn();
+      const parts = (e.parts || []).map(p => '<span class="part ' + p.role + '">' + HZ.esc(p.t) + '</span>').join('<span style="font-size:26px;color:#94a3b8;font-weight:900">＋</span>');
+      app.innerHTML =
+        '<div class="topbar"><button class="back" id="backLv">← 返回关卡</button><h1 class="ttl">联想认字卡<small>第 ' + (C.li+1) + ' 关 · ' + THEMES[C.li] + '</small></h1><div class="spacer"></div>' +
+          '<span class="pill">' + (C.idx+1) + ' / ' + g.length + '</span><span class="pill">⭐ ' + (v.stars||0) + '</span><button class="pytoggle" id="pyt"></button></div>' +
+        '<div class="stage learnstage">' +
+          '<div class="left">' +
+            '<div class="tz learn-tz"><span class="ch">' + e.char + '</span></div>' +
+            '<div class="py' + (pyOn ? '' : ' off') + '">' + HZ.esc(e.pinyin) + '</div>' +
+            '<div class="wordline">第 ' + (C.li*20 + C.idx + 1) + ' 个新字' + (learned ? ' · <span style="color:#16a34a">已学会 ⭐</span>' : '') + '</div>' +
+            '<button class="btn btn-blue" id="listen">🔊 读一读</button>' +
+          '</div>' +
+          '<div class="right">' +
+            '<div class="panel">' +
+              '<h3>常用词语</h3><div class="chips">' + e.words.map(w => '<span class="chip">' + HZ.highlightWord(w, e.char) + '</span>').join('') + '</div>' +
+              (parts ? '<h3>部件拆解</h3><div class="parts">' + parts + '</div><div class="legend"><span><i style="background:#E0876A"></i>橙色＝偏旁（表示意思）</span><span><i style="background:#3F5F7A"></i>蓝色＝其他部件</span></div>' : '') +
+              '<div class="hint story"><span class="lbl">💡 联想小故事</span>' + HZ.esc(e.story) + '</div>' +
+            '</div>' +
+            '<div class="actions">' +
+              '<button class="btn btn-white" id="prev"' + (C.idx===0 ? ' disabled' : '') + '>◀ 上一个</button>' +
+              '<button class="btn ' + (learned ? 'btn-white' : 'btn-green') + '" id="learnBtn">' + (learned ? '⭐ 已学会' : '学会啦 ⭐') + '</button>' +
+              '<button class="btn btn-orange" id="next">' + (C.idx === g.length-1 ? '本关小测验 ▶' : '下一个 ▶') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      HZ.bindPinyinToggle(document.getElementById('pyt'), renderCard);
+      document.getElementById('backLv').onclick = renderLevels;
+      document.getElementById('listen').onclick = () => HZ.speak(e.char + '，' + e.word);
+      document.getElementById('prev').onclick = () => { if(C.idx>0){ C.idx--; renderCard(); } };
+      document.getElementById('learnBtn').onclick = () => { HZ.learn.markLearned(e.char); renderCard(); };
+      document.getElementById('next').onclick = () => { if(C.idx < g.length-1){ C.idx++; renderCard(); } else { startQuiz(C.li); } };
+    }
+
+    // ---------- quiz ----------
+    let Q = null;
+    function startQuiz(li){
+      const g = LEVELS[li];
+      Q = { li, g, targets: HZ.shuffle(g).slice(0, 10), i: 0, firstTry: 0, wrongThis: false, locked: false };
+      renderQuiz();
+    }
+    function clueHtml(e){
+      const w = e.word;
+      if(!w.includes(e.char)) return '<span class="qw">' + HZ.esc(w) + '</span>';
+      return [...w].map(ch => ch === e.char ? '<span class="blank">□</span>' : '<span class="qw">' + HZ.esc(ch) + '</span>').join('');
+    }
+    function playQuestion(){
+      const e = Q.targets[Q.i];
+      const sp = document.getElementById('speaker'); if(sp) sp.classList.add('playing');
+      HZ.speak(e.speak, { onend: () => { const s = document.getElementById('speaker'); if(s) s.classList.remove('playing'); } });
+    }
+    function renderQuiz(){
+      HZ.stopSpeak();
+      if(Q.i >= Q.targets.length) return renderSummary();
+      const e = Q.targets[Q.i];
+      const opts = HZ.shuffle([e].concat(HZ.pickDistractors(e, [Q.g.filter(x => x !== e), NEW, REVIEW_POOL], 3)));
+      Q.locked = false; Q.wrongThis = false;
+      app.innerHTML =
+        '<div class="topbar"><button class="back" id="backLv">← 返回关卡</button><h1 class="ttl">本关小测验<small>第 ' + (Q.li+1) + ' 关 · ' + THEMES[Q.li] + '</small></h1><div class="spacer"></div>' +
+          '<span class="pill">第 ' + (Q.i+1) + ' / ' + Q.targets.length + ' 题</span><span class="pill">⭐ ' + Q.firstTry + '</span></div>' +
+        '<div class="quiz" data-target="' + e.char + '" style="position:relative">' +
+          '<div class="qtop"><button class="speaker" id="speaker" aria-label="再听一遍">🔊</button>' +
+            '<div class="qinfo"><div class="qt">听一听，选出你听到的字！ <span style="font-size:18px;color:#0284c7">🔊 再听一遍</span></div>' +
+            '<div class="qclue">' + clueHtml(e) + '</div></div>' +
+            '<div class="qmeta"><span>答对 ' + Q.firstTry + ' 题</span></div></div>' +
+          '<div class="opts">' + opts.map(o => '<button class="opt" data-c="' + o.char + '"><span>' + o.char + '</span></button>').join('') + '</div>' +
+        '</div>';
+      document.getElementById('backLv').onclick = renderLevels;
+      document.getElementById('speaker').onclick = playQuestion;
+      app.querySelectorAll('.opt').forEach(b => b.onclick = () => onPick(b, e));
+      setTimeout(playQuestion, 350);
+    }
+    function onPick(btn, e){
+      if(Q.locked) return;
+      if(btn.dataset.c === e.char){
+        Q.locked = true;
+        btn.classList.add('right');
+        if(!Q.wrongThis){ Q.firstTry++; HZ.learn.markLearned(e.char); }
+        const r = btn.getBoundingClientRect();
+        HZ.burst(r.left + r.width/2, r.top + r.height/2);
+        setTimeout(() => { Q.i++; renderQuiz(); }, 950);
+      } else {
+        btn.classList.add('wrong'); btn.disabled = true;
+        Q.wrongThis = true;
+        let h = document.getElementById('qhint');
+        if(!h){ h = document.createElement('div'); h.id = 'qhint'; h.className = 'qhint'; document.querySelector('.quiz').appendChild(h); }
+        h.innerHTML = '<span class="lbl">再想想～</span>听到的是 <b>' + HZ.esc(e.word) + '</b> 里的那个字。<br><span class="lbl">💡 联想小故事</span>' + HZ.esc(e.story);
+      }
+    }
+    function renderSummary(){
+      const stars = HZ.scoreStars(Q.firstTry, Q.targets.length);
+      const v = HZ.learn.get();
+      v.quizBest = v.quizBest || {};
+      v.quizBest[Q.li+1] = Math.max(v.quizBest[Q.li+1] || 0, stars);
+      HZ.learn.set(v);
+      app.innerHTML = '<div class="topbar"><button class="back" id="backLv">← 返回关卡</button><h1 class="ttl">本关小测验<small>第 ' + (Q.li+1) + ' 关</small></h1><div class="spacer"></div>' + topStats() + '</div>' +
+        '<div class="summary"><div class="sumcard"><div class="emo">' + (stars === 3 ? '🏆' : '🎉') + '</div><h2>第 ' + (Q.li+1) + ' 关测验完成！</h2>' +
+        '<div class="bigstars">' + HZ.starsText(stars) + '</div>' +
+        '<p>10 题里，一次就选对了 ' + Q.firstTry + ' 题。</p>' +
+        '<div class="row"><button class="btn btn-orange" id="cards">💡 再看看认字卡</button><button class="btn btn-purple" id="again">🔁 再测一次</button>' +
+        (Q.li < LEVELS.length-1 ? '<button class="btn btn-green" id="nextLv">下一关 ▶</button>' : '') +
+        '<button class="btn btn-blue" id="toLv">返回关卡</button></div></div></div>';
+      document.getElementById('backLv').onclick = renderLevels;
+      document.getElementById('toLv').onclick = renderLevels;
+      document.getElementById('cards').onclick = () => startCard(Q.li, 0);
+      document.getElementById('again').onclick = () => startQuiz(Q.li);
+      const nl = document.getElementById('nextLv');
+      if(nl) nl.onclick = () => startCard(Q.li + 1, 0);
+    }
+
+    renderLevels();
+  })();
+  </script>
+</body>
+</html>
