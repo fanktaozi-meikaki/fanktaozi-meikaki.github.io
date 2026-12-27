@@ -188,6 +188,55 @@ body.section-fan.section-fan-audio .wrap {
   padding: 0 14px;
 }
 
+#study-view {
+  scroll-margin-top: 10px;
+}
+.fan-audio-ex {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.fan-audio-ex-play {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fan-audio-ex-play.on {
+  background: #1e3a8a;
+}
+.fan-audio-ex-txt { flex: 1; min-width: 0; }
+.fan-audio-ex .ex-en {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.fan-audio-ex .ex-zh {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.fan-audio-card.hide-zh .ex-zh { display: none; }
+.fan-audio-card.hide-zh.peeked .ex-zh { display: block; }
+
 .fan-audio-resume {
   position: fixed;
   left: 0;
