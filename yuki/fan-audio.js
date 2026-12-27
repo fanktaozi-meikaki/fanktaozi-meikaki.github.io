@@ -23,6 +23,7 @@
   var curId = "";
   var playingAll = false;
   var playMode = "";
+  var playKind = "";
   var unlocked = false;
   var dragging = false;
 
@@ -51,6 +52,7 @@
     list: document.getElementById("word-list"),
     head: document.getElementById("group-head"),
     empty: document.getElementById("list-empty"),
+    study: document.getElementById("study-view"),
     dayNav: document.getElementById("day-nav"),
     dayNavEnd: document.getElementById("day-nav-end"),
     prevDay: document.getElementById("btn-prev-day"),
@@ -125,7 +127,7 @@
     return words.filter(function (w) {
       if (!q && prefs.section && prefs.section !== "*" && w.section !== prefs.section) return false;
       if (!q) return true;
-      return (w.word + " " + w.zh + " " + w.ipa + " " + w.pos + " " + w.section).toLowerCase().indexOf(q) >= 0;
+      return (w.word + " " + w.zh + " " + w.ipa + " " + w.pos + " " + w.section + " " + (w.ex || "") + " " + (w.exzh || "")).toLowerCase().indexOf(q) >= 0;
     });
   }
   function sectionWords(section) {
@@ -190,7 +192,11 @@
     els.kicker.textContent = (playMode ? playMode + " · " : "") + w.section;
     els.nowWord.textContent = w.word;
     if (els.dockWord) els.dockWord.textContent = w.word + " · " + w.section;
-    els.nowMeta.textContent = w.ipa + " · " + w.pos + " · 女声 ×2 → 男声 ×1";
+    if (playKind === "sentence") {
+      els.nowMeta.textContent = "男声例句 · " + (w.ex || "");
+    } else {
+      els.nowMeta.textContent = w.ipa + " · " + w.pos + " · 女声 ×2 → 男声 ×1";
+    }
     var showZh = !prefs.hideZh || peek[w.id];
     els.nowZh.hidden = !showZh;
     els.nowZh.textContent = w.zh;
@@ -208,6 +214,8 @@
     var w = wordById(id);
     if (!w) return;
     if (modeLabel) playMode = modeLabel;
+    playKind = "word";
+    try { au.pause(); } catch (e) {}
     setSrc(w.src);
     try { au.currentTime = 0; } catch (e) {}
     highlight(id, true);
@@ -215,6 +223,32 @@
     else tryPlay();
     preloadNext();
     updatePP();
+    markExPlaying("");
+  }
+
+  function playSentence(id) {
+    var w = wordById(id);
+    if (!w || !w.exSrc) return;
+    queue = [];
+    qPos = 0;
+    playingAll = false;
+    playMode = "例句";
+    playKind = "sentence";
+    try { au.pause(); } catch (e) {}
+    setSrc(w.exSrc);
+    try { au.currentTime = 0; } catch (e) {}
+    highlight(id, false);
+    els.nowMeta.textContent = "男声例句 · " + (w.ex || "");
+    tryPlay();
+    updatePP();
+    markExPlaying(id);
+  }
+
+  function markExPlaying(id) {
+    var btns = els.list.querySelectorAll("[data-ex]");
+    Array.prototype.forEach.call(btns, function (btn) {
+      btn.classList.toggle("on", !!id && btn.getAttribute("data-ex") === id && playKind === "sentence" && !au.paused);
+    });
   }
 
   function playQueue(ids, modeLabel, fromGesture) {
@@ -292,7 +326,8 @@
   }
   function cardHtml(w) {
     var hide = prefs.hideZh && !peek[w.id];
-    var html = '<div class="fan-audio-card">';
+    var html = '<div class="fan-audio-card' + (prefs.hideZh ? " hide-zh" : "") +
+      (peek[w.id] ? " peeked" : "") + '">';
     html += '<button type="button" class="fan-card' + (prefs.hideZh ? " hide-zh" : "") +
       (peek[w.id] ? " peeked" : "") + (curId === w.id ? " cur" : "") +
       '" data-id="' + esc(w.id) + '">';
@@ -301,6 +336,11 @@
     html += '<p class="meta">' + esc(w.ipa) + " · " + esc(w.pos) + "</p>";
     html += '<p class="zh">' + esc(w.zh) + "</p>";
     html += "</button>";
+    html += '<div class="fan-audio-ex">';
+    html += '<button type="button" class="fan-audio-ex-play" data-ex="' + esc(w.id) +
+      '" aria-label="播放例句 ' + esc(w.word) + '">▶</button>';
+    html += '<div class="fan-audio-ex-txt"><p class="ex-en">' + esc(w.ex || "") + "</p>";
+    html += '<p class="ex-zh">' + esc(w.exzh || "") + "</p></div></div>";
     if (prefs.hideZh) {
       html += '<button type="button" class="fan-audio-peek" data-peek="' + esc(w.id) + '">' +
         (peek[w.id] ? "再遮住" : "看一眼中文") + "</button>";
@@ -335,12 +375,14 @@
     if (idx < 0) idx = 0;
     els.prevDay.hidden = idx <= 0;
     if (idx >= secs.length - 1) {
-      els.nextDay.hidden = true;
+      els.nextDay.hidden = false;
       els.dayNavEnd.hidden = false;
+      els.nextDayMain.textContent = "回到第一组";
+      els.nextDaySub.textContent = secs[0] || "";
     } else {
       els.nextDay.hidden = false;
       els.dayNavEnd.hidden = true;
-      els.nextDayMain.textContent = "下一组 →";
+      els.nextDayMain.textContent = "下一个 Day →";
       els.nextDaySub.textContent = secs[idx + 1];
     }
     if (idx > 0) els.prevDay.textContent = "← " + secs[idx - 1];
@@ -353,13 +395,23 @@
     els.search.value = prefs.query || "";
   }
 
+  function scrollToWordSection() {
+    var target = els.head || els.study;
+    if (!target) return;
+    var top = target.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 8;
+    window.scrollTo(0, Math.max(0, top));
+  }
+
   function goSection(sec) {
     prefs.section = sec;
     prefs.query = "";
     peek = {};
     savePrefs();
     renderAll();
-    window.scrollTo(0, 0);
+    scrollToWordSection();
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { scrollToWordSection(); });
+    }
   }
 
   els.title.textContent = book.title;
@@ -411,6 +463,7 @@
     if (au.paused) tryPlay();
     else au.pause();
     updatePP();
+    markExPlaying(playKind === "sentence" ? curId : "");
   });
   els.prev.addEventListener("click", function () { jumpRelative(-1); });
   els.next.addEventListener("click", function () { jumpRelative(1); });
@@ -426,6 +479,7 @@
     var secs = book.sections || [];
     var idx = secs.indexOf(prefs.section);
     if (idx >= 0 && idx < secs.length - 1) goSection(secs[idx + 1]);
+    else if (secs.length) goSection(secs[0]);
   });
   els.list.addEventListener("click", function (ev) {
     var peekBtn = ev.target.closest("[data-peek]");
@@ -434,6 +488,11 @@
       peek[pid] = !peek[pid];
       renderList();
       if (curId) highlight(curId, false);
+      return;
+    }
+    var exBtn = ev.target.closest("[data-ex]");
+    if (exBtn) {
+      playSentence(exBtn.getAttribute("data-ex"));
       return;
     }
     var card = ev.target.closest(".fan-card");
@@ -453,6 +512,12 @@
   au.addEventListener("play", updatePP);
   au.addEventListener("pause", updatePP);
   au.addEventListener("ended", function () {
+    if (playKind === "sentence") {
+      playKind = "";
+      markExPlaying("");
+      updatePP();
+      return;
+    }
     if (!playNextInQueue()) updatePP();
   });
   au.addEventListener("loadedmetadata", function () {
